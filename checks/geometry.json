@@ -1,0 +1,70 @@
+{
+  "Details/Anchor-nuts.ifc": {
+    "products": 16,
+    "sha256": "333e3a6df4cbde5a3bbaad4865a5330a5962deeab4ba20d7236cea0b744cd940"
+  },
+  "Details/Bearing.ifc": {
+    "products": 19,
+    "sha256": "b299d31e0b66e0b1c28659442e6e00e7a21815a0e06ca51a66e90f0845237e45"
+  },
+  "Details/Brasserie.ifc": {
+    "products": 63,
+    "sha256": "49aac4588f4b3bc3af8d68a72d4d1d072e7aaa36479a9f40a2a4a479d2b2f079"
+  },
+  "Details/Press.ifc": {
+    "products": 44,
+    "sha256": "e8d5c902695990e9a0959b64a8e03cc2e98b87c71cf249124f474c2a4f30c16d"
+  },
+  "Details/Summit-study.ifc": {
+    "products": 103,
+    "sha256": "eaeb364bba887908ec864dc60be2db4147eb56b132508a49b93e57398d601130"
+  },
+  "Eiffel.ifc": {
+    "products": 3314,
+    "sha256": "0d1e39e691c1c83e565b3933733aab6f05052ef0bb47fd17173aa8a47ed7e852"
+  },
+  "Layers/Arches.ifc": {
+    "products": 80,
+    "sha256": "8e213cd28a21eb3e8f0525392e70dbe09a600bbcc9b4654f689992e6c0978b30"
+  },
+  "Layers/Cornice.ifc": {
+    "products": 84,
+    "sha256": "a40c7f674af951a213266c944c57a2892307d69ee13be9c71a70f31e097a6482"
+  },
+  "Layers/Decks.ifc": {
+    "products": 798,
+    "sha256": "e9b346ca6c55cc1a082599791e5bbb6f180f17a6e30956fc73e9edf0937c1b6d"
+  },
+  "Layers/Drives.ifc": {
+    "products": 123,
+    "sha256": "355c00fbacc2c6003ec8ebaeedd60944523391580e78e0440617499809be28ca"
+  },
+  "Layers/Fasteners.ifc": {
+    "products": 336,
+    "sha256": "16ff94b5cee4a8779eabe7f323ac7c1a87c4b8961c75ec688e9f8e43e2eed8e1"
+  },
+  "Layers/Hydraulics.ifc": {
+    "products": 198,
+    "sha256": "028dd1bc670e7b1afad8e62fa268c7e71e6938b53252d3b4f3faa3ce016c2f57"
+  },
+  "Layers/Iron.ifc": {
+    "products": 1160,
+    "sha256": "6e2c08c6a08d0e393c911ad4b11fdcf8f7f65233fd1de81722283a50e4847c67"
+  },
+  "Layers/Site.ifc": {
+    "products": 341,
+    "sha256": "81e9cc0b978d19746d17557e401c973d4e4598171d84d64fbb19aeee1ff9d03a"
+  },
+  "Layers/Steps.ifc": {
+    "products": 11,
+    "sha256": "5d779fef47647d7adc26e5369650a2bb825bdfef43d9f97e4ccb770af3ee7a36"
+  },
+  "Layers/Summit.ifc": {
+    "products": 103,
+    "sha256": "eaeb364bba887908ec864dc60be2db4147eb56b132508a49b93e57398d601130"
+  },
+  "Layers/Transport.ifc": {
+    "products": 80,
+    "sha256": "d0af992a863009bf3e59d7bd10030ce933b3e6a2979674f592a1896207c6a67e"
+  }
+}

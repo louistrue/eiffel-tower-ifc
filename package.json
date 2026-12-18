@@ -1,0 +1,9 @@
+{
+  "name":"eiffel-tower-ifc",
+  "private":true,
+  "version":"1.0.0",
+  "license":"MPL-2.0",
+  "engines":{"node":">=22"},
+  "dependencies":{"@ifc-lite/wasm":"1.16.4","three":"0.187.0","esbuild":"0.28.2"},
+  "devDependencies":{"playwright":"1.65.1"}
+}

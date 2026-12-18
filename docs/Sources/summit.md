@@ -1,0 +1,16 @@
+# Eiffel Tower summit
+
+The model appends the modern summit from 269 to 330 m in local tower coordinates. The four shaft chords meet the integration plane at x,y = ±5.05 m and the lifts use the central 5 × 5 m envelope.
+
+## Published elevations and references
+
+- SETE lists the third floor at 276 m, with 250 m² of area, and the present overall height at 330 m. The Explorers identifies the enclosed level as 276.13 m and describes the open terrace at roughly 279 m. The model uses 279.11 m for the outdoor terrace, following the secondary elevation listing. [SETE key figures](https://www.toureiffel.paris/fr/le-monument/chiffres-cle) · [The Explorers](https://theexplorers.com/photo/the-top-floor-of-the-eiffel-tower/en) · [City Locker elevation listing](https://www.citylocker.paris/it/content/13-the-eiffel-tower)
+- The public summit has a champagne bar and the restored Gustave Eiffel office exhibit. The viewing windows show Eiffel and his daughter Claire receiving Thomas Edison. The office display occupies a small part of the former apartment. The model represents the present exhibit, with a desk, cylinder phonograph, period-style furnishings and three simplified figures. The remainder of the historical apartment, including its kitchen and private rooms, is outside this representation. [SETE summit guide](https://www.toureiffel.paris/en/explore/top) · [SETE office FAQ](https://www.toureiffel.paris/en/faq/spot/can-one-visit-gustave-eiffels-office) · [SETE apartment history](https://www.toureiffel.paris/en/news/130-years/did-gustave-eiffel-live-tower)
+- Exterior photographs inform the chamfered observation pavilion, flared corner supports, high terrace screen, stepped equipment galleries, dishes, panel arrays, older antenna core and the upper maintenance basket. The 2013 and 2015 photos predate the DAB+ addition. [Eutouring summit photograph](https://commons.wikimedia.org/wiki/File:Top_of_the_Eiffel_Tower.jpg) · [Siren-Com east elevation photograph](https://commons.wikimedia.org/wiki/File:Tour_Eiffel_le_sommet_08-2015_(cropped).jpg)
+- TDF installed its six-metre DAB+ antenna on 15 March 2022, bringing the height from 324 to 330 m. The 324–330 m slim aerial is modeled on top of the previous mast. [TDF installation release](https://www.tdf.fr/en/la-tour-eiffel-prend-de-la-hauteur-le-groupe-tdf-installe-une-nouvelle-antenne/) · [SETE installation report and photos](https://www.toureiffel.paris/en/news/events/eiffel-tower-grows-330-meters-tall)
+
+## Modeling assumptions
+
+The observation pavilion is 16 m across the flats with 1.52 m corner clips, giving a gross outline of about 251 m². The published area informed that footprint. Bracket sections, mast tiers, technical housings, aerial counts and positions, stair and lift details, exhibit dimensions and orientation, and paint colors are visual estimates. Technical housings and antenna panels convey the visible broadcast installation. The location and contents of enclosed transmitter racks are undocumented in the references.
+
+Observation bays contain thin tinted glass. The office display has open framed apertures. The machinery enclosure behind the exhibit and its service penetrations are conjectural. Weathered brown iron matches the supplied material convention. Each mesh primitive is a closed, outward-wound solid.

@@ -1,0 +1,27 @@
+ Arches
+IFC ↗
+ Cornice
+IFC ↗
+ Decks
+IFC ↗
+ Drives
+IFC ↗
+ Fasteners
+IFC ↗
+ Hydraulics
+IFC ↗
+ Iron
+IFC ↗
+ Site
+IFC ↗
+ Steps
+IFC ↗
+ Summit
+IFC ↗
+ Transport
+IFC ↗ Click a component to identify it
+Saved selection · 16 products
+height -0.47 M
+[IFC-LITE] #24 (IfcSite) has no representation — skipping geometry
+[IFC-LITE] Geometry: 16/17 meshes extracted (16 candidates had representation, 1 skipped without)
+{"file":"BrowserNuts.ifc","expected":16,"products":16,"meshes":16,"triangles":640,"colors":1,"lo":[-58.698848724365234,7.789999961853027,-58.02799987792969],"hi":[58.698848724365234,7.940000057220459,58.02799987792969]}

@@ -1,0 +1,72 @@
+[IFC-LITE] #24 (IfcSite) has no representation — skipping geometry
+[IFC-LITE] Geometry: 3314/3315 meshes extracted (3314 candidates had representation, 1 skipped without)
+{"file":"Eiffel.ifc","expected":3314,"products":3314,"meshes":3314,"triangles":1537860,"colors":211,"lo":[-105.5,-7.53000020980835,-90.5],"hi":[105.5,330,90.5]}
+[IFC-LITE] #24 (IfcSite) has no representation — skipping geometry
+[IFC-LITE] Geometry: 80/81 meshes extracted (80 candidates had representation, 1 skipped without)
+{"file":"Layers/Arches.ifc","expected":80,"products":80,"meshes":80,"triangles":179520,"colors":4,"lo":[-57.86471176147461,7.2472100257873535,-57.86471176147461],"hi":[57.86471176147461,42.62348175048828,57.86471176147461]}
+[IFC-LITE] #24 (IfcSite) has no representation — skipping geometry
+[IFC-LITE] Geometry: 84/85 meshes extracted (84 candidates had representation, 1 skipped without)
+{"file":"Layers/Cornice.ifc","expected":84,"products":84,"meshes":84,"triangles":56160,"colors":6,"lo":[-35.870750427246094,50.25,-35.870750427246094],"hi":[35.870750427246094,115.19000244140625,35.870750427246094]}
+[IFC-LITE] #24 (IfcSite) has no representation — skipping geometry
+[IFC-LITE] Geometry: 798/799 meshes extracted (798 candidates had representation, 1 skipped without)
+{"file":"Layers/Decks.ifc","expected":798,"products":798,"meshes":798,"triangles":175868,"colors":34,"lo":[-35.40999984741211,56.95500183105469,-35.40999984741211],"hi":[35.40999984741211,126.22000122070312,35.40999984741211]}
+[IFC-LITE] #24 (IfcSite) has no representation — skipping geometry
+[IFC-LITE] Geometry: 123/124 meshes extracted (123 candidates had representation, 1 skipped without)
+{"file":"Layers/Drives.ifc","expected":123,"products":123,"meshes":123,"triangles":59396,"colors":9,"lo":[-56.56081008911133,0.07000000029802322,-49.849159240722656],"hi":[49.849159240722656,281.2699890136719,56.56081008911133]}
+[IFC-LITE] #24 (IfcSite) has no representation — skipping geometry
+[IFC-LITE] Geometry: 336/337 meshes extracted (336 candidates had representation, 1 skipped without)
+{"file":"Layers/Fasteners.ifc","expected":336,"products":336,"meshes":336,"triangles":154752,"colors":6,"lo":[-58.79999923706055,4.400000095367432,-58.79999923706055],"hi":[58.79999923706055,265.27667236328125,58.79999923706055]}
+[IFC-LITE] #24 (IfcSite) has no representation — skipping geometry
+[IFC-LITE] Geometry: 198/199 meshes extracted (198 candidates had representation, 1 skipped without)
+{"file":"Layers/Hydraulics.ifc","expected":198,"products":198,"meshes":198,"triangles":219976,"colors":12,"lo":[-76.85575103759766,-7.53000020980835,-76.85575103759766],"hi":[76.85575103759766,6.5,76.85575103759766]}
+[IFC-LITE] #24 (IfcSite) has no representation — skipping geometry
+[IFC-LITE] Geometry: 1160/1161 meshes extracted (1160 candidates had representation, 1 skipped without)
+{"file":"Layers/Iron.ifc","expected":1160,"products":1160,"meshes":1160,"triangles":459104,"colors":13,"lo":[-58.3650016784668,7.344120025634766,-58.3650016784668],"hi":[58.3650016784668,269.0912780761719,58.3650016784668]}
+[IFC-LITE] #24 (IfcSite) has no representation — skipping geometry
+[IFC-LITE] Geometry: 341/342 meshes extracted (341 candidates had representation, 1 skipped without)
+{"file":"Layers/Site.ifc","expected":341,"products":341,"meshes":341,"triangles":146480,"colors":103,"lo":[-105.5,-6.800000190734863,-90.5],"hi":[105.5,20.124380111694336,90.5]}
+[IFC-LITE] #24 (IfcSite) has no representation — skipping geometry
+[IFC-LITE] Geometry: 11/12 meshes extracted (11 candidates had representation, 1 skipped without)
+{"file":"Layers/Steps.ifc","expected":11,"products":11,"meshes":11,"triangles":26220,"colors":2,"lo":[-53.53499984741211,2.0117599964141846,-2.9149999618530273],"hi":[4.820000171661377,277.15850830078125,55.095001220703125]}
+[IFC-LITE] #24 (IfcSite) has no representation — skipping geometry
+[IFC-LITE] Geometry: 103/104 meshes extracted (103 candidates had representation, 1 skipped without)
+{"file":"Layers/Summit.ifc","expected":103,"products":103,"meshes":103,"triangles":25308,"colors":28,"lo":[-8.145000457763672,269,-8.145000457763672],"hi":[8.145000457763672,330,8.145000457763672]}
+[IFC-LITE] #24 (IfcSite) has no representation — skipping geometry
+[IFC-LITE] Geometry: 80/81 meshes extracted (80 candidates had representation, 1 skipped without)
+{"file":"Layers/Transport.ifc","expected":80,"products":80,"meshes":80,"triangles":35076,"colors":12,"lo":[-58.369178771972656,0.4476799964904785,-58.369178771972656],"hi":[58.369178771972656,278.54998779296875,58.369178771972656]}
+[IFC-LITE] #24 (IfcSite) has no representation — skipping geometry
+[IFC-LITE] Geometry: 18/19 meshes extracted (18 candidates had representation, 1 skipped without)
+{"file":"Nuts.ifc","expected":18,"products":18,"meshes":18,"triangles":12080,"colors":2,"lo":[-72.42031860351562,-6.673160076141357,-72.42031860351562],"hi":[72.42031860351562,7.940000057220459,72.42031860351562]}
+Eiffel.ifc 20590 3314 {'Site': 341, 'Iron': 1160, 'Arches': 80, 'Decks': 798, 'Summit': 103, 'Transport': 80, 'Steps': 11, 'Drives': 123, 'Fasteners': 336, 'Hydraulics': 198, 'Cornice': 84}
+Layers/Arches.ifc 525 80 {'Arches': 80}
+Layers/Cornice.ifc 560 84 {'Cornice': 84}
+Layers/Decks.ifc 4938 798 {'Decks': 798}
+Layers/Drives.ifc 828 123 {'Drives': 123}
+Layers/Fasteners.ifc 2092 336 {'Fasteners': 336}
+Layers/Hydraulics.ifc 1257 198 {'Hydraulics': 198}
+Layers/Iron.ifc 7052 1160 {'Iron': 1160}
+Layers/Site.ifc 2398 341 {'Site': 341}
+Layers/Steps.ifc 110 11 {'Steps': 11}
+Layers/Summit.ifc 740 103 {'Summit': 103}
+Layers/Transport.ifc 574 80 {'Transport': 80}
+GlobalId partition verified 3314
+Nuts.ifc 807 18 {'Fasteners': 16, 'Hydraulics': 2}
+Site 8615 146480 {}
+Iron 30664 459104 {}
+Arches 14960 179520 {}
+Decks 13483 175868 {}
+Summit 1889 25308 {}
+Transport 2667 35076 {}
+Steps 2185 26220 {}
+Drives 3471 59396 {}
+Fasteners 6608 154752 {}
+Hydraulics 4526 219976 {}
+Cornice 4680 56160 {}
+matched 12 stairs 637
+tower iron 30664 [('Treillis', 7744), ('Rivet de rive', 7168), ('Diagonales hautes', 4320)]
+tower arches 14960 [('Palmettes', 10032), ('Membrure cintree', 2432), ('Arcatures', 1120)]
+drives build 3471 [('Poulie haute joue', 1152), ('Poulie haute rayon', 288), ('Cable en gorge', 288)]
+fasteners build 6608 [('Rivet de couvre-joint', 4000), ('Rivet de corniere', 1792), ('Contre-sabot et cales', 192)]
+steps build 2185 [('Marche', 1016), ('Barreau', 620), ('Limon et main courante', 248)]
+cornice build 4680 [('Volute de console', 3840), ('Console verticale', 128), ('Corbeau', 128)]
+End counts and degree checks passed for 18 inclined, 12 summit, 6 service cable runs
