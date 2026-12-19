@@ -52,9 +52,9 @@ def build(g):
    # approach from inside towards shaft
    if z==6.5:
     d=5.45
-    for v in (-1.1,1.1):
-     for u in (-d+.15,-3.76):
-      g.beam('Pied de quai',dark,p(0,u,v),p(z-.16,u,v),.14)
+    for v in (-1.05,1.05):
+     g.beam('Console de quai',dark,p(6.5,.26,v),p(6.33,-d,v),.17)
+     g.beam('Jambe de force de quai',dark,p(6.29,-d+.22,v),p(4.86,-7.32,v),.17)
    else:
     d=(running(z)-(19.48 if z==57.63 else 11.94))*sqrt(2)
    # Follow the inside corner of the aperture with two mitred half decks.
@@ -111,7 +111,10 @@ def build(g):
   g.zone='Sud / '+('Monte-charge 4 t' if side<0 else 'Le Jules Verne')
   def shaft(z,u=0,v=0):
    c=interp(max(6.5,z),W)
-   a=side*(2.25+.127*(interp(z,D)-7))+u
+   f=max(0,min(1,(17.5-z)/11))
+   a=side*(2.25+.127*(interp(z,D)-7))*(1-f)+f*(-1.32 if side<0 else 2.92)+u
+   if side>0:a-=.33*max(0,min(1,(z-100.83)/10))
+   v+=f*(3.55 if side<0 else 3.65)
    return (-c-.7071*(a-v),-c-.7071*(a+v),z)
   angle=pi/4
   col='#575e5d' if side<0 else '#896037'
@@ -123,27 +126,28 @@ def build(g):
     g.beam('Patin de guidage',edge,shaft(a,0,v*.945),shaft(b,0,v*.945),.15,.055)
    for j in range(5):
     z=a+j*(b-a)/5
-    setback=side*(1.98 if z<60 else 1.47)
+    setback=side*(.38 if z>100 and side>0 else .95 if z<6.5 else 1.98 if z<60 else 1.47)
     for v in (-1.10,1.10):
      g.beam('Console de guide',base,shaft(z,0,v),shaft(z,setback,v),.11)
     g.beam('Entretoise',base,shaft(z,setback,-1.16),shaft(z,setback,1.16),.13)
   def fixed(u,v,h):return add(shaft(114,u,v),(0,0,h))
-  g.rod('Arbre',dark,fixed(-1,.81,0),fixed(1,.81,0),.11,16)
-  g.rod('Moteur',col,fixed(.42,.81,0),fixed(.78,.81,0),.37,20)
+  g.rod('Arbre',dark,fixed(-1,.64,0),fixed(1,.64,0),.11,16)
+  g.rod('Moteur',col,fixed(.42,.64,0),fixed(.78,.64,0),.37,20)
   for u in (-.9,.9):
-   g.box('Palier',dark,fixed(u,.81,0),(.24,.46,.44),angle)
-   g.beam('Sommier de poulie',base,fixed(u,-1.13,-.29),fixed(u,1.94,-.29),.18)
+   g.box('Palier',dark,fixed(u,.64,0),(.24,.46,.44),angle)
+   g.beam('Sommier de poulie',base,fixed(u,-1.13,-.29),fixed(u,1.47,-.29),.18)
   for v in (-1.1,1.1):
    g.beam('Longeron technique',base,fixed(-1,v,-.29),fixed(1,v,-.29),.18)
   for u in (-.19,0,.19):
-   g.rod('Poulie motrice',edge,fixed(u-.08,.81,0),fixed(u+.08,.81,0),.81,32)
-   for v in (0,1.62):
-    first=z0+2.45 if v==0 else 2.51
-    start=add(shaft(z0+1.225,u,0),(0,0,1.225)) if v==0 else shaft(first,u,v)
+   g.rod('Poulie motrice',edge,fixed(u-.08,.64,0),fixed(u+.08,.64,0),.64,32)
+   for v in (0,1.28):
+    first=z0+2.54 if v==0 else 2.51
+    start=add(shaft(z0+1.225,u,0),(0,0,1.315)) if v==0 else shaft(first,u,v)
+    if v==0:g.rod("Douille de toit",edge,add(start,(0,0,-.105)),start,.055,10)
     for z in [a for a in Z if first<a<114]+[114]:
      end=shaft(z,u,v);g.rod('Suspente',dark,start,end,.015);start=end
    for j in range(24):
-    def arc(t):return fixed(u,.81+.81*cos(t),.81*sin(t))
+    def arc(t):return fixed(u,.64+.64*cos(t),.64*sin(t))
     g.rod('Mouflage',dark,arc(j*pi/24),arc((j+1)*pi/24),.015)
   def body(u=0,v=0):return add(shaft(z0+1.225,u,v),(0,0,-1.225))
   for h,d,c in ((.08,.16,dark),(.35,.39,col),(1.39,1.69,'#51626a'),(2.34,.22,col)):
@@ -156,4 +160,4 @@ def build(g):
     pt=add(body(0,v),(0,0,h))
     g.rod('Galet',dark,add(pt,(-v*.067,v*.067,0)),add(pt,(v*.12,-v*.12,0)),.17,14)
   for j in range(14):
-   g.box('Lest de retour',dark,add(shaft(.25,0,1.62),(0,0,.1+j*.16)),(1.25,.32,.16),angle)
+   g.box('Lest de retour',dark,add(shaft(.25,0,1.28),(0,0,.1+j*.16)),(1.25,.32,.16),angle)

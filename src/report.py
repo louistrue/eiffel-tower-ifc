@@ -33,6 +33,7 @@ def interface(x,y):
  if layers=={'Site','Transport'} and x[2].endswith(('door track','canopy','inclined ashlar bed')):return 'plant versus entrance'
  if layers=={'Decks','Steps'} and 'lower gallery deck' in x[2]:return 'maintenance stair'
  if layers=={'Hydraulics','Site'} and 'Câble' in x[2]+y[2]:return 'rope penetrations'
+ if layers=={'Drives','Site'} and x[2] not in ('Jambe de force de quai',):return 'machine versus site'
  if layers=={'Drives','Steps'}:return 'access stairs'
  if layers=={'Transport','Drives'}:
   if y[2] in ('Marche','Limon','Balustre','Main courante','Palier','Palier haut','Debarque'):return 'south stairs'

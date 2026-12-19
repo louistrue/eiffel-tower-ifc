@@ -15,7 +15,6 @@ def build(g):
  flight(A,B,12);flight(B2,C,13)
  g.box('Palier bas',dark,(-51.96,-54.42,4.27),(3.15,1.35,.16))
  g.zone='Escalier technique'
- g.box('Seuil de maintenance',base,(4.2,-2.31,115.645),(1.19,.60,.17))
  for j in range(60):
   z=115.73+(276.13-115.73)*j/60;h=(276.13-115.73)/60
   t=(-1)**j;x=3.68+t*.56

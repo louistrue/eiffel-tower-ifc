@@ -108,7 +108,7 @@ def caisson(g,A,B,foot=False):
     delta=-sum(x*y for x,y in zip(n,d))
     d=add(d,mul(n,delta*(1-dist(A,c)/dist(A,B))))
    return add(c,d)
-  for n,c,x,w,y,h in [('Tole gauche 18.5','#815f48',-.2,.4,.40925,.0185),('Tole droite 18.5','#795741',.2,.4,.40925,.0185),('Couvre-joint 200 x 12','#9a7656',0,.2,.4245,.012),('Corniere L100','#946e50',.35,.10,.4245,.012),('Corniere L100','#946e50',-.35,.10,.4245,.012)]:
+  for n,c,x,w,y,h in [('Tole gauche 18.5','#815f48',-.2,.4,.40925,.0185),('Tole droite 18.5','#795741',.2,.4,.40925,.0185),('Couvre-joint 200 x 12','#9a7656',0,.2,.4245,.012),('Corniere L100','#946e50',.3805,.10,.4245,.012),('Corniere L100','#946e50',-.3685,.10,.4245,.012)]:
    verts=[p(C,x+i*w*.5,y+j*h) for C in (A,B) for i,j in [(-1,0),(1,0),(1,1),(-1,1)]]
    g.mesh(n,c,verts,prism(4))
   length=dist(A,B)
