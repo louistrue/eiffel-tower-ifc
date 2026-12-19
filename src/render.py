@@ -19,7 +19,7 @@ in vec3 pos;in vec3 color;out vec3 p;out vec3 col;uniform mat4 mvp;
 void main(){p=pos;col=color;gl_Position=mvp*vec4(pos,1.);}
 """,fragment_shader="""#version 330
 in vec3 p;in vec3 col;out vec4 frag;uniform mat4 light;uniform sampler2DShadow shadowMap;
-uniform vec3 sun;uniform vec3 eye;uniform vec3 ctr;uniform float scale;uniform float bias;
+uniform vec3 sun;uniform vec3 eye;uniform vec3 ctr;uniform float scale;uniform bool glazing;uniform float bias;
 void main(){
  vec3 n=normalize(cross(dFdx(p),dFdy(p)));
  float ds=dot(n,sun);
@@ -35,7 +35,8 @@ void main(){
  rgb*=.96+.04*smoothstep(0.,48.,p.z);
  if(false)rgb=vec3(.182,.342,.401)*(.89+.11*sh + .038*sin(1.7*p.x+3.*p.y+sin(p.x*3.))+ .05*sin(6.*p.x+11.*p.y+sin(p.y*4.)));
  float haze=clamp(.025-dot(p-ctr,eye)/scale*.071,0.,.39);
- frag=vec4(mix(rgb,vec3(.79,.85,.884),haze),1.);
+ if(glazing)rgb=vec3(.44,.6,.68)+.16*(p.z-29.)/3.;
+ frag=vec4(mix(rgb,vec3(.79,.85,.884),haze),glazing?.32:1.);
 }""")
 depth=ctx.program(vertex_shader="""#version 330
 in vec3 pos;uniform mat4 light;void main(){gl_Position=light*vec4(pos,1.);}
@@ -46,22 +47,26 @@ ctx.enable(gl.DEPTH_TEST)
 def render(name,center,eye,width,aspect=1.6,res=2400,fov=0,include=[],exclude=[]):
  print(name,flush=True)
  x,y,z=center;r=width*1.28+420 if name not in ("Spire","Crown") else 2650
- data=[];idx=[];count=0
+ data=[];idx=[];panes=[];count=0
  if fov:r=float(os.getenv("VIEW_RADIUS","240"))
  for layer,v,t,rgb in parts:
   if layer in exclude or include and layer not in include:continue
   if (name=='Premier' and v[:,2].min()>80) or (name=='Second' and v[:,2].max()<85):continue
-  data.append(np.column_stack([v,np.broadcast_to(rgb,v.shape)]));idx.append(np.asarray(t,dtype='i4')+count);count+=len(v)
- vb=ctx.buffer(np.concatenate(data));ib=ctx.buffer(np.concatenate(idx));del data,idx
+  data.append(np.column_stack([v,np.broadcast_to(rgb,v.shape)]));(panes if name in ('Cabine','Portes') and np.allclose(rgb,[110/255,135/255,144/255]) else idx).append(np.asarray(t,dtype='i4')+count);count+=len(v)
+ vb=ctx.buffer(np.concatenate(data));ib=ctx.buffer(np.concatenate(idx+panes));opaque=sum(t.size for t in idx);del data,idx
  shadow=ctx.depth_texture((4096,4096));shadow.repeat_x=shadow.repeat_y=False
  fb=ctx.framebuffer(depth_attachment=shadow);fb.use();fb.clear(depth=1)
  light=camera(center,-sun,(width*1.52+12),1)
- depth['light'].write(light);dv=ctx.vertex_array(depth,[(vb,'3f 12x','pos')],ib);dv.render()
+ depth['light'].write(light);dv=ctx.vertex_array(depth,[(vb,'3f 12x','pos')],ib);dv.render(vertices=opaque)
  w=res;h=round(w/aspect);out=ctx.simple_framebuffer((w,h),components=4);out.use();out.clear(.795,.858,.89,1,depth=1)
  prog['mvp'].write(perspective(center,eye,fov,aspect) if fov else camera(center,-unit(eye),width,aspect));prog['light'].write(light)
  prog['eye'].value=tuple(unit(eye));prog['sun'].value=tuple(sun);prog['ctr'].value=center;prog['scale'].value=width;prog['bias'].value=((width*1.52+12))/4096*1.15
  shadow.use(0);prog['shadowMap'].value=0
- vao=ctx.vertex_array(prog,[(vb,'3f 3f','pos','color')],ib);vao.render()
+ vao=ctx.vertex_array(prog,[(vb,'3f 3f','pos','color')],ib);prog['glazing']=False;vao.render(vertices=opaque)
+ if panes:
+  ctx.enable(gl.BLEND|gl.CULL_FACE);ctx.blend_func=gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA
+  prog['glazing']=True;vao.render(first=opaque,vertices=sum(t.size for t in panes))
+  ctx.disable(gl.BLEND|gl.CULL_FACE)
  img=Image.frombytes('RGB',(w,h),out.read(components=3)).transpose(Image.Transpose.FLIP_TOP_BOTTOM)
  if fov:
   from lighting import daylight
@@ -94,3 +99,5 @@ render('Mouflage',(53.4,-53.4,-4.15),(.45,.85,1.6),14,1.49,2450,include=['Hydrau
 render('Sabot',(57.9,-57.9,7),(.9,-.37,.52),6.1,1.33,2550,include=['Iron','Site','Fasteners'])
 render('Cabine',(-43.0,43.0,29.48),(-.29,.95,.27),9.6,1.3,2450,include=['Transport','Drives'])
 render('Renvoi',(15.85,-15.85,112),(-.78,-.4,.52),9,1.45,2450,include=['Drives','Transport'])
+
+render('Portes',(-43.46,43.46,28.05),(-.88,-.52,.09),4.75,1.46,2100,include=['Transport','Drives'])

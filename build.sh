@@ -37,8 +37,9 @@ cp Detail/Eiffel.ifc Delivery/Details/Bearing.ifc
 cp Crown/Eiffel.ifc Delivery/Details/Summit-study.ifc
 cp Cafe/Eiffel.ifc Delivery/Details/Brasserie.ifc
 node -e "const fs=require('fs');fs.writeFileSync('Delivery/Details/Anchor-nuts.ifc',require('./split.js')(fs.readFileSync('Eiffel.ifc','utf8'),['Fasteners'],'hexagon'))"
+python3 cabin_detail.py | node writer.mjs Delivery/Details/Carriage.ifc
 node decode.mjs Delivery/Details/*.ifc
-cp {Elevation,Paris,Parvis,Couronne,Arc,Springing,Premier,Second,Machines,Mouflage,Sabot,Cabine,Renvoi}.png Detail/{Filetage,Joint,BearingSection}.png Cafe/{Names,Dining,Entrance}.png Press/{Wheel,Cylinder,Bank,Press}.png Crown/{Crown,Brackets,Gallery,Mast}.png Delivery/Views/
+cp {Elevation,Paris,Parvis,Couronne,Arc,Springing,Premier,Second,Machines,Mouflage,Sabot,Cabine,Portes,Renvoi}.png Detail/{Filetage,Joint,BearingSection}.png Cafe/{Names,Dining,Entrance}.png Press/{Wheel,Cylinder,Bank,Press}.png Crown/{Crown,Brackets,Gallery,Mast}.png Delivery/Views/
 cp -r Eiffel.ifc Explore.html Layers Elevation.svg ../docs/Sources ../LICENSE Delivery/
 sed "s|(REVIEW.md)|(Checks/review.md)|;s|(../checks/verification.txt)|(Checks/verification.txt)|" ../docs/MODEL.md > Delivery/README.md
 cp ../docs/REVIEW.md Delivery/Checks/review.md

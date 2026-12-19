@@ -44,4 +44,4 @@ The generator writes one JSON line per product with layer, key, name, finish, ve
 
 The original export and a rebuild can differ in header timestamps and spatial GUIDs. The [geometry manifest](checks/geometry.json) hashes the product, point list and face set records in file order. The separate SHA256SUMS file covers the exact bytes of each release asset. Screenshots and renders can vary by graphics driver.
 
-The twelve model files comprise the full tower and eleven layers. The five extra IFC files are isolated studies or selections. Some use local origins. Keep them separate from the federated layers. The browser splitter relies on the supplied writer’s entity order and is specific to this study.
+The twelve model files comprise the full tower and eleven layers. The six extra IFC files are isolated studies or selections. Some use local origins. Keep them separate from the federated layers. The browser splitter relies on the supplied writer’s entity order and is specific to this study.

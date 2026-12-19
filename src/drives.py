@@ -156,14 +156,22 @@ def build(g):
     # Outriggers meet the two adjacent cross beams at their inside faces.
     if j==0 and z>=17.5:
      for v in (-1.10,1.10):
+      if z==57.63 and side<0 and v>0:continue  # stair discharge on this side
       start=shaft(z,setback,v)
       inward=side<0
       face=inner(z) if inward else outer(z)
-      inset=.17 if z>=50 else .275
+      inset=.17 if z>=50 else .4*hypot(1,RUN)
       if not inward and z in (50.5,110.83):face,inset=(35 if z==50.5 else 20.10),.37
       axis=0 if v*side<0 else 1
       end=list(start)
       end[axis]=-face+side*inset
+      if z<50:
+       # Saddle spanning the two edge angles of the lattice girder.
+       def pad(t):
+        q=end.copy();q[axis]+=RUN*t+side*.04*hypot(1,RUN);q[2]+=t
+        return tuple(q)
+       g.beam('Selle de fixation',base,pad(-.68),pad(.68),.21,.08)
+       end=pad(0)
       g.beam('Attache sur arbaletrier',base,start,tuple(end),.12)
     for v in (-1.10,1.10):
      g.beam('Console de guide',base,shaft(z,0,v),shaft(z,setback,v),.11)

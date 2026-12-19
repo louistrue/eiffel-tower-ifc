@@ -102,3 +102,28 @@ def cabin(g,p,z,angle,paint):
   for s in (-1,1):
    rod('Charniere de trappe',INOX,(-.46,s*.28-.068,2.424),(-.46,s*.28+.068,2.424),.019)
    box('Verrou de trappe',INOX,.457,s*.28,2.424,.088,.053,.021)
+  if tier==0 and paint=='#e79b20':
+   # Fives-Lille external operator position, seen beneath the downhill end.
+   box('Plateforme de conduite',STEEL,1.13,0,-1.68,1.10,3.10,.106)
+   box('Surface striee','#65605b',1.13,0,-1.62,1.04,3.04,.014)
+   for sign in (-1,1):
+    y=sign*1.49
+    line('Montant de plateforme',STEEL,(.64,y,-1.63),(.64,y,-.14),.086)
+    line('Echarpe de plateforme',STEEL,(1.61,y,-1.65),(.64,y,-.32),.077)
+    rod('Garde-corps de conduite',STEEL,(1.64,y,-1.63),(1.64,y,-.64),.021)
+    for h in (-1.29,-.96,-.64):
+     rod('Lisse de conduite',STEEL,(.64,y,h),(1.64,y,h),.018)
+     rod('Lisse de conduite',STEEL,(1.64,y,h),(1.64,sign*.44,h),.018)
+    rod('Garde-corps de conduite',STEEL,(1.64,.44*sign,-1.63),(1.64,.44*sign,-.64),.021)
+    box('Armoire de manoeuvre','#594e43',.75,sign*.98,-1.095,.26,.76,1.03)
+    box('Porte de visite','#827364',.89,sign*.98,-1.095,.026,.705,.97)
+    rod('Poignee armoire',INOX,(.918,sign*.73,-1.18),(.918,sign*.73,-1.01),.018)
+    line('Console du siege',STEEL,(1.62,.29*sign,-1.46),(2.017,.29*sign,-.965),.043)
+    line('Pied du siege',STEEL,(1.62,.29*sign,-1.62),(1.62,.29*sign,-.954),.047)
+    line('Dossier du siege',STEEL,(2.019,.29*sign,-.966),(2.019,.29*sign,-.47),.036)
+   box('Assise de conduite','#503426',1.79,0,-.947,.53,.64,.062)
+   for h in (-.78,-.62,-.48):rod('Dossier du siege',STEEL,(2.019,-.29,h),(2.019,.29,h),.018)
+   box('Pupitre','#594e43',.793,0,-1.003,.32,1.12,1.22)
+   for y in (-.24,.24):
+    rod('Levier de conduite',INOX,(.95,y,-.91),(1.23,y,-.565),.018)
+    rod('Pommeau',BLACK,(1.23,y,-.565),(1.27,y,-.516),.039)

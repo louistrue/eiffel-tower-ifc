@@ -31,3 +31,7 @@ The IFC uses tessellated IfcMember and IfcBuildingElementProxy products, grouped
 - Detailed references and assumptions for [the site](Sources/site.md), [visitor floors](Sources/decks.md), [summit](Sources/summit.md) and [hydraulic installation](Sources/hydraulics.md) accompany this file.
 
 See [the correction and uncertainty register](REVIEW.md) and [IFC verification log](../checks/verification.txt).
+
+## Inside a passenger carriage
+
+Open **Details/Carriage.ifc** for the west passenger car, including both compartments, the exterior driving position and the bogies. **05 Cabine** in the explorer places it on its guide rails. [Carriage photos and interpretation](Sources/cars.md)
