@@ -368,7 +368,7 @@ def first(g):
     inner = [(x,-(16.55 if abs(x)>16 else 18.45-1.10*(x/13.65)**2)) for x in xs]
     rim = [(x*(1+1.62/16.55),y*(1+1.62/16.55)) for x,y in inner]
     outside = [(x/16.55*half,-half) for x in xs]
-    cuts = [(-34,-20.1,-34,-20.1),(20.1,34,-34,-20.1)]
+    cuts = [(-34.48,-19.48,-34.48,-19.48),(19.48,34.48,-34.48,-19.48)]
     for i, face in enumerate(FACES):
         s = Side(g,i,'First / '+face+' / ')
         band(s,'promenade deck',outside,rim,cuts,z,.36,PAVING)
@@ -496,7 +496,7 @@ def dining_room(s, terrace, half_width):
 def second(g):
     z, upper = 115.73, 119.55
     half, upper_half, shaft = 20.48, 16.60, 3.50
-    lower_cuts = [(-19.70,-12.70,-19.70,-12.70),(12.70,19.70,-19.70,-12.70)]
+    lower_cuts = [(-20.44,-11.94,-20.44,-11.94),(11.94,20.44,-20.44,-11.94)]
     for i, face in enumerate(FACES):
         s = Side(g,i,'Second lower / '+face+' / ')
         u = Side(g,i,'Second upper / '+face+' / ')
@@ -506,12 +506,14 @@ def second(g):
         upper_outline = [(x*upper_half,-upper_half) for x in pitch]
         stair_x = 8.8 if i in (0,2) else None
         cuts = lower_cuts + ([(7.78,9.82,-17.2,-12.65)] if stair_x else [])
-        band(s,'lower gallery deck',lower_outline,hole,lower_cuts,z,.45,PAVING)
+        stair_notch=[(-2.06,2.05,-4.89,-3.42)] if i==3 else []
+        band(s,'lower gallery deck',lower_outline,hole,lower_cuts+stair_notch,z,.45,PAVING)
         if i==3: cuts=cuts+[(-3,3,-4.88,-3.45)]
         band(u,'upper terrace deck',upper_outline,hole,cuts,upper,.34,PAVING[::-1])
         rail(s,'tall promenade screen',[(-half+.15,-half+.15),(half-.15,-half+.15)], z,2.18,'screen')
         frieze(s,half,2*half-.18,z)
-        rail(s,'transfer shaft guard',[(-shaft,-shaft-.135),(shaft,-shaft-.135)],z,1.14)
+        for a,b in ([(-shaft,-2.06),(2.05,shaft)] if i==3 else [(-shaft,shaft)]):
+            rail(s,'transfer shaft guard',[(a,-shaft-.135),(b,-shaft-.135)],z,1.14)
         if stair_x:
             for start,end in ((-12.65,7.78),(9.82,12.65)):
                 rail(u,'upper promenade',[ (start,-upper_half+.10),(end,-upper_half+.10)],upper)

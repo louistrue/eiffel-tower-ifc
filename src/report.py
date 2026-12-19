@@ -29,6 +29,9 @@ with open('disconnected.tsv','w') as f:
 # Depth alone misses a thin wire passing entirely through a slab.
 def interface(x,y):
  layers={x[0],y[0]}
+ if layers=={'Drives'} and {x[2],y[2]} in ({'Cabine','Suspente'},{'Cabine','Entretoise'},{'Support des guides de lest','Cables de traction'}):return 'reeving and car'
+ if layers=={'Site','Transport'} and x[2].endswith(('door track','canopy','inclined ashlar bed')):return 'plant versus entrance'
+ if layers=={'Decks','Steps'} and 'lower gallery deck' in x[2]:return 'maintenance stair'
  if layers=={'Hydraulics','Site'} and 'Câble' in x[2]+y[2]:return 'rope penetrations'
  if layers=={'Drives','Steps'}:return 'access stairs'
  if layers=={'Transport','Drives'}:

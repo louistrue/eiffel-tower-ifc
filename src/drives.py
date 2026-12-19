@@ -56,7 +56,7 @@ def build(g):
      for u in (-d+.15,-3.76):
       g.beam('Pied de quai',dark,p(0,u,v),p(z-.16,u,v),.14)
    else:
-    d=(running(z)-(20.1 if z==57.63 else 12.70))*sqrt(2)
+    d=(running(z)-(19.48 if z==57.63 else 11.94))*sqrt(2)
    # Follow the inside corner of the aperture with two mitred half decks.
    for side in (-1,1):
     outline=[(-3.62,0),(-3.62,1.2),(-d+(1.2 if z>7 else 0),1.2),(-d,0)]
@@ -67,8 +67,10 @@ def build(g):
     for x in (-d,-3.62):g.beam('Montant de quai',dark,p(z,x,v),add(p(z,x,v),(0,0,1.15)),.07)
     g.beam('Protection de quai',base,add(p(z,-d,v),(0,0,1.15)),add(p(z,-3.62,v),(0,0,1.15)),.09)
  g.zone='Duplex / traction'
- for z in (115.73,278.52):
-  g.beam('Support des guides de lest',base,(-2.32,2,z),(2.32,2,z),.12)
+ for z in (115.93,278.52):
+  for x in (-2.08,-.22,.22,2.08):
+   g.beam('Support des guides de lest',base,(x,2,z),(x,2.26,z),.12)
+  g.beam('Traverse des guides de lest',base,(-2.32,2.26,z),(2.32,2.26,z),.12)
   for x in (-2.32,2.32):g.beam('Retour sur poteau',base,(x,2,z),(x,2.26,z),.12)
  for x,z in [(-1.15,154),(1.15,233)]:
   other=115.73+276.13-z
@@ -113,29 +115,36 @@ def build(g):
    return (-c-.7071*(a-v),-c-.7071*(a+v),z)
   angle=pi/4
   col='#575e5d' if side<0 else '#896037'
+  # Each car runs between its guides. The separate return lane is
+  # transverse to the slope so its ropes cannot descend through the car.
   for a,b in zip([.2]+Z[:11],Z[:12]):
-   for v in (-1.02,1.02):
+   for v in (-1.10,1.10):
     g.beam('Rail en T',dark,shaft(a,0,v),shaft(b,0,v),.13,.17)
     g.beam('Patin de guidage',edge,shaft(a,0,v*.945),shaft(b,0,v*.945),.15,.055)
    for j in range(5):
     z=a+j*(b-a)/5
-    g.beam('Entretoise',base,shaft(z,0,-1.07),shaft(z,0,1.07),.13)
-   g.beam('Longeron technique',base,shaft(a,0,-1.04),shaft(a,0,1.04),.26)
+    setback=side*(1.98 if z<60 else 1.47)
+    for v in (-1.10,1.10):
+     g.beam('Console de guide',base,shaft(z,0,v),shaft(z,setback,v),.11)
+    g.beam('Entretoise',base,shaft(z,setback,-1.16),shaft(z,setback,1.16),.13)
   def fixed(u,v,h):return add(shaft(114,u,v),(0,0,h))
-  g.rod('Arbre',dark,fixed(0,-1.2,0),fixed(0,1.2,0),.11,16)
-  g.rod('Moteur',col,fixed(0,.4,0),fixed(0,.92,0),.37,20)
-  for v in (-1.02,1.02):
-   g.box('Palier',dark,fixed(0,v,0),(.48,.27,.49),angle)
-  for v in (-.19,0,.19):
-   g.rod('Poulie motrice',edge,fixed(0,v-.08,0),fixed(0,v+.08,0),.52,24)
-   for t in (-1,1):
-    first=z0+2.45 if t==1 else .25
-    start=add(shaft(z0+1.225,.52,v),(0,0,1.225)) if t==1 else shaft(first,-.52,v)
+  g.rod('Arbre',dark,fixed(-1,.81,0),fixed(1,.81,0),.11,16)
+  g.rod('Moteur',col,fixed(.42,.81,0),fixed(.78,.81,0),.37,20)
+  for u in (-.9,.9):
+   g.box('Palier',dark,fixed(u,.81,0),(.24,.46,.44),angle)
+   g.beam('Sommier de poulie',base,fixed(u,-1.13,-.29),fixed(u,1.94,-.29),.18)
+  for v in (-1.1,1.1):
+   g.beam('Longeron technique',base,fixed(-1,v,-.29),fixed(1,v,-.29),.18)
+  for u in (-.19,0,.19):
+   g.rod('Poulie motrice',edge,fixed(u-.08,.81,0),fixed(u+.08,.81,0),.81,32)
+   for v in (0,1.62):
+    first=z0+2.45 if v==0 else 2.51
+    start=add(shaft(z0+1.225,u,0),(0,0,1.225)) if v==0 else shaft(first,u,v)
     for z in [a for a in Z if first<a<114]+[114]:
-     end=shaft(z,.52*t,v);g.rod('Suspente',dark,start,end,.015);start=end
-   for j in range(12):
-    def arc(t):return fixed(.52*cos(t),v,.52*sin(t))
-    g.rod('Mouflage',dark,arc(j*pi/12),arc((j+1)*pi/12),.015)
+     end=shaft(z,u,v);g.rod('Suspente',dark,start,end,.015);start=end
+   for j in range(24):
+    def arc(t):return fixed(u,.81+.81*cos(t),.81*sin(t))
+    g.rod('Mouflage',dark,arc(j*pi/24),arc((j+1)*pi/24),.015)
   def body(u=0,v=0):return add(shaft(z0+1.225,u,v),(0,0,-1.225))
   for h,d,c in ((.08,.16,dark),(.35,.39,col),(1.39,1.69,'#51626a'),(2.34,.22,col)):
    g.box('Cabine',c,add(body(),(0,0,h)),(1.66,1.84,d),angle)
@@ -147,4 +156,4 @@ def build(g):
     pt=add(body(0,v),(0,0,h))
     g.rod('Galet',dark,add(pt,(-v*.067,v*.067,0)),add(pt,(v*.12,-v*.12,0)),.17,14)
   for j in range(14):
-   g.box('Lest de retour',dark,add(shaft(.25,-.52,0),(0,0,.1+j*.16)),(.32,1.25,.16),angle)
+   g.box('Lest de retour',dark,add(shaft(.25,0,1.62),(0,0,.1+j*.16)),(1.25,.32,.16),angle)

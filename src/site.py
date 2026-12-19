@@ -70,6 +70,7 @@ def footing(g, rng, label, x, y):
 def portal(g, label, x, y, sy, stairs):
     """Portal coordinates are local to the inward flank of each pillar."""
     angle = 0 if sy < 0 else pi
+    recess = .67 if label.startswith("North") else 0
     tx, ty = cos(angle), sin(angle)
     fx, fy = 0, -sy
 
@@ -77,6 +78,11 @@ def portal(g, label, x, y, sy, stairs):
         return x + tx * u + fx * v, y + ty * u + fy * v, z
 
     def part(name, color, u, v, z, w, d, h):
+        if name in ("door jamb","door track","recessed glazing","glazing mullion"):
+            v+=recess
+        if name=="canopy":
+            v+=recess/2
+            d-=recess
         g.box(label + " " + name, color, point(u, v, z), (w, d, h), angle=angle)
 
     part("entrance threshold", "#aaa08e", 0, 6.3, .08, 5.2, 6.7, .16)
