@@ -24,7 +24,7 @@ const views=[
  ['02   Le parvis',[0,26,0],[16,-24,136]],
  ['03   Palmettes',[0,39,44],[7,-5,25]],
  ['04   Sabot',[57.9,7,57.9],[5,2.9,4],['Fasteners','Iron','Site']],
- ['05   Cabine',[-37.5,29,-37.5],[10,3,7],['Transport','Drives']],
+ ['05   Cabine',[-43,29.48,-43],[-3,2,-7],['Transport','Drives']],
  ['06   Poulies',[15.85,112,15.85],[-6,4,6],['Transport','Drives']],
  ['07   Fives-Lille',[61,-4,61],[5,24,-27],['Hydraulics']],
  ['08   Mouflage',[53.4,-4,53.4],[4,11,-6],['Hydraulics']],

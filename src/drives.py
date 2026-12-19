@@ -13,7 +13,7 @@ def build(g):
     if j%2==0:g.beam(name+' rayon',edge,pt(0,0),pt(r*cos(t),r*sin(t)),r*.085)
     for d in [-.044,.044]:g.beam(name+' joue',base,pt(r*cos(t),r*sin(t),d),pt(r*cos(s),r*sin(s),d),r*.072,.05)
   zcar={1:27,3:47,0:82}[k];angle=pi/4+k*pi/2
-  def car(u,v):return p(zcar,-.33+.70*(u+.33)+sqrt(2)*(running(zcar+4.55)-running(zcar))-.48,v)
+  from cars import PITCH
   def wheelpt(x,y,v):return offset(112+y,-1.35+x,v)
   g.rod('Arbre de renvoi',dark,wheelpt(0,0,-2.17),wheelpt(0,0,2.17),.15,16)
   for v in (-1.45,-1.35,-1.25,1.25,1.35,1.45):
@@ -23,26 +23,49 @@ def build(g):
     def w(t):return wheelpt(.9*cos(t),.9*sin(t),v)
     g.rod('Cable en gorge',dark,w(i*pi/16),w((i+1)*pi/16),.014)
    a=wheelpt(-.9,0,v)
-   for z in [z for z in Z[::-1] if zcar+4.55<z<=110.83]+[zcar+4.55]:
+   for z in [z for z in Z[::-1] if zcar+PITCH-.06<z<=110.83]+[zcar+PITCH-.06]:
     b=p(z,-2.25,v)
     g.rod('Cable porteur',dark,a,b,.014);a=b
-   g.rod('Douille de cable',edge,a,add(a,(0,0,-.42)),.06)
+   g.rod('Douille de cable',edge,a,p(zcar+PITCH-.48,-2.25,v),.042,12)
   for v in (-1.94,1.94):
    g.box('Palier a semelle',base,wheelpt(0,0,v),(.79,.41,.72),angle)
    g.beam('Console de palier',dark,offset(111.55,-3.6,v),offset(111.55,.92,v),.39)
-   for h in (0,3.8):
-    def bogie(x,y,s):return add(p(zcar+.24+h,-(.322+.21)*hypot(1,sqrt(2)*(running(zcar+h+.5)-running(zcar+h))*2)+x,s),(0,0,y))
-    g.beam('Longeron de bogie',dark,bogie(0,0,copysign(1.78,v)),add(car(-.33,v),(0,0,.24+h)),.14)
-    wheel('Galet de chassis',bogie,copysign(1.78,v),.31)
-    g.rod('Essieu',dark,bogie(0,0,copysign(1.59,v)),bogie(0,0,v),.095)
-   for u in (-3.7,-.33):g.beam('Montants de chassis',edge,car(u,v),add(car(u,v),(0,0,4.42)),.118)
-   g.beam('Traverse du toit',base,add(car(-3.72,v),(0,0,4.38)),add(car(-.32,v),(0,0,4.38)),.15)
-  for v in (-1.35,1.35):
-   g.box('Plaque de suspension',dark,add(car(-2.38714,v),(0,0,4.45)),(.48,.48,.09),angle)
-   for u in (-2.65,-2.13):
-    for d in (-.16,.16):
-     q=add(car(u,v+d),(0,0,4.49));g.rod('Ecrou de suspension',edge,q,add(q,(0,0,.06)),.04,6)
-  for v in (-1.3,1.3):g.beam('Suspension cabine',dark,add(car(-3.7,v),(0,0,4.38)),add(car(-.31,v),(0,0,4.38)),.17)
+  # Outboard wheelsets and cradles under the two stepped passenger modules.
+  for s in (-1,1):
+   def runner(z):
+    slope=sqrt(2)*(running(z+.01)-running(z-.01))/.02
+    return (.31+.21)*hypot(1,slope)
+   for h in (0,PITCH):
+    floor=zcar+h
+    z=floor-.59
+    def bogie(x,y,v):return add(p(z,runner(z)+x,v),(0,0,y))
+    wheel('Galet de chassis',bogie,s*1.78,.31,24)
+    g.rod('Essieu',dark,bogie(0,0,s*1.59),bogie(0,0,s*2.16),.09,16)
+    g.rod('Chapeau de moyeu',edge,bogie(0,0,s*2.16),bogie(0,0,s*2.20),.125,16)
+    for j in range(6):
+     x=.09*cos(j*pi/3);y=.09*sin(j*pi/3)
+     g.rod('Boulon de moyeu',dark,bogie(x,y,s*2.2),bogie(x,y,s*2.218),.017,6)
+    def under(u,v,d):return add(p(floor,u,s*v),(0,0,d))
+    # A deep cheek below the lower floor and an inclined outside cheek
+    # below the upper one leave the lower roof free.
+    A=bogie(0,0,s*2.095)
+    B=under(1.05,2.095,-.245)
+    C=under(3.32,2.095,-.245)
+    g.beam('Longeron de bogie',dark,B,C,.15,.16)
+    for q in (B,C):
+     g.beam('Console de chassis',dark,A,q,.135,.14)
+     g.beam('Attache de berceau',edge,q,add(q,sub(under(0,1.90,0),under(0,2.095,0))),.12)
+    if not h:lower=A
+    else:g.beam('Timon incline',dark,lower,A,.16,.20)
+   # Outboard forks reach around the rails to the crosshead below the track.
+   head=zcar+PITCH-.48
+   g.beam('Fourche de traction',dark,p(head,-2.25,s*2.095),A,.16,.18)
+   g.box('Plaque de suspension',edge,p(head,-2.25,s*1.35),(.36,.54,.09),angle)
+   for dv in (-.22,.22):
+    for u in (-2.38,-2.12):
+     q=p(head,u,s*1.35+dv)
+     g.rod('Ecrou de suspension',dark,q,add(q,(0,0,.085)),.034,6)
+  g.beam('Suspension cabine',dark,p(head,-2.25,-2.17),p(head,-2.25,2.17),.24,.22)
   g.beam('Traverse des paliers',base,offset(111.39,-1.35,-4.85),offset(111.39,-1.35,4.85),.42)
   if k==0:
    for v in (-.77,.77):
@@ -130,14 +153,18 @@ def build(g):
     z=a+j*(b-a)/5
     setback=side*(.38 if z>100 and side>0 else .95 if z<6.5 else 1.98 if z<60 else 1.47)
     if side>0 and abs(z-8.7)<.01:setback=1.39
-    # Triangulate the back of the guides to the outward chord at panel nodes.
-    # The exact console pattern is inferred. Terminate just within the chord face.
+    # Outriggers meet the two adjacent cross beams at their inside faces.
     if j==0 and z>=17.5:
-     corner=side*interp(z,D)/sqrt(2)
-     q=-interp(z,W)-.7071*(corner-side*(.5 if z<50 else .36))
-     target=(q,q,z)
      for v in (-1.10,1.10):
-      g.beam('Attache sur arbaletrier',base,shaft(z,setback,v),target,.145)
+      start=shaft(z,setback,v)
+      inward=side<0
+      face=inner(z) if inward else outer(z)
+      inset=.17 if z>=50 else .275
+      if not inward and z in (50.5,110.83):face,inset=(35 if z==50.5 else 20.10),.37
+      axis=0 if v*side<0 else 1
+      end=list(start)
+      end[axis]=-face+side*inset
+      g.beam('Attache sur arbaletrier',base,start,tuple(end),.12)
     for v in (-1.10,1.10):
      g.beam('Console de guide',base,shaft(z,0,v),shaft(z,setback,v),.11)
     g.beam('Entretoise',base,shaft(z,setback,-1.16),shaft(z,setback,1.16),.13)

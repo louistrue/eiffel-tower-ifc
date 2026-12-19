@@ -218,7 +218,7 @@ def transport(g):
     g.beam('Support rails',dark,p(a,.26,-D[j]*.707+(.65 if j else 2.45)),p(a,.26,D[j]*.707-(.65 if j else 2.45)),.37)
    z=[82,27,0,47][k];angle=pi/4+k*pi/2
    from cars import cabin
-   cabin(g,lambda zz,u,v:p(zz,-.33+.70*(u+.33)+sqrt(2)*(running(z+4.55)-running(z))-.48,v),z,angle,['#997332','#b12d1e','#997332','#c09232'][k])
+   cabin(g,p,z,angle,'#ae2425' if k==0 else '#e79b20')
    if k==0:
     for v in (-1.45,-1.35,-1.25,1.25,1.35,1.45):
      g.rod('Cable de lest',dark,p(6.5,-.45,v),p(3.66,-.45,v),.014)
