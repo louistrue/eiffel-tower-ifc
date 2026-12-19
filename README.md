@@ -8,23 +8,17 @@ I directed this 330 m reconstruction through a T3 Code thread. I set the brief, 
 
 The tower was the second of two studies I directed this way. [Manhattan in IFC](https://github.com/louistrue/manhattan-ifc) took IFC-Lite to city scale. In Paris I wanted the view from across the gardens to hold up all the way down to the exposed thread on an anchor rod.
 
-**44 min 09 s elapsed** · 4 delegated runs · 118,500 output tokens
+## How we built it in T3 Code
 
-<details>
-<summary>Time and token breakdown · 18 December 2026</summary>
+**44 minutes** from the first brief to the checked tower on 18 December 2026. Three agents started with different parts of the structure. My request to follow the lift mechanism down to its fasteners brought in a fourth.
 
-The main T3 thread took one run to model and check the release. Elapsed time includes waits and review between the first request and the completed model. Delegated runs overlapped. The Manhattan and Eiffel threads finished modeling within 21 seconds of each other.
+| Codex model | Responsibility | Uncached input | Cached input | Output |
+| --- | --- | ---: | ---: | ---: |
+| **GPT-6.3 Astra** | Built the iron frame, stairs and connections, assembled the tower and checked the IFC | 278,388 | 22,169,729 | 61,631 |
+| **GPT-6.2 Sol** | Modeled the site, visitor decks, summit and hydraulic machinery in four delegated runs | 221,515 | 3,280,419 | 56,869 |
+| **Total tokens** | | **499,903** | **25,450,148** | **118,500** |
 
-| Work | Input tokens | Of which cached | Output tokens |
-| --- | ---: | ---: | ---: |
-| Main thread · GPT-6.3 Astra | 22,448,117 | 22,169,729 | 61,631 |
-| 4 delegated runs · GPT-6.2 Sol | 3,501,934 | 3,280,419 | 56,869 |
-| **Modeling and checks** | 25,950,051 | 25,450,148 | 118,500 |
-| Publication, separate · 6 min 55 s | 5,502,748 | 5,464,317 | 15,289 |
-
-We summed the usage recorded for each Codex turn in T3. Repeated context accounts for much of the input. Cached tokens are already included in input, and reasoning tokens in output. The records contain no billed amount. Later QA, documentation and video work are excluded.
-
-</details>
+*98% of input was cached as the agents reused context. T3 recorded tokens across overlapping runs, including reasoning in output. Time and tokens cover modeling and checks. Publishing took another 7 minutes.*
 
 ## Set the silhouette, then look up from the plaza
 
@@ -32,7 +26,7 @@ We summed the usage recorded for each Codex turn in T3. Repeated context account
 | --- | --- |
 | The 29-bay profile, from stone piers to broadcast mast. | Scrollwork inside the arches and the double lattice below the first floor. |
 
-The coordinating agent split the site, visitor decks and summit among three T3 agents and built the iron frame around a published table of 29 structural bays. A comparison between Eiffel’s elevation and a frontal photograph showed where the drawing simplified the arch. The agent modeled the scrollwork and the two layers of lattice separately, so you can see their depth from the esplanade. The modules came together on common floor heights and connection points. [Dimensioned elevation](docs/Elevation.svg) · [How the parts meet](PROCESS.md) · [Sources and dimensions](docs/MODEL.md)
+Astra used a published table of 29 structural bays to place the ironwork. A comparison between Eiffel’s elevation and a frontal photograph showed where the drawing simplified the arch. The agent modeled the scrollwork and the two layers of lattice separately, so you can see their depth from the esplanade. The modules came together on common floor heights and connection points. [Dimensioned elevation](docs/Elevation.svg) · [How the parts meet](PROCESS.md) · [Sources and dimensions](docs/MODEL.md)
 
 ## Follow the load, then follow a rope
 
