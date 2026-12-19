@@ -23,10 +23,11 @@ python3 audit.py "${layers[@]}"
 python3 sample.py
 python3 junctions.py
 python3 contacts.py
+python3 travel.py
 g++ -std=c++17 -O2 contacts.cpp -o contacts
 ./contacts
 python3 report.py
-cp {contacts,deep,duplicates,disconnected,interfaces}.tsv Delivery/Checks/
+cp {contacts,deep,duplicates,disconnected,interfaces,travel}.tsv Delivery/Checks/
 } 2>&1 | tee Delivery/Checks/verification.txt
 ../node_modules/.bin/esbuild inspect.js --bundle --minify --outfile=inspect.bundle.js
 python3 viewer.py

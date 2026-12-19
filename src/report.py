@@ -61,3 +61,12 @@ with open('interfaces.tsv','w') as f:
   xyz=[(max(a,c)+min(b,e))/2 for (a,b),(c,e) in zip(bounds[i],bounds[j])]
   print(kind,' | '.join(names[i]),' | '.join(names[j]),d,' '.join('%.3f'%t for t in xyz),sep='\t',file=f)
 print('Interfaces for review',Counter(k for k,*_ in records))
+travel=Counter()
+with open('travel.tsv','w') as f:
+ print('moving part','stationary part','swept overlap m',sep='\t',file=f)
+ for line in open('travel-pairs.tsv'):
+  a,b,d=line.split()
+  x,y=names[int(a)],names[int(b)]
+  travel[(x[2],y[2])]+=1
+  print(' | '.join(x),' | '.join(y),d,sep='\t',file=f)
+print('West carriage swept overlaps above 0.1 mm',travel)

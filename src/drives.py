@@ -34,7 +34,7 @@ def build(g):
   for s in (-1,1):
    def runner(z):
     slope=sqrt(2)*(running(z+.01)-running(z-.01))/.02
-    return (.31+.21)*hypot(1,slope)
+    return .22+(.31*cos(pi/24)+.31*.036+.06)*hypot(1,slope)
    for h in (0,PITCH):
     floor=zcar+h
     z=floor-.59

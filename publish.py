@@ -8,7 +8,7 @@ dist=Path('dist')
 dist.mkdir(exist_ok=True)
 release='https://github.com/louistrue/eiffel-tower-ifc/releases/download/v1.1.0/'
 repo='https://github.com/louistrue/eiffel-tower-ifc/blob/v1.1.0/'
-for fname in ['browser.txt','verification.txt','contacts.tsv','interfaces.tsv','deep.tsv','disconnected.tsv','duplicates.tsv']:
+for fname in ['browser.txt','verification.txt','contacts.tsv','travel.tsv','interfaces.tsv','deep.tsv','disconnected.tsv','duplicates.tsv']:
     copy2(root/'Checks'/fname,Path('checks')/fname)
 copy2('checks/geometry.json',root/'Checks')
 copytree(root/'Views',web/'Views',dirs_exist_ok=True)

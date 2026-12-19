@@ -47,9 +47,40 @@ double depth(const S&a,const S&b){
  }
  return m;
 }
+// Extrude a moving convex solid through the 11 m vertical interval in the
+// camera shot. New faces are spanned by each original edge and the motion.
+void travel(const vector<S>& shapes){
+ ifstream f("travel.dat"); double run;
+ if(!(f>>run))throw runtime_error("missing motion table");
+ vector<int>kind(shapes.size());
+ vector<int>moving,fixed;
+ for(auto &v:shapes){
+  if(!(f>>kind[v.id]))throw runtime_error("truncated motion table");
+  if(kind[v.id]==1)moving.push_back(v.id);
+  if(!kind[v.id]&&v.h.z>=17&&v.l.z<=37&&v.l.x<=-30&&v.h.y>=30)fixed.push_back(v.id);
+ }
+ ofstream out("travel-pairs.tsv");
+ for(auto i:moving){
+  S v=shapes[i];V direction{run,-run,1};
+  for(auto e:v.e)axis(v.n,e.cross(direction));
+  axis(v.e,direction);
+  v.p.clear();
+  for(double z:{-7.15,3.85})for(auto p:shapes[i].p)
+   v.p.push_back({p.x+run*z,p.y-run*z,p.z+z});
+  for(auto j:fixed){
+   const S &b=shapes[j];
+   if(b.h.x<v.l.x-run*7.15||b.l.x>v.h.x+run*3.85||
+      b.h.y<v.l.y-run*3.85||b.l.y>v.h.y+run*7.15||
+      b.h.z<v.l.z-7.15||b.l.z>v.h.z+3.85)continue;
+   double d=depth(v,b);
+   if(d>eps)out<<i<<'\t'<<j<<'\t'<<d<<'\n';
+  }
+ }
+}
 int main(){
  if(!freopen("shapes.dat","r",stdin))return 1;ios::sync_with_stdio(false);cin.tie(nullptr);
  vector<S>s;int a,b;while(cin>>a>>b){S v;v.id=s.size();v.read(a,b);s.push_back(move(v));}
+ travel(s);
  sort(s.begin(),s.end(),[](auto&a,auto&b){return a.l.z<b.l.z;});
  ofstream out("pairs.tsv");long candidates=0,hits=0;
  vector<const S*>active;
