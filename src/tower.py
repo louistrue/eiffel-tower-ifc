@@ -114,14 +114,14 @@ def iron(g):
      grid(g,p,{4:12,9:14,10:5}[j],1,.32,.24,color,d==1)
    if j in (4,10):
     z=za=50.5 if j==4 else 110.83;zb=56.9 if j==4 else 115
-    L=35.0 if j==4 else 19.45
-    for side in [L,L-(15.8 if j==4 else 8.6)]:
+    L=35.0 if j==4 else 20.10
+    for side in [L,L-(15.8 if j==4 else 9.25)]:
      for t in (z,zb-.3):g.beam('Longeron de plancher',dark,rot(-side,side,t,k),rot(side,side,t,k),.74,.6)
      grid(g,lambda x,f:rot((2*x-1)*side,side,z+(zb-z)*f,k),18 if j==4 else 12,1,.35,.29,color,True)
     for side in (1,):
      for q in (outer,inner):
       at=rot(side*q(z),q(z),z,k)
-      target=L if q==outer else L-(15.8 if j==4 else 8.6)
+      target=L if q==outer else L-(15.8 if j==4 else 9.25)
       g.beam('Gousset de rive',base,at,rot(side*target,target,z,k),.42)
 def arches(g):
  # Plate VII, fig. 1 is a developed face. Circular arcs in that plane
@@ -215,7 +215,7 @@ def transport(g):
     for i in range(8):
      z=a+(b-a)*i/8
      g.beam('Traverse',base,p(z,0,-1.93),p(z,0,1.93),.14)
-    g.beam('Support rails',dark,p(a,.26,-D[j]*.707+.65),p(a,.26,D[j]*.707-.65),.37)
+    g.beam('Support rails',dark,p(a,.26,-D[j]*.707+(.65 if j else 2.45)),p(a,.26,D[j]*.707-(.65 if j else 2.45)),.37)
    z=[82,27,0,47][k];angle=pi/4+k*pi/2
    from cars import cabin
    cabin(g,lambda zz,u,v:p(zz,-.33+.70*(u+.33)+sqrt(2)*(running(z+4.55)-running(z))-.48,v),z,angle,['#997332','#b12d1e','#997332','#c09232'][k])

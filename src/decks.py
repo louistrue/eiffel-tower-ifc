@@ -273,8 +273,8 @@ def counter(s, name, x, y, z, width, color, macarons=False):
         for j in range(0,int(width/.18),1 if macarons else 3):
             col = ('#b7798c','#d7b568','#8a9a70','#c38260')[j%4] if macarons else '#9a6948'
             s.rod(name+' display goods', col,
-                  (x-width/2+.14+j*.18,y-.29,h+.012),
-                  (x-width/2+.14+j*.18,y-.29,h+.067), .045, 6)
+                  (x-width/2+.14+j*.18,y-.18,h+.012),
+                  (x-width/2+.14+j*.18,y-.18,h+.067), .045, 6)
 
 
 def pavilion(s, kind, z, length, outer, inner, height):
@@ -572,7 +572,7 @@ def second(g):
         else:
             kiosk(u,'LA VERRIERE',0,-10.0,upper,10.0,4.2,2.68)
             for x in (-3.2,0,3.2):
-                counter(u,'La Verrière model display',x,-9.9,upper+.10,2.35,IRON)
+                counter(u,'La Verrière model display',x,-9.9,upper+.09,2.35,IRON)
             for x in range(-4,5):
                 u.beam('La Verrière glazing rib',IRON,(x,-12.1,upper+2.79),
                        (x,-7.9,upper+2.79),.045)

@@ -22,6 +22,9 @@ jobs:
           node-version: '24'
       - name: Install geometry and browser dependencies
         run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y libegl1-mesa-dev libgl1-mesa-dri libgl-dev
+
           npm ci --no-fund --no-audit
           python -m pip install -r requirements.txt
           npx playwright install chromium --only-shell
@@ -65,3 +68,17 @@ jobs:
             docs/Details
             docs/*.html
             docs/Elevation.svg
+      - name: Save decoded geometry for independent camera review
+        run: |
+          mkdir review
+          for name in Tower Detail Cafe Press; do
+            dir=build/$name
+            if [ "$name" = Tower ]; then dir=build; fi
+            cp "$dir/decoded.bin" "review/$name.bin"
+            grep -E '^#[0-9]+=IFC(MEMBER|BUILDINGELEMENTPROXY)\(' "$dir/Eiffel.ifc" > "review/$name.ids"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: decoded
+          retention-days: 1
+          path: review

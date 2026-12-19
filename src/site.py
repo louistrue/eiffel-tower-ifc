@@ -86,7 +86,7 @@ def portal(g, label, x, y, sy, stairs):
         for z in (.21, .44, 2.32, 2.72):
             part("pier band", STONE[1], side * 2.34, 7.4, z, .86, .94, .12)
         for z in (.8, 1.36, 1.92):
-            part("pier bed joint", "#a89a85", side * 2.34, 7.85, z, .76, .035, .022)
+            part("pier bed joint", "#a89a85", side * 2.34, 7.838, z, .76, .035, .022)
 
     # Flat-topped façade with a real segmental soffit opening.
     n = 17
@@ -134,7 +134,7 @@ def portal(g, label, x, y, sy, stairs):
 
 
 def stanchion(g, x, y):
-    g.rod("queue post foot", "#59594e", (x, y, .008), (x, y, .045), .14, 8)
+    g.rod("queue post foot", "#59594e", (x, y, 0), (x, y, .045), .14, 8)
     g.rod("queue stanchion", IRON, (x, y, .04), (x, y, 1.04), .038, 8)
     box(g, "stanchion belt housing", "#767466", x, y, 1.02, .10, .10, .10)
 
@@ -518,7 +518,7 @@ def build(g):
         for x in range(-32, 33, 4):
             if (y < 0 and -18 < x < -10) or (y > 0 and abs(x) < 5):
                 continue
-            g.rod("perimeter limestone bollard", STONE[1], (x, y, -.005),
+            g.rod("perimeter limestone bollard", STONE[1], (x, y, -.04),
                   (x, y, .66), .24, 10)
     for side in (-1, 1):
         garden(g, rng, side)

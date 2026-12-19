@@ -50,8 +50,19 @@ def build(g):
     for q in range(7):g.rod('Ailettes',dark,wheelpt(0,0,v-.33+q*.11),wheelpt(0,0,v-.3+q*.11),.56,20)
   for z in (6.5,57.63,115.73):
    # approach from inside towards shaft
-   d=interp(z,D)*.707-.94
-   g.box('Passerelle de station',base,p(z-.09,-(d+3.62)/2,0),(max(.28,d-3.62),2.4,.18),angle)
+   if z==6.5:
+    d=5.45
+    for v in (-1.1,1.1):
+     for u in (-d+.15,-3.76):
+      g.beam('Pied de quai',dark,p(0,u,v),p(z-.16,u,v),.14)
+   else:
+    d=(running(z)-(20.1 if z==57.63 else 12.70))*sqrt(2)
+   # Follow the inside corner of the aperture with two mitred half decks.
+   for side in (-1,1):
+    outline=[(-3.62,0),(-3.62,1.2),(-d+(1.2 if z>7 else 0),1.2),(-d,0)]
+    if side<0:outline.reverse()
+    g.mesh('Passerelle de station',base,[add(p(z,u,side*v),(0,0,h)) for h in (-.18,0) for u,v in outline],prism(4))
+   if z>7:d-=1.1
    for v in (-1.1,1.1):
     for x in (-d,-3.62):g.beam('Montant de quai',dark,p(z,x,v),add(p(z,x,v),(0,0,1.15)),.07)
     g.beam('Protection de quai',base,add(p(z,-d,v),(0,0,1.15)),add(p(z,-3.62,v),(0,0,1.15)),.09)
@@ -97,7 +108,7 @@ def build(g):
  for side,z0 in [(-1,33),(1,75)]:
   g.zone='Sud / '+('Monte-charge 4 t' if side<0 else 'Le Jules Verne')
   def shaft(z,u=0,v=0):
-   c=interp(z,W)
+   c=interp(max(6.5,z),W)
    a=side*(2.25+.127*(interp(z,D)-7))+u
    return (-c-.7071*(a-v),-c-.7071*(a+v),z)
   angle=pi/4
