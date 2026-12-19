@@ -24,12 +24,12 @@ NAMES = (
 )
 # Each string describes a continuous stroke on a 3 x 5 grid read top to bottom.
 FONT = {
-    'A': ('c312e', '68'), 'B': ('c01576', '678bdc'),
+    'A': ('c312e', '68'), 'B': ('c01576', '78bdc'),
     'C': ('2139de',), 'D': ('c015bdc',),
     'E': ('20ce', '68'), 'F': ('20c', '68'), 'G': ('2139db87',),
     'H': ('0c', '2e', '68'), 'I': ('02', '1d', 'ce'), 'J': ('02bc9',),
     'K': ('0c', '26e'), 'L': ('0ce',), 'M': ('c072e',), 'N': ('c0e2',),
-    'O': ('135bd931',), 'P': ('c02586',), 'Q': ('135bd931', '7e'),
+    'O': ('15bd931',), 'P': ('c02586',), 'Q': ('15bd931', '7e'),
     'R': ('c02586', '6e'), 'S': ('2068ec',), 'T': ('02', '1d'),
     'U': ('09db2',), 'V': ('0d2',), 'W': ('0c7e2',),
     'X': ('0e', '2c'), 'Y': ('072', '7d'), 'Z': ('02ce',),
@@ -144,9 +144,13 @@ def label(s, text, x, y, z, height, color=GOLD, outward=True, max_width=99):
         return x + offset * direction, y, z + height * (.5 - row/4)
 
     for j, char in enumerate(text):
+        seen=set()
         for stroke in FONT[char]:
             indices = [int(k, 16) for k in stroke]
             for a, b in zip(indices, indices[1:]):
+                key=tuple(sorted((a,b)))
+                if key in seen:continue
+                seen.add(key)
                 s.beam(text, color, node(a, j), node(b, j), height*.082, height*.065)
 
 
@@ -158,8 +162,11 @@ def rail(s, name, path, z, height=1.16, style='iron'):
             p, q = lerp(a, b, i/count), lerp(a, b, (i+1)/count)
             s.beam(name+' coping', EDGE, (*p, z+height), (*q, z+height), .09, .065)
             s.beam(name+' shoe', DARK, (*p, z+.12), (*q, z+.12), .075, .065)
-            s.box(name+' base plate', DARK, (*p, z+.035), (.17, .17, .07))
-            s.beam(name+' standard', IRON, (*p, z+.05), (*p, z+height), .075)
+            if not hasattr(s,'standards'):s.standards=set()
+            if (p,z,height) not in s.standards:
+                s.standards.add((p,z,height))
+                s.box(name+' base plate', DARK, (*p, z+.035), (.17, .17, .07))
+                s.beam(name+' standard', IRON, (*p, z+.05), (*p, z+height), .075)
             if style == 'glass':
                 t, u = lerp(p, q, .025), lerp(p, q, .975)
                 s.panel(name+' laminated screen', GLASS_LIGHT,
@@ -200,8 +207,8 @@ def frieze(s, half, span, z, names=None):
                          ((x,y-.105,z-.55),(x-.25,y-.105,z-.35))):
                 s.beam('fascia lozenge', EDGE, a, b, .043)
         for h in (-.56,):
-            a = (x-pitch/2+.08, -half-.015, z+h)
-            s.rod('fascia rivet', EDGE, a, (a[0], a[1]-.026, a[2]), .033, 6)
+            a = (x-pitch/2+.08, -half+.003, z+h)
+            s.rod('fascia rivet', EDGE, a, (a[0], a[1]-.043, a[2]), .033, 6)
 
 
 def bench(s, x, y, z):
@@ -224,7 +231,7 @@ def viewer(s, x, y, z):
 
 def lamppost(s, x, y, z):
     s.rod('lamp base', IRON, (x,y,z), (x,y,z+.23), .13)
-    s.rod('lamp post', DARK, (x,y,z+.23), (x,y,z+2.11), .052)
+    s.rod('lamp post', DARK, (x,y,z+.23), (x,y,z+2.15), .052)
     s.box('lantern glass', LIGHT, (x,y,z+2.29), (.22,.22,.30))
     for dx in (-.12,.12):
         for dy in (-.12,.12):
@@ -244,7 +251,7 @@ def chair(s, x, y, z, angle, color):
 
 def table(s, x, y, z, formal):
     s.rod('table pedestal', DARK, (x,y,z+.08), (x,y,z+.74), .065)
-    s.rod('table foot', DARK, (x,y,z+.025), (x,y,z+.08), .25)
+    s.rod('table foot', DARK, (x,y,z), (x,y,z+.08), .25)
     s.rod('table top', CREAM if formal else OAK,
           (x,y,z+.73), (x,y,z+.79), .46, 12)
     for sign, angle in ((1,0),(-1,pi)):
@@ -259,14 +266,14 @@ def table(s, x, y, z, formal):
 def counter(s, name, x, y, z, width, color, macarons=False):
     s.box(name+' cabinet', color, (x,y,z+.47), (width,.73,.94))
     s.box(name+' worktop', OAK, (x,y,z+.96), (width+.08,.84,.055))
-    s.box(name+' display', GLASS, (x,y,z+1.20), (width-.17,.51,.42))
+    s.box(name+' display', GLASS, (x,y,z+1.195), (width-.17,.51,.42))
     for i in range(2):
         h = z+1.06+i*.15
         s.box(name+' shelf', CREAM, (x,y,h), (width-.22,.48,.024))
         for j in range(0,int(width/.18),1 if macarons else 3):
             col = ('#b7798c','#d7b568','#8a9a70','#c38260')[j%4] if macarons else '#9a6948'
             s.rod(name+' display goods', col,
-                  (x-width/2+.14+j*.18,y-.29,h+.02),
+                  (x-width/2+.14+j*.18,y-.29,h+.012),
                   (x-width/2+.14+j*.18,y-.29,h+.067), .045, 6)
 
 
@@ -274,7 +281,7 @@ def pavilion(s, kind, z, length, outer, inner, height):
     """Faceted inward-leaning curtain wall, with open ground-floor entrances."""
     n = 18
     xs = [-length/2 + i*length/n for i in range(n+1)]
-    base = [(x, inner + 1.35*(x/(length/2))**2, z+.22) for x in xs]
+    base = [(x, inner + 1.35*(x/(length/2))**2, z+.05) for x in xs]
     crown = [(x*.97, y+.95, z+height+.42*(1-abs(x)/(length/2)))
              for x,y,_ in base]
     back = [(x*.97, outer+.45, top-.27) for x,_,top in crown]
@@ -290,39 +297,39 @@ def pavilion(s, kind, z, length, outer, inner, height):
                 continue
             s.panel('faceted glazing', GLASS if i%3 else '#709099',
                     [lerp(a,d,low),lerp(b,c,low),lerp(b,c,high),lerp(a,d,high)],.037)
-        low_a,low_b = (xs[i],outer,z+.24),(xs[i+1],outer,z+.24)
+        low_a,low_b = (xs[i],outer,z+.05),(xs[i+1],outer,z+.05)
         s.panel('city-side glazing', '#6e8790', [low_a,low_b,back[i+1],back[i]], .04)
         s.beam('city-side mullion', TRIM, low_a,back[i],.10)
         s.beam('ceiling light strip', LIGHT, (a[0],outer+1.2,z+height-.28),
                (b[0],outer+1.2,z+height-.28), .045)
     for i in (0,n):
-        p = (xs[i],outer,z+.08)
+        p = (xs[i],outer,z+.05)
         s.panel('folded red end wall',RED,[p,base[i],crown[i],back[i]],.18)
         s.beam('end wall cap',RED_DARK,crown[i],back[i],.15)
     s.box('interior finish', OAK, (0,(outer+inner)/2,z+.025), (length,inner-outer,.05))
     s.box('entry sign panel', RED_DARK, (0,inner+1.03,z+2.85),(7,.12,.55))
     for x in (-2.35,2.35):
         s.beam('sign support',TRIM,(x,inner+.35,z+2.85),(x,inner+1.02,z+2.85),.08)
-    label(s,kind,0,inner+1.10,z+2.85,.31,CREAM,outward=False,max_width=6.5)
+    label(s,kind,0,inner+1.093,z+2.85,.31,CREAM,outward=False,max_width=6.5)
     if kind == 'MADAME BRASSERIE':
-        for x in range(-18,19,3):
+        for x in range(-15,16,3):
             for y in (outer+2.0,inner-2.0):
                 table(s,x,y,z+.05,True)
         mezz = z+2.52
         s.box('brasserie dining mezzanine', OAK, (0,outer+1.35,mezz-.10),
               (length-2,2.70,.20))
-        for x in (-19.5,-13.5,-7.5,-1.5,4.5,10.5,16.5):
+        for x in (-17.5,-13.5,-7.5,-1.5,4.5,10.5,16.5):
             s.box('brasserie gallery column',TRIM,(x,outer+2.58,z+1.18),(.12,.12,2.33))
         for i in range(15):
             h=(mezz-z-.05)*(i+1)/15
-            s.box('brasserie stair tread',OAK,(19.63,outer+6.32-i*.25,z+.05+h-.04),(1.04,.27,.08))
-        for x in (19.15,20.11):
+            s.box('brasserie stair tread',OAK,(17.62,outer+6.32-i*.25,z+.05+h-.04),(1.04,.27,.08))
+        for x in (17.14,18.10):
             for h in (-.06,1.04):
                 s.beam('brasserie staircase',TRIM,(x,outer+6.42,z+.14+h),(x,outer+2.68,mezz+h),.09)
             for i in range(0,15,3):
                 h=(mezz-z-.05)*(i+1)/15
                 s.beam('stair baluster',TRIM,(x,outer+6.32-i*.25,z+h-.05),(x,outer+6.32-i*.25,z+h+1.06),.039)
-        rail(s,'brasserie mezzanine guard',[(-length/2+1,outer+2.62),(19.05,outer+2.62)],
+        rail(s,'brasserie mezzanine guard',[(-length/2+1,outer+2.62),(17.02,outer+2.62)],
              mezz,1.04,'glass')
         for x in range(-16,17,4):
             table(s,x,outer+1.36,mezz,True)
@@ -335,9 +342,13 @@ def pavilion(s, kind, z, length, outer, inner, height):
             counter(s,'Ferrié café and shop',x,outer+1.7,z+.05,3.2,RED_DARK)
         mezz = z+2.80
         s.box('Ferrié exhibition mezzanine', TRIM,(0,outer+1.3,mezz-.10),(length-2,2.55,.20))
+        for x in (-16,-8,0,8,16):
+            s.box('Ferrié gallery column',TRIM,(x,outer+2.44,z+1.33),(.12,.12,2.57))
         for x in (-7,0,7):
-            s.box('immersive projection screen', '#c7d6d3', (x,outer+.38,mezz+1.05),(5.85,.10,1.8))
+            s.box('immersive projection screen', '#c7d6d3', (x,outer+.38,mezz+.90),(5.85,.10,1.8))
         rail(s,'Ferrié mezzanine guard',[(-length/2+1,outer+2.58),(length/2-1,outer+2.58)],mezz,1.02,'glass')
+        for y in (outer+2.73,outer+3.79):
+            s.beam('Ferrié stringer',IRON,(length/2-5.12,y,z+.025),(length/2-1.12,y,mezz-.14),.14)
         for j in range(16):
             h = (mezz-z)*(j+1)/16
             s.box('Ferrié mezzanine tread', OAK, (length/2-5+j*.25,outer+3.26,z+h-.05),(.25,1.2,.10))
@@ -357,7 +368,7 @@ def first(g):
     inner = [(x,-(16.55 if abs(x)>16 else 18.45-1.10*(x/13.65)**2)) for x in xs]
     rim = [(x*(1+1.62/16.55),y*(1+1.62/16.55)) for x,y in inner]
     outside = [(x/16.55*half,-half) for x in xs]
-    cuts = [(-40,-27.15,-40,-27.15),(27.15,40,-40,-27.15)]
+    cuts = [(-34,-20.1,-34,-20.1),(20.1,34,-34,-20.1)]
     for i, face in enumerate(FACES):
         s = Side(g,i,'First / '+face+' / ')
         band(s,'promenade deck',outside,rim,cuts,z,.36,PAVING)
@@ -377,23 +388,20 @@ def first(g):
         rail(s,'central void',[inner[0], *inner[1:-1:2], inner[-1]],z,1.21,'glass')
         rail(s,'historic perimeter',[(-27.12,-half+.21),(27.12,-half+.21)],z)
         frieze(s,half,54.20,z,NAMES[i].split())
-        for x in (-22,22):
+        for x in (-19,19):
             lamppost(s,x,-half+1.05,z)
         for x in (-18,-9,9,18):
             bench(s,x,-half+1.43,z)
         if i != 2:
             pavilion(s,{0:'MADAME BRASSERIE',1:'PAVILLON FERRIE',3:'PAVILLON EIFFEL'}[i],
-                     z, 42 if i == 0 else 39, -32.25,-24.2,5.55 if i == 1 else 5.08)
+                     z, 38 if i == 0 else 37, -32.25,-24.2,5.55 if i == 1 else 5.08)
         else:
             for x in (-19,-10,0,10,19):
                 s.box('exhibition plinth',DARK,(x,-26.5,z+.49),(1.75,.55,.98))
                 s.box('interpretive panel',CREAM,(x,-26.5,z+1.0),(1.70,.58,.06))
                 viewer(s,x,-33.4,z)
-        for x in (-24.9,24.9):
-            s.box('lift refuge canopy',RED_DARK,(x,-29.1,z+2.52),(2.8,3.3,.12))
-            for y in (-30.65,-27.55):
-                s.box('lift refuge post',TRIM,(x,y,z+1.26),(.095,.095,2.52))
-            s.box('lift refuge screen',GLASS,(x,-30.62,z+1.33),(2.6,.042,2.24))
+        for sign in (-1,1):
+            rail(s,'landing guard',[(sign*20.04,-33.98),(sign*20.04,-28.75)],z,1.12)
 
 
 def stairs(s, x, z, upper):
@@ -419,13 +427,13 @@ def kiosk(s, name, x, y, z, width, depth, height=2.78):
     s.box(name+' plinth', '#72665d', (x,y,z+.045), (width,depth,.09))
     s.box(name+' back partition', '#655b52', (x,y+depth/2,z+height/2), (width,.12,height))
     s.box(name+' sign band', IRON, (x,y-depth/2,z+height-.24),(width,.14,.43))
-    label(s,name,x,y-depth/2-.08,z+height-.24,.24,CREAM,max_width=width-.34)
+    label(s,name,x,y-depth/2-.073,z+height-.24,.24,CREAM,max_width=width-.34)
     for sign in (-1,1):
         sx = x+sign*width/2
         s.box(name+' corner post', DARK,(sx,y-depth/2,z+height/2),(.12,.13,height))
         s.box(name+' showroom side window',GLASS,(sx,y,z+height/2),(.045,depth,height-.45))
         s.box(name+' showroom sill', EDGE,(sx,y,z+.34),(.085,depth,.12))
-    s.box(name+' light trough', LIGHT,(x,y,z+height-.12),(width-.5,.08,.052))
+    s.box(name+' light trough', LIGHT,(x,y,z+height-.11),(width-.5,.08,.052))
 
 
 def round_shop(s, z):
@@ -435,7 +443,7 @@ def round_shop(s, z):
         theta, next_theta = i*pi/9,(i+1)*pi/9
         a = (x+radius*cos(theta),y+radius*sin(theta))
         b = (x+radius*cos(next_theta),y+radius*sin(next_theta))
-        s.beam('round kiosk mullion',IRON,(*a,z+.09),(*a,z+2.6),.074)
+        s.beam('round kiosk mullion',IRON,(*a,z),(*a,z+2.6),.074)
         if i in (12,13,14):
             continue
         for low,high,color in ((.08,.85,IRON),(.85,2.33,GLASS),(2.33,2.59,EDGE)):
@@ -455,6 +463,7 @@ def dining_room(s, terrace, half_width):
     for radial in (outer+.15,inner-.15):
         s.box('restaurant gallery header',IRON,(0,radial,z-.27),
               (2*half_width,.19,.24))
+    x=0
     s.box('Jules Verne storm grey carpet','#767b83',(x,y,z+.030),(2*half_width,depth,.06))
     s.box('Jules Verne cornice roof', DARK, (x,y,z+height), (2*half_width+.34,depth+.24,.20))
     for sign in (-1,1):
@@ -524,10 +533,10 @@ def second(g):
                 for sign in (-1,1):
                     u.box('sliding door',GLASS,(x+sign*.52,-3.68,upper+1.18),(1.01,.08,2.36))
             u.box('summit lift portal lintel',IRON,(0,-3.68,upper+2.52),(4.72,.30,.22))
-            label(u,'SOMMET',0,-3.85,upper+2.53,.16,CREAM)
+            label(u,'SOMMET',0,-3.831,upper+2.53,.16,CREAM)
         else:
             rail(u,'shaft guard',[(-shaft,-shaft-.135),(shaft,-shaft-.135)],upper,1.13)
-        for x in (-14,-5,3,14):
+        for x in (-11,-5,3,11):
             viewer(s,x,-19.84,z)
         for x in (-10,-2,11):
             bench(s,x,-18.50,z)
@@ -541,23 +550,23 @@ def second(g):
                        (x+sign*.63,-15.90,upper-.35),.083)
         if i == 0:
             kiosk(s,'BUFFET',-4,-11.7,z,7,3.20)
-            counter(s,'buffet',-4,-11.55,z+.10,5.5,IRON)
+            counter(s,'buffet',-4,-11.55,z+.09,5.5,IRON)
             kiosk(s,'MACARONS',4.4,-11.1,z,4.3,2.6)
-            counter(s,'macaron bar',4.4,-11.35,z+.10,3.6,RED_DARK,True)
+            counter(s,'macaron bar',4.4,-11.35,z+.09,3.6,RED_DARK,True)
         elif i == 1:
             round_shop(s,z)
             kiosk(s,'BOUTIQUE',4.0,-11.4,z,6.0,3.1)
             for x in (2.2,5.6):
-                counter(s,'boutique shelf',x,-10.7,z+.1,2.5,IRON)
+                counter(s,'boutique shelf',x,-10.7,z+.09,2.5,IRON)
         elif i == 2:
             kiosk(s,'BAR',-4.8,-11.7,z,4,2.75)
-            counter(s,'drinks kiosk',-4.8,-11.6,z+.10,3.1,RED_DARK)
+            counter(s,'drinks kiosk',-4.8,-11.6,z+.09,3.1,RED_DARK)
             for x in (-3,0,3):
                 table(s,x,-8,z,False)
         else:
             kiosk(s,'SOUVENIRS',-4.9,-11.7,z,7,3.5)
             for x in (-7,-3):
-                counter(s,'merchandise case',x,-11.2,z+.10,3,IRON)
+                counter(s,'merchandise case',x,-11.2,z+.09,3,IRON)
         if i in (0,2,3):
             dining_room(u,upper,6.4 if i != 3 else 5.5)
         else:

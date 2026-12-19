@@ -8,8 +8,12 @@ const {chromium}=require("playwright");
  await p.screenshot({path:'overview.png'})
  await p.locator('#views button').nth(process.argv[2]?2:7).click()
  await p.screenshot({path:'check.png'})
- if(await p.locator('#views button').count()!==15)throw Error('View count')
+ if(await p.locator('#views button').count()!==18)throw Error('View count')
  if(await p.locator('#layers input').count()!==11)throw Error('Layer count')
+ for(const [i,label] of [[15,'springing'],[16,'brackets'],[17,'anchors']]){
+  await p.locator('#views button').nth(i).click()
+  await p.screenshot({path:label+'.png'})
+ }
  await p.locator('#views button').nth(3).click()
  await p.locator('#source').setInputFiles(process.cwd()+'/Eiffel.ifc')
  await p.locator('#filter').fill('hexagon')

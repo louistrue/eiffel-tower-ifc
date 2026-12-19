@@ -7,7 +7,13 @@ const control=new OrbitControls(camera,canvas), sun=new T.DirectionalLight(0xffe
 sun.position.set(7,10,3);scene.add(sun,new T.HemisphereLight(0xf5f9ff,0xb69f87,1.81))
 const cut=new T.Plane(new T.Vector3(0,-1,0),331)
 renderer.clippingPlanes=[cut]
-const draw=()=>renderer.render(scene,camera)
+function draw(){
+ const distance=camera.position.distanceTo(control.target)
+ camera.near=Math.max(.005,distance*.008)
+ camera.far=Math.max(500,distance+500)
+ camera.updateProjectionMatrix()
+ renderer.render(scene,camera)
+}
 control.addEventListener('change',draw)
 control.zoomToCursor=true
 function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();draw()}
@@ -18,8 +24,8 @@ const views=[
  ['02   Le parvis',[0,26,0],[16,-24,136]],
  ['03   Palmettes',[0,39,44],[7,-5,25]],
  ['04   Sabot',[57.9,7,57.9],[5,2.9,4],['Fasteners','Iron','Site']],
- ['05   Cabine',[-40,29,-40],[10,3,7],['Transport','Drives']],
- ['06   Poulies',[16.5,112,16.5],[-6,4,6],['Transport','Drives']],
+ ['05   Cabine',[-37.5,29,-37.5],[10,3,7],['Transport','Drives']],
+ ['06   Poulies',[15.85,112,15.85],[-6,4,6],['Transport','Drives']],
  ['07   Fives-Lille',[61,-4,61],[5,24,-27],['Hydraulics']],
  ['08   Mouflage',[53.4,-4,53.4],[4,11,-6],['Hydraulics']],
  ['09   Premier',[0,58,0],[25,72,63],['Decks','Cornice'],68],
@@ -28,7 +34,10 @@ const views=[
  ['12   Antennes',[0,309,0],[26,9,54],['Summit']],
  ['13   Fondations',[51,-3,-51],[23,17,26],['Site'],-.47],
  ['14   Treuils',[0,280.6,-1.3],[5,4,8],['Drives','Transport']],
- ['15   Restaurant',[0,60,0],[9,55,42],['Decks'],60]
+ ['15   Restaurant',[0,60,0],[9,55,42],['Decks'],60],
+ ['16   Naissance',[35,22,48],[6,5,51],['Iron','Fasteners','Arches','Site']],
+ ['17   Consoles',[0,272,0],[10,-9,26],['Summit','Iron']],
+ ['18   Ancrages',[58.8,5,58.8],[7,-1,-7],['Fasteners','Iron'],10]
 ]
 function level(z){cut.constant=+z;$('slice').value=z;$('height').textContent=z+' m';draw()}
 $('slice').oninput=e=>level(e.target.value)

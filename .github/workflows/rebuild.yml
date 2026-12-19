@@ -1,0 +1,67 @@
+name: Rebuild Eiffel study
+on:
+  workflow_dispatch:
+  push:
+    branches: [revision/structure]
+permissions:
+  contents: read
+jobs:
+  rebuild:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      EGL_PLATFORM: surfaceless
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install geometry and browser dependencies
+        run: |
+          npm ci --no-fund --no-audit
+          python -m pip install -r requirements.txt
+          npx playwright install chromium --only-shell
+      - name: Generate, read back, inspect and render
+        run: bash build.sh
+      - name: Check browser selection and standalone IFC
+        working-directory: build
+        run: |
+          node smoke.cjs | tee Delivery/Checks/browser.txt
+          node decode.mjs BrowserNuts.ifc | tee -a Delivery/Checks/browser.txt
+        shell: bash
+      - name: Package and verify
+        run: |
+          python verify.py build/Delivery --record
+          python verify.py
+          python publish.py
+          cd dist
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: inspection
+          retention-days: 3
+          path: |
+            build/Delivery/Checks
+            build/*-review.png
+            build/*/*-review.png
+            build/anchors.png
+            build/springing.png
+            build/brackets.png
+            build/*.tsv
+            !build/pairs.tsv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: edition
+          retention-days: 3
+          path: |
+            dist
+            checks
+            docs/Views
+            docs/Details
+            docs/*.html
+            docs/Elevation.svg

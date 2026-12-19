@@ -1,13 +1,17 @@
 from geometry import *
-from shoes import caisson,connection
+from lattice import box_lattice,base_girder
+from shoes import caisson,connection,RUN,SEAT,axes
 # station elevations relative to the plaza and interpolated half distances between chord lines
-Z=[6.5,17.5,28.5,39.5,50.5,57.63,68.63,79.63,90.63,100.83,110.83,115.73,127.03,137.73,148.33,158.83,169.33,179.33,189.33,198.933,208.019,216.615,224.748,232.443,239.723,246.611,253.128,259.293,265.126,269]
-W=[51.4,46.93,42.46,37.99,34.24,32.4,29.05,26.1,23.35,20.85,18.38,16.2,14.303,12.88,11.786,10.79,9.999,9.245,8.696,8.227,7.784,7.365,6.969,6.594,6.239,5.903,5.585,5.284,5.05,5.05]
-D=[13,13,13,13,13,10.5,9.8,9.2,8.55,7.9,7.4,7,5.3,3.85,2.6,1.7,1,.45]+[0]*12
+Z=[6.5,17.5,28.5,39.5,50.5,57.63,68.63,79.63,90.63,100.83,110.83,115.73,127.03,137.73,148.33,158.83,169.33,179.33,189.33,198.933,208.019,216.615,224.748,232.443,239.723,246.611,253.128,259.293,264.473,268.373]
+W=[51.4-RUN*(z-6.5) for z in Z[:5]]+[26.84,23.95,21.60,19.64,18.07,16.81,16.2,14.303,12.88,11.786,10.79,9.999,9.245,8.696,8.227,7.784,7.365,6.969,6.594,6.239,5.903,5.585,5.284,5.05,5.05]
+D=[13,13,13,13,13,12.75,11.75,10.65,9.75,9.10,8.05,7,5.3,3.85,2.6,1.7,1,.45]+[0]*12
 def interp(z,L):
  for j,b in enumerate(Z[1:]):
   if z<=b:return L[j]+(L[j+1]-L[j])*(z-Z[j])/(b-Z[j])
  return L[-1]
+# Track centreline in plan. Keep both hydraulic interfaces and the head station fixed.
+TRACK=[w+d/sqrt(2) for w,d in zip(W,[0]+[1.18]*7+[1,.6]+[0]*20)]
+def running(z):return interp(max(6.5,z),TRACK)
 def outer(z):return interp(z,W)+interp(z,D)*.5
 def inner(z):return interp(z,W)-interp(z,D)*.5
 def rot(x,y,z,k):return [(x,y,z),(-y,x,z),(-x,-y,z),(y,-x,z)][k%4]
@@ -21,11 +25,11 @@ def web(g,a,b,w,n='Treillis',color=base,steps=12):
  for j in range(1,steps+1):
   p=add(lerp(a,b,j/steps),mul(u,(-1)**(j+1)*w*.41))
   g.beam(n,edge,last,p,w*.125,w*.18);last=p
-def grid(g,p,n,h,width,th,clr):
+def grid(g,p,n,h,width,th,clr,shared=False):
  for i in range(n):
   for j in range(h):
    for a in (0,1):g.beam('Croisillons',clr,p((i+a)/n,j/h),p((i+1-a)/n,(j+1)/h),th,width)
-  g.beam('Montants',clr,p(i/n,0),p(i/n,1),width,width)
+  if i or not shared:g.beam('Montants',clr,p(i/n,0),p(i/n,1),width,width)
  g.beam('Montants',clr,p(1,0),p(1,1),width,width)
 def iron(g):
  for k in range(4):
@@ -35,135 +39,192 @@ def iron(g):
    w=1.22 if j<5 else .9 if j<11 else .76 if j<16 else .56
    def post(i,z):
     o=outer(z);r=inner(z);return rot(*[(o,o),(r,o),(r,r),(o,r)][i%4],z,k)
-   for i in range(4 if j<17 else 1):
+   for i in range(4 if j<11 else 1):
     A,B=post(i,a),post(i,b)
     if j<4:
-     caisson(g,add(A,(0,0,1.03)) if j==0 else A,B)
-     if j==0:A=add(A,(0,0,1.03))
+     if j==0:A=axes(*A[:2],k)(0,0,SEAT)
+     caisson(g,A,B,j==0)
     else:
      g.beam('Arbaletrier',color,A,B,w,w)
      for s in (-1,1):
       d=mul(frame(A,B)[0],w*.49*s)
       g.beam('Corniere',edge,add(A,d),add(B,d),.09,1.08*w)
      g.beam('Eclisse',dark,A,lerp(A,B,.045),1.14*w,1.14*w)
-    if j<16:
+    if j<11:
      E,F=post(i+1,a),post(i+1,b)
-     if j==0:E=add(E,(0,0,1.03))
-     g.beam('Entretoise',color,A,E,.34,.37)
-     if j in (4,10):continue
-     if j<13:
-      web(g,A,F,.72 if j<5 else .53,steps=20,color=color);web(g,E,B,.72 if j<5 else .53,steps=20,color=color)
-      g.beam('Lisse mediane',dark,lerp(A,B,.5),lerp(E,F,.5),.17)
-      connection(g,A,B,E,F)
+     if j==0:E=axes(*E[:2],k)(0,0,SEAT)
+     if j<4:
+      face=unit(cross(sub(E,A),sub(B,A)))
+      def interrupted(name,x,y):
+       delta=.39/dist(x,y)
+       for start,end in ((0,.5-delta),(.5+delta,1)):
+        box_lattice(g,name,color,lerp(x,y,start),lerp(x,y,end),face)
+      if j:
+       interrupted('Entretoise principale',A,E)
+      else:
+       A,E=base_girder(g,lerp(A,B,.085),B,lerp(E,F,.085),F,face,3.387 if i in (0,3) else 2.,color)
+      box_lattice(g,'Lien longitudinal',color,lerp(A,E,.5),lerp(B,F,.5),face)
+      box_lattice(g,'Diagonale continue',color,A,F,face)
+      interrupted('Diagonale interrompue',E,B)
+      interrupted('Entretoise mediane',lerp(A,B,.5),lerp(E,F,.5))
+      connection(g,A,B,E,F,.39)
      else:
-      g.beam('Diagonale',color,A,F,.21);g.beam('Diagonale',color,E,B,.21)
+      g.beam('Entretoise',color,A,E,.34,.37)
+      if j in (4,10):continue
+      web(g,A,F,.53,steps=20,color=color);web(g,E,B,.53,steps=20,color=color)
+      connection(g,A,B,E,F)
    def pt(t,z):return rot((t*2-1)*outer(z),outer(z),z,k)
-   if j>=11:
-    def m(z):return max(0,12.7*(178-z)/62.27)**1.05*.88
+   if j==28:
+    # Plate XIV, lower belt of panel 29. The posts finish at the
+    # nodes shared with the twelve smaller panels above.
+    for m in range(1,4):
+     g.beam('Montant de ceinture',color,pt(m/4,a),pt(m/4,b),.27)
+    for z in (a,b):
+     g.beam('Caisson de ceinture',color,pt(0,z),pt(1,z),.46,.6)
+    # Four independent fields of crossed bars, clipped to the posts.
+    for bay in range(4):
+     for sign in (-1,1):
+      def belt(u,h):
+       z=a+(b-a)*h
+       return rot(((bay+u)*.5-1)*outer(z),outer(z)+.063*sign,z,k)
+      for start in (-.75,-.25,.25,.75):
+       lo=max(0,start);hi=min(1,start+1)
+       g.beam('Treillis de couronnement',edge,belt(lo if sign>0 else 1-lo,lo-start),
+              belt(hi if sign>0 else 1-hi,hi-start),.089,.112)
+   elif j>=11:
+    def m(z):return inner(115.73)*max(0,(179.33-z)/(179.33-115.73))
     for side in (-1,1):
      def q(z):return rot(side*m(z),outer(z),z,k)
      def r(z):return rot(side*outer(z),outer(z),z,k)
      if j<17 or side==1:g.beam('Ame centrale',color,q(a),q(b),.49,.49)
-     if j>=11:
-      h=lambda z:rot(0,outer(z),z,k)
-      web(g,r(a),h(b),.39,'Diagonales hautes',color,13)
-      web(g,h(a),r(b),.39,'Diagonales hautes',color,13)
+     web(g,r(a),q(b),.39,'Diagonales hautes',color,13)
+     web(g,q(a),r(b),.39,'Diagonales hautes',color,13)
+    if j<17:
+     for side in (-1,1):
+      g.beam('Croix centrale',color,rot(side*m(a),outer(a),a,k),rot(-side*m(b),outer(b),b,k),.26)
     for z in (a,a+.63):g.beam('Ceinture',color,pt(0,z),pt(1,z),.27,.18)
     for t in range(26):
      g.beam('Dentelle de ceinture',color,pt(t/26,a+.63*(t%2)),pt((t+1)/26,a+.63*(1-t%2)),.105)
-   if j in (3,4,9,10):
-    za,zb=(39.5,42.5) if j==3 else (42.5,50.5) if j==4 else (99,102.5) if j==9 else (102.5,110.83)
+   if j in (4,9,10):
+    za,zb=(43.5,51.03) if j==4 else (99,102.5) if j==9 else (102.5,110.83)
     for d in (0,1):
      def p(t,f):
-      z=za+f*(zb-za);return rot((2*t-1)*outer(z),[outer,inner][d](z),z,k)
-     for f in (0,1):g.beam('Poutre de rive',color,p(0,f),p(1,f),.55,.49)
-     if j==3:
-      for s in (-1,1):
-       grid(g,lambda t,f:p(.5+s*(.32+.18*t),f),5,1,.18,.19,color)
-     else:grid(g,p,{4:18,9:20,10:7}[j],2 if j==4 else 1,.32,.24,color)
+      z=za+f*(zb-za);return rot((2*t-1)*inner(z),[outer,inner][d](z),z,k)
+     for f in ((1,) if j==10 else (0,1)):g.beam('Poutre de rive',color,p(0,f),p(1,f),.55,.49)
+     grid(g,p,{4:12,9:14,10:5}[j],1,.32,.24,color,d==1)
    if j in (4,10):
     z=za=50.5 if j==4 else 110.83;zb=56.9 if j==4 else 115
-    L=35.9 if j==4 else 19.45
-    for side in [L,L-(10 if j==4 else 6)]:
+    L=35.0 if j==4 else 19.45
+    for side in [L,L-(15.8 if j==4 else 8.6)]:
      for t in (z,zb-.3):g.beam('Longeron de plancher',dark,rot(-side,side,t,k),rot(side,side,t,k),.74,.6)
-     grid(g,lambda x,f:rot((2*x-1)*side,side,z+(zb-z)*f,k),18 if j==4 else 12,1,.35,.29,color)
-    for i in range(19):
-     x=(i/9-1)*L
-     g.beam('Solive',dark,rot(x,L,zb-.37,k),rot(x,L-(11 if j==4 else 7),zb-.37,k),.33,.66)
+     grid(g,lambda x,f:rot((2*x-1)*side,side,z+(zb-z)*f,k),18 if j==4 else 12,1,.35,.29,color,True)
+    for side in (1,):
+     for q in (outer,inner):
+      at=rot(side*q(z),q(z),z,k)
+      target=L if q==outer else L-(15.8 if j==4 else 8.6)
+      g.beam('Gousset de rive',base,at,rot(side*target,target,z,k),.42)
 def arches(g):
+ # Plate VII, fig. 1 is a developed face. Circular arcs in that plane
+ # project to ellipses in elevation. The return has its own masonry seat.
+ scale=hypot(1,RUN)
+ z0=6.5
+ ri,ro=38.30,40.53
+ angle=atan(scale/RUN)
+ n=40;dt=2*angle/n
  for k in range(4):
   for d in (0,1):
    g.zone='Arc %d %s'%(k+1,'intrados' if d else 'facade')
-   def loc(x,z):return rot(x,[outer,inner][d](z),z,k)
-   def p(t,r):return loc(r*sin(t),2+r*cos(t))
-   n=38;dt=2.28/n
+   def loc(x,z):return rot(x,(44.9 if d else 57.9)-RUN*(z-z0),z,k)
+   def p(t,r):return loc(r*sin(t),z0+r*cos(t)/scale)
+   def tie(t,r):
+    z=z0+r*cos(t)/scale
+    return rot(r*sin(t),inner(z),z,k)
    for i in range(n):
-    a=(i-n/2)*dt;b=a+dt
-    for r,w in [(37,.52),(37.42,.15),(39.68,.14),(40.1,.45)]:
+    a=-angle+i*dt;b=a+dt
+    for r,w in [(ri,.38),(ri+.30,.12),(ro-.27,.10),(ro,.32)]:
      for j in range(2):g.beam('Membrure cintree',base,p(a+dt*j/2,r),p(a+dt*(j+1)/2,r),w*1.5,w)
-    g.beam('Rayon',edge,p(a,37),p(a,40.1),.17,.19)
-    def fan(x,y):return p(a+dt*(.5+x),37.27+y)
-    def curve(pts,w):
-     for u,v in zip(pts,pts[1:]):g.beam('Palmettes',edge,u,v,w)
+    if i==0:g.beam('Rayon',edge,p(a,ri),p(a,ro),.16,.18)
+    g.beam('Rayon',edge,p(b,ri),p(b,ro),.16,.18)
+    def fan(x,y):return p(a+dt*(.5+x),ri+.19+y)
     for s in (-1,1):
-     curve([fan(s*.04,.02),fan(s*.11,1.29),fan(s*.25,1.98),fan(s*.46,2.28)],.102)
+     pts=[fan(s*.03,0),fan(s*.07,.61),fan(s*.18,1.14),fan(s*.32,1.46),fan(s*.5,1.59)]
+     for u,v in zip(pts,pts[1:]):g.beam('Palmettes',edge,u,v,.085)
      for high in (0,1):
-      if d and high:continue
-      pts=[]
-      for j in range(10):
-       t=-pi*.5+j*.64;r=.37-.024*j
-       pts.append(fan(s*(.26+r*cos(t)/2.25),(.48 if not high else 2.12)+(-1 if high else 1)*r*sin(t)))
-      curve(pts,.071)
-    g.beam('Tige',gold,fan(0,0),fan(0,2.72),.1)
+      start=fan(s*(.18 if high else .07),1.14 if high else .61)
+      for j in range(12):
+       t=j*.53;r=.30-.018*j
+       q=fan(s*(.25+.43*r*sin(t)),(1.38 if high else .42)+(-1 if high else 1)*r*cos(t))
+       g.beam('Volute',edge,start,q,.058);start=q
+    g.beam('Tige',gold,fan(0,-.04),fan(0,1.88),.095)
     if not d:
-     def tie(t):
-      x,y,z=p(t,37.28);return rot(37.28*sin(t),inner(z),z,k)
-     g.beam('Liaison transversale',dark,p(a,37.28),tie(a),.33,.37)
-     g.beam('Liaison diagonale',base,p(a,37.28),tie(b),.17)
+     if i==0:g.beam('Liaison transversale',dark,p(a,ri),tie(a,ri),.28,.32)
+     g.beam('Liaison transversale',dark,p(b,ri),tie(b,ri),.28,.32)
+     g.beam('Liaison diagonale',base,p(a,ri),tie(b,ri),.16)
    for sign in (-1,1):
-    for r in (37,40.1):
-     start=p(sign*1.14,r)
-     end=loc(sign*inner(7.53),7.53+(r-37)*1.18)
-     mid=loc(sign*(r*sin(1.14)+4.2),start[2]-5.45)
-     for i in range(9):
-      def bezier(t):return lerp(lerp(start,mid,t),lerp(mid,end,t),t)
-      g.beam('Retombee',base,bezier(i/9),bezier((i+1)/9),.69,.68)
-     g.beam('Reprise de naissance',base,start,loc(sign*inner(start[2]),start[2]),.29,.28)
-    g.beam('Gousset de naissance',base,p(sign*1.14,37),loc(sign*inner(28.5),28.5),.49,.57)
-    for i in range(2,10):
-     x=sign*3.18*i
-     z=2+sqrt(40.1**2-x*x)
-     top=min(42.5,50.5-max(0,i-8)*8)
-     if z>=top:continue
-     g.beam('Tympan',base,loc(x,z),loc(x,top),.35,.38)
-     if i<9:
-      pts=[loc(x+sign*1.59*(1-cos(t*pi/10)),top-1.58+1.58*sin(t*pi/10)) for t in range(11)]
-      for u,v in zip(pts,pts[1:]):g.beam('Arcatures',base,u,v,.36,.25)
+    # Tangent continuation of the inner flange at the foot of the ornament.
+    def lower(t):
+     r=44.526
+     x=ri*sin(angle)+r*(sin(t)-sin(angle))
+     z=z0+(ri*cos(angle)+r*(cos(t)-cos(angle)))/scale
+     return loc(sign*x,z)
+    for j in range(16):
+     t=angle+(pi/2-angle)*j/16
+     g.beam('Retombee circulaire',base,lower(t),lower(t+(pi/2-angle)/16),.49,.36)
+    foot=lower(pi/2)
+    for lo,hi,w,c in [(0,.34,1.68,'#a7947d'),(.34,foot[2]-.46,1.26,'#bfae96'),(foot[2]-.46,foot[2]-.14,1.55,'#c6b6a0'),(foot[2]-.14,foot[2],1.08,dark)]:
+     g.box('Socle de retombee',c,(*foot[:2],(lo+hi)/2),(w,w,hi-lo))
+    for j in range(3):
+     t=angle+(pi/2-angle)*j/4;A=lower(t);z=A[2]
+     B=loc(sign*inner(z),z)
+     g.beam('Entretoise de naissance',base,A,B,.22)
+     if j:g.beam('Treillis de naissance',edge,A,prev,.15)
+     prev=B
+    for j in range(3):
+     t=angle-j*dt
+     A=p(sign*t,ro);B=loc(sign*inner(A[2]),A[2])
+     g.beam('Attache de la membrure sur arbaletrier',base,A,B,.38,.35)
+    # Spandrel posts run radially to the belt or to the inclined chord.
+    heads=[]
+    for j in range(2,19,2):
+     t=j*dt
+     limit=min((43.5-z0)*scale/cos(t),inner(z0)/(sin(t)+RUN*cos(t)/scale))
+     if limit<=ro+.04:continue
+     a=p(sign*t,ro);b=p(sign*t,limit)
+     g.beam('Tympan',base,a,b,.25,.27)
+     heads.append((a,b,limit-ro))
+    for (a,b,h),(c,e,l) in zip(heads,heads[1:]):
+     depth=min(1.32,.68*h,.68*l)
+     start=lerp(b,a,depth/h)
+     for j in range(1,13):
+      t=j*pi/12
+      q=lerp(lerp(b,a,depth*(1-sin(t))/h),lerp(e,c,depth*(1-sin(t))/l),.5-.5*cos(t))
+      g.beam('Arcatures',base,start,q,.21,.19);start=q
 def transport(g):
  for k in range(4):
   g.zone='Pile %d'%(k+1)
   def p(z,u=0,v=0):
-   c=interp(z,W);return rot(c+.7071*(u-v),c+.7071*(u+v),z,k)
+   c=running(z) if k!=2 else interp(z,W);return rot(c+.7071*(u-v),c+.7071*(u+v),z,k)
   if k!=2:
    for j in range(11):
     a,b=Z[j:j+2]
     for v in (-1.35,1.35):
-     g.beam('Rail incline',dark,p(a,0,v),p(b,0,v),.32,.42)
-     g.beam('Guide',edge,p(a,.22,v),p(b,.22,v),.12)
+     rail=copysign(1.78,v)
+     g.beam('Rail incline',dark,p(a,0,rail),p(b,0,rail),.32,.42)
+     g.beam('Guide',edge,p(a,.22,rail),p(b,.22,rail),.12)
      for q in (v,v*1.25/1.35,v*1.45/1.35):g.rod('Cable',dark,p(a,-.45,q),p(b,-.45,q),.014,8) if j<10 else None
     for i in range(8):
      z=a+(b-a)*i/8
-     g.beam('Traverse',base,p(z,0,-1.55),p(z,0,1.55),.14)
-    g.beam('Support rails',dark,p(a,.48,-D[j]*.707),p(a,.48,D[j]*.707),.37)
+     g.beam('Traverse',base,p(z,0,-1.93),p(z,0,1.93),.14)
+    g.beam('Support rails',dark,p(a,.26,-D[j]*.707+.65),p(a,.26,D[j]*.707-.65),.37)
    z=[82,27,0,47][k];angle=pi/4+k*pi/2
    from cars import cabin
-   cabin(g,lambda zz,u,v:p(zz,u+sqrt(2)*(interp(z+4.55,W)-interp(z,W))-.48,v),z,angle,['#997332','#b12d1e','#997332','#c09232'][k])
+   cabin(g,lambda zz,u,v:p(zz,-.33+.70*(u+.33)+sqrt(2)*(running(z+4.55)-running(z))-.48,v),z,angle,['#997332','#b12d1e','#997332','#c09232'][k])
    if k==0:
     for v in (-1.45,-1.35,-1.25,1.25,1.35,1.45):
      g.rod('Cable de lest',dark,p(6.5,-.45,v),p(3.66,-.45,v),.014)
      g.rod('Terminaison',edge,p(3.66,-.45,v),p(3.32,-.45,v),.057)
     for j in range(14):
-     g.box('Contrepoids nord',dark,p(3.38-.18*j,-.45),(1.14,3.25,.17),angle)
+     g.box('Contrepoids nord',dark,p(3.38-.18*j,-.45),(1.14,3.25,.18),angle)
     for v in (-1.72,1.72):
      g.beam('Glissiere',edge,p(.5,-.45,v),p(6.5,-.45,v),.21)
   else:
@@ -171,7 +232,7 @@ def transport(g):
     for i in range(count):
      za=a+(b-a)*i/count;zb=a+(b-a)*(i+1)/count
      s=(-1)**(i+(a>7));A=p(za,0,-2*s);B=p(zb,0,2*s)
-     g.box('Palier',base,add(A,(0,0,-.08)),(2.6,1.36,.16),pi/4+k*pi/2)
+     if i or a<7:g.box('Palier',base,add(A,(0,0,-.08)),(2.6,1.36,.16),pi/4+k*pi/2)
      if i==count-1:
       g.box('Palier haut',base,add(B,(0,0,-.08)),(2.6,1.36,.16),pi/4+k*pi/2)
       end=interp(zb,D)*.707
@@ -183,7 +244,7 @@ def transport(g):
      for d in (-.77,.77):
       for h in (-.11,1):
        g.beam('Limon' if h<0 else 'Main courante',dark,add(p(za,d,-2*s),(0,0,h)),add(p(zb,d,2*s),(0,0,h)),.16 if h<0 else .055)
-      for j in range(5):
+      for j in range(int(i!=0 or a>7),5):
        c=lerp(p(za,d,-2*s),p(zb,d,2*s),j/4);g.beam('Balustre',dark,add(c,(0,0,-.12)),add(c,(0,0,1)),.05)
  g.zone='Duplex'
  for x in (-2.32,0,2.32):
@@ -196,7 +257,16 @@ def transport(g):
    g.beam('Cadre',dark,rot(-2.32,2.26,z,k),rot(2.32,2.26,z,k),.18)
    if i>1 and i<41:g.beam('Contreventement',base,rot(-2.32,2.26,z,k),rot(2.32,2.26,min(z+3.8,278.55),k),.1)
  for z in Z[12:-1]:
-  for k in range(4):g.beam('Ancrage',dark,rot(2.32,2.26,z,k),rot(outer(z),outer(z),z,k),.22)
+  for k in range(4):
+   x,y,_=rot(2.32,2.26,z,k)
+   a=(copysign(2.32,x),copysign(2.26,y),z)
+   b=rot(outer(z),outer(z),z,k)
+   if x>0:
+    # Pass outside the return landing before turning towards the corner post.
+    c=(2.32,copysign(3.18,y),z)
+    g.beam('Ancrage',dark,a,c,.22)
+    a=c
+   g.beam('Ancrage',dark,a,b,.22)
  for x,z in [(-1.15,154),(1.15,233)]:
   for h in (0,2.55):
    g.box('Ascenseur', '#454c4f',(x,0,z+h),(2.05,3.65,2.4))

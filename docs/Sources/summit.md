@@ -1,6 +1,6 @@
 # Eiffel Tower summit
 
-The model appends the modern summit from 269 to 330 m in local tower coordinates. The four shaft chords meet the integration plane at x,y = ±5.05 m and the lifts use the central 5 × 5 m envelope.
+The model appends the modern summit from 268.373 to 330 m in local tower coordinates. The four shaft chords meet the integration plane at x,y = ±5.05 m and the lifts use the central 5 × 5 m envelope.
 
 ## Published elevations and references
 

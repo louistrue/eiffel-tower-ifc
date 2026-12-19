@@ -12,7 +12,7 @@ label(40,105,'Projected lattice and principal levels   /   metres')
 line(40,122,734,122)
 X=lambda x:295+2.42*x
 Y=lambda z:956-2.42*z
-for z,text in [(330,'DAB+ antenna'),(300,'Broadcast structure'),(276.13,'Enclosed observatory'),(269,'Support flare'),(189.33,'Upper lattice'),(115.73,'Second floor'),(99,'Transfer girder'),(57.63,'First floor'),(39,'Arch soffit'),(6.5,'Bearing plates'),(0,'Esplanade')]:
+for z,text in [(330,'DAB+ antenna'),(300,'Broadcast structure'),(276.13,'Enclosed observatory'),(268.373,'Support flare'),(189.33,'Upper lattice'),(115.73,'Second floor'),(99,'Transfer girder'),(57.63,'First floor'),(40.73,'Arch axis'),(6.5,'Bearing plates'),(0,'Esplanade')]:
  y=Y(z)
  line(X(0),y,560,y,.5,'#ab9a7c','2,3');line(560,y,570,y,.9,'#a14d31')
  label(576,y+3,('%6.2f'%z),'label');label(626,y+3,text)
@@ -23,14 +23,15 @@ class Projection:
   line(X(a[0]),Y(a[2]),X(b[0]),Y(b[2]),max(.28,w*2.42),'#254554' if a[1]>outer(a[2])-.65 else '#7e8986')
  rod=beam
  def mesh(self,n,c,v,t):
+  if n.endswith(' / L80'):self.beam(n,c,v[0],v[4],.08)
   if n.startswith('Tole'):self.beam(n,c,v[0],v[4],.46)
  def box(self,*args,**kwargs):pass
 g=Projection();iron(g);arches(g)
 for lo,hi,w in [(0,6.5,8),(50.48,57.63,70.69),(110.74,115.73,40.96),(115.73,119.55,33.2),(276.13,279.11,16),(279.11,284,11),(284,293,8),(293,300,5),(300,324,2.3),(324,330,.43)]:
  for x in ([-57.9,-44.9,44.9,57.9] if lo==0 else [0]):
   emit(f'<rect x="{X(x-w/2)}" y="{Y(hi)}" width="{2.42*w}" height="{2.42*(hi-lo)}" fill="#b09776" stroke="#193c47" stroke-width=".8"/>')
-for x in (-1,1):
- for a in (4,8):line(X(x*5.05),Y(269),X(x*a),Y(276.13),1.25)
+import summit
+summit._support(g,summit._outline(8,1.52))
 line(45,956,543,956);line(40,1000,734,1000)
 label(40,1027,'STRUCTURAL STUDY    /    DIAGRAMMATIC ELEVATION    /    LOCAL DATUM ±0.00','meta')
 label(40,1044,'Based on Eiffel’s plates and Weidman & Pinelis, Table 1. Decks, summit and antenna shown as envelopes. See the IFC for detail.')

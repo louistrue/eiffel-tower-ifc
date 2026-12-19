@@ -14,7 +14,7 @@ Open `build/Eiffel.ifc` or load `build/Layers/*.ifc` together in [IFC-Lite](http
 
 ## Full offline edition
 
-Install EGL and a working OpenGL 3.3 driver, such as Mesa with software rendering. No web server is required. The Python environment supplies the renderer. Node provides IFC-Lite WASM, Three.js, esbuild and the browser test.
+Install g++ with C++17 support for the contact audit. Install EGL and a working OpenGL 3.3 driver, such as Mesa with software rendering. No web server is required. The Python environment supplies the renderer. Node provides IFC-Lite WASM, Three.js, esbuild and the browser test.
 
 ```bash
 python3 -m venv .venv
@@ -31,12 +31,12 @@ The full build performs the export again, decodes the complete model and layers,
 
 ```bash
 npx playwright install chromium
-(cd build && node smoke.cjs && node decode.mjs BrowserNuts.ifc)
+(cd build && (node smoke.cjs && node decode.mjs BrowserNuts.ifc) > Delivery/Checks/browser.txt 2>&1)
 python3 publish.py
 (cd dist && sha256sum -c SHA256SUMS)
 ```
 
-Chromium may require additional system libraries. The browser test runs against a local file and saves its own screenshots. The publication script prepares the v1.0.0 GitHub Pages directory, release assets and offline ZIP locally. It does not upload anything. The tracked browser report in checks belongs to the published edition. Refresh it after reviewing new results. A fork should update the release and repository URLs in publish.py.
+Chromium may require additional system libraries. The browser test runs against a local file and saves its own screenshots. The publication script prepares the v1.1.0 GitHub Pages directory, release assets and offline ZIP locally. It does not upload anything. The tracked browser report in checks belongs to the published edition. Refresh it after reviewing new results. A fork should update the release and repository URLs in publish.py.
 
 ## Reproducibility
 

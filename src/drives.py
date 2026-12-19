@@ -3,7 +3,7 @@ def build(g):
  for k in (1,3,0):
   g.zone={1:'Ouest',3:'Est',0:'Nord'}[k]
   def p(z,u=0,v=0):
-   c=interp(z,W);return rot(c+.7071*(u-v),c+.7071*(u+v),z,k)
+   c=running(z);return rot(c+.7071*(u-v),c+.7071*(u+v),z,k)
   def offset(z,u,v):return add(p(112,u,v),(0,0,z-112))
   def wheel(name,fn,v,r,n=12):
    def pt(x,y,d=0):return fn(x,y,v+d)
@@ -13,7 +13,7 @@ def build(g):
     if j%2==0:g.beam(name+' rayon',edge,pt(0,0),pt(r*cos(t),r*sin(t)),r*.085)
     for d in [-.044,.044]:g.beam(name+' joue',base,pt(r*cos(t),r*sin(t),d),pt(r*cos(s),r*sin(s),d),r*.072,.05)
   zcar={1:27,3:47,0:82}[k];angle=pi/4+k*pi/2
-  def car(u,v):return p(zcar,u+sqrt(2)*(interp(zcar+4.55,W)-interp(zcar,W))-.48,v)
+  def car(u,v):return p(zcar,-.33+.70*(u+.33)+sqrt(2)*(running(zcar+4.55)-running(zcar))-.48,v)
   def wheelpt(x,y,v):return offset(112+y,-1.35+x,v)
   g.rod('Arbre de renvoi',dark,wheelpt(0,0,-2.17),wheelpt(0,0,2.17),.15,16)
   for v in (-1.45,-1.35,-1.25,1.25,1.35,1.45):
@@ -31,15 +31,15 @@ def build(g):
    g.box('Palier a semelle',base,wheelpt(0,0,v),(.79,.41,.72),angle)
    g.beam('Console de palier',dark,offset(111.55,-3.6,v),offset(111.55,.92,v),.39)
    for h in (0,3.8):
-    def bogie(x,y,s):return add(p(zcar+.24+h,-.47+x,s),(0,0,y))
-    g.beam('Longeron de bogie',dark,bogie(0,0,v*.70),add(car(-.33,v),(0,0,.24+h)),.14)
-    wheel('Galet de chassis',bogie,v*.70,.31)
-    if v>0:g.rod('Essieu',dark,bogie(0,0,-1.61),bogie(0,0,1.61),.095)
+    def bogie(x,y,s):return add(p(zcar+.24+h,-(.322+.21)*hypot(1,sqrt(2)*(running(zcar+h+.5)-running(zcar+h))*2)+x,s),(0,0,y))
+    g.beam('Longeron de bogie',dark,bogie(0,0,copysign(1.78,v)),add(car(-.33,v),(0,0,.24+h)),.14)
+    wheel('Galet de chassis',bogie,copysign(1.78,v),.31)
+    g.rod('Essieu',dark,bogie(0,0,copysign(1.59,v)),bogie(0,0,v),.095)
    for u in (-3.7,-.33):g.beam('Montants de chassis',edge,car(u,v),add(car(u,v),(0,0,4.42)),.118)
    g.beam('Traverse du toit',base,add(car(-3.72,v),(0,0,4.38)),add(car(-.32,v),(0,0,4.38)),.15)
   for v in (-1.35,1.35):
-   g.box('Plaque de suspension',dark,add(car(-1.77,v),(0,0,4.45)),(.48,.48,.09),angle)
-   for u in (-1.95,-1.59):
+   g.box('Plaque de suspension',dark,add(car(-2.38714,v),(0,0,4.45)),(.48,.48,.09),angle)
+   for u in (-2.65,-2.13):
     for d in (-.16,.16):
      q=add(car(u,v+d),(0,0,4.49));g.rod('Ecrou de suspension',edge,q,add(q,(0,0,.06)),.04,6)
   for v in (-1.3,1.3):g.beam('Suspension cabine',dark,add(car(-3.7,v),(0,0,4.38)),add(car(-.31,v),(0,0,4.38)),.17)
@@ -50,19 +50,22 @@ def build(g):
     for q in range(7):g.rod('Ailettes',dark,wheelpt(0,0,v-.33+q*.11),wheelpt(0,0,v-.3+q*.11),.56,20)
   for z in (6.5,57.63,115.73):
    # approach from inside towards shaft
-   d=interp(z,D)*.707
-   g.box('Passerelle de station',base,p(z-.09,-(d+3.62)/2,0),(d-3.62+.35,2.4,.18),angle)
+   d=interp(z,D)*.707-.94
+   g.box('Passerelle de station',base,p(z-.09,-(d+3.62)/2,0),(max(.28,d-3.62),2.4,.18),angle)
    for v in (-1.1,1.1):
     for x in (-d,-3.62):g.beam('Montant de quai',dark,p(z,x,v),add(p(z,x,v),(0,0,1.15)),.07)
     g.beam('Protection de quai',base,add(p(z,-d,v),(0,0,1.15)),add(p(z,-3.62,v),(0,0,1.15)),.09)
  g.zone='Duplex / traction'
+ for z in (115.73,278.52):
+  g.beam('Support des guides de lest',base,(-2.32,2,z),(2.32,2,z),.12)
+  for x in (-2.32,2.32):g.beam('Retour sur poteau',base,(x,2,z),(x,2.26,z),.12)
  for x,z in [(-1.15,154),(1.15,233)]:
   other=115.73+276.13-z
   for xx in (x-.57,x+.57):
    for yy in (.65,2.4):g.beam('Poteau du treuil',base,(xx,yy,279.11),(xx,yy,280.06),.16)
   g.box('Traverse de suspension',base,(x,1.01,z+3.76),(2.13,.27,.16))
   g.box('Traverse de lest',base,(x,2.01,other+2.82),(1.92,.32,.18))
-  for i in range(11):g.box('Masses empilees', '#48443f',(x,2.01,other+i*.26),(1.8,.29,.245))
+  for i in range(11):g.box('Masses empilees', '#48443f',(x,2.01,other+i*.26),(1.8,.29,.26))
   for t in (-.93,.93):
    g.beam('Guide contrepoids',dark,(x+t,2,115.73),(x+t,2,278.55),.074)
    g.beam('Cadre du lest',edge,(x+t,2,other-.1),(x+t,2,other+2.83),.104)
@@ -70,6 +73,11 @@ def build(g):
    for y in (-1.83,1.83):
     for t in range(5):g.box('Montant cabine',edge,(x+(t-2)*.49,y,z+h),(.05,.048,2.29))
   def pt(a,v):return (x+v,1.51+.50*cos(a),280.65+.50*sin(a))
+  for j in range(36):
+   for lane in range(6):
+    v=(lane-2.5)*.075
+    g.beam('Fond de gorge',base,pt(j*tau/36,v),pt((j+1)*tau/36,v),.076,.047)
+   if j%3==0:g.beam('Entretoise de jante',dark,pt(j*tau/36,-.27),pt(j*tau/36,.27),.068)
   for side in (-1,1):
    for j in range(36):
     g.beam('Joue de poulie motrice',edge,pt(j*tau/36,side*.27),pt((j+1)*tau/36,side*.27),.09)
@@ -84,13 +92,13 @@ def build(g):
    for a,h in [(pi,z+3.75),(0,other+2.82)]:
     b=pt(a,v);g.rod('Cables de traction',dark,(*b[:2],h),b,.022)
    for q in range(18):g.rod('Cables en gorge',dark,pt(pi*q/18,v),pt(pi*(q+1)/18,v),.022)
-  for y in (.65,2.4):g.beam('Chassis de machine',dark,(-2.5,y,280.06),(2.5,y,280.06),.29)
+ for y in (.65,2.4):g.beam('Chassis de machine',dark,(-2.5,y,280.06),(2.5,y,280.06),.29)
  # South service and restaurant lifts flank the stair flights.
  for side,z0 in [(-1,33),(1,75)]:
   g.zone='Sud / '+('Monte-charge 4 t' if side<0 else 'Le Jules Verne')
   def shaft(z,u=0,v=0):
    c=interp(z,W)
-   a=side*(2.04+.078*(interp(z,D)-7))+u
+   a=side*(2.25+.127*(interp(z,D)-7))+u
    return (-c-.7071*(a-v),-c-.7071*(a+v),z)
   angle=pi/4
   col='#575e5d' if side<0 else '#896037'
@@ -110,21 +118,22 @@ def build(g):
   for v in (-.19,0,.19):
    g.rod('Poulie motrice',edge,fixed(0,v-.08,0),fixed(0,v+.08,0),.52,24)
    for t in (-1,1):
-    first=z0+2.48 if t==1 else .25
-    start=add(shaft(z0,.52,v),(0,0,2.48)) if t==1 else shaft(first,-.52,v)
+    first=z0+2.45 if t==1 else .25
+    start=add(shaft(z0+1.225,.52,v),(0,0,1.225)) if t==1 else shaft(first,-.52,v)
     for z in [a for a in Z if first<a<114]+[114]:
      end=shaft(z,.52*t,v);g.rod('Suspente',dark,start,end,.015);start=end
    for j in range(12):
     def arc(t):return fixed(.52*cos(t),v,.52*sin(t))
     g.rod('Mouflage',dark,arc(j*pi/12),arc((j+1)*pi/12),.015)
+  def body(u=0,v=0):return add(shaft(z0+1.225,u,v),(0,0,-1.225))
   for h,d,c in ((.08,.16,dark),(.35,.39,col),(1.39,1.69,'#51626a'),(2.34,.22,col)):
-   g.box('Cabine',c,add(shaft(z0),(0,0,h)),(1.66,1.84,d),angle)
+   g.box('Cabine',c,add(body(),(0,0,h)),(1.66,1.84,d),angle)
   for v in (-.92,.92):
    for u in (-.82,0,.82):
-    pt=shaft(z0,u,v);g.beam('Meneaux',col,pt,add(pt,(0,0,2.45)),.067)
+    pt=body(u,v);g.beam('Meneaux',col,pt,add(pt,(0,0,2.45)),.067)
   for h in (.21,2.12):
    for v in (-1,1):
-    pt=add(shaft(z0,0,v),(0,0,h))
-    g.rod('Galet',dark,pt,add(pt,(v*.12,-v*.12,0)),.17,14)
+    pt=add(body(0,v),(0,0,h))
+    g.rod('Galet',dark,add(pt,(-v*.067,v*.067,0)),add(pt,(v*.12,-v*.12,0)),.17,14)
   for j in range(14):
-   g.box('Lest de retour',dark,add(shaft(.25,-.52,0),(0,0,.1+j*.16)),(.32,1.25,.15),angle)
+   g.box('Lest de retour',dark,add(shaft(.25,-.52,0),(0,0,.1+j*.16)),(.32,1.25,.16),angle)

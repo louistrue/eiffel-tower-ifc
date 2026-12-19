@@ -27,10 +27,10 @@ def build(g):
    x=j*2.02
    y=18.45-1.10*(x/13.65)**2
    g.beam('Solive radiale',base,line(x,34.95,56.93),line(x,y,56.93),.28,.61)
-   g.beam('Jambe de force',dark,line(x,25.9,51.1),line(x,y,56.85),.28,.31)
+   g.beam('Jambe de force',dark,line(x,19.2,50.65),line(x,y,56.85),.28,.31)
    if j<8:g.beam('Chevetre',base,line(x,y,57.33),line(x+2.02,18.45-1.10*((x+2.02)/13.65)**2,57.33),.32,.48)
   g.zone='Facade %d / Etage 2'%(k+1)
-  for j in range(-6,7):
+  for j in range(-5,6):
    x=j*1.85
    g.beam('Solive transfert',base,line(x,19.42,114.87),line(x,3.52,114.87),.27,.64)
-   g.beam('Lien oblique',dark,line(x,13.45,111),line(x,3.6,114.78),.23)
+   g.beam('Lien oblique',dark,line(x,10.85,111),line(x,3.6,114.78),.23)

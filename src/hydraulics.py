@@ -58,7 +58,10 @@ class Plant:
                 c = ((i + 1) % sides) * count + (j + 1) % count
                 d = i * count + (j + 1) % count
                 triangles.extend(((a, d, c), (a, c, b)))
-        self.g.mesh(name, color, points, triangles)
+        if hasattr(self.g, 'segments'):
+            self.g.segments(name,color,points,count,True)
+        else:
+            self.g.mesh(name, color, points, triangles)
 
     def tube(self, name, color, points, radius, sides=10):
         """Sweep a continuous skin with mitered joins and capped ends."""
@@ -87,7 +90,10 @@ class Plant:
         end = len(vertices) - sides
         for i in range(1, sides - 1):
             triangles.extend(((0, i + 1, i), (end, end + i, end + i + 1)))
-        self.g.mesh(name, color, vertices, triangles)
+        if hasattr(self.g, 'segments'):
+            self.g.segments(name,color,vertices,sides,False)
+        else:
+            self.g.mesh(name, color, vertices, triangles)
 
     def flange(self, name, color, p, axis, radius, count=10):
         direction = unit(axis)
@@ -118,10 +124,10 @@ class Plant:
                 y = side * 5.57
                 cuts = [-2.2] + [x + .8 * (row % 2) for x in range(0, 30, 2)] + [30.2]
                 for a, b in zip(cuts, cuts[1:]):
-                    self.box('Assises de pierre', STONE, ((a + b) / 2, y, z), (b - a - .025, .46, .625))
+                    self.box('Assises de pierre', STONE, ((a + b) / 2, y, z), (b - a - .025, .46, .650))
                 for j in range(6):
                     self.box('Murs de tête', STONE, (-1.97 if side < 0 else 29.97,
-                                                     (j - 2.5) * 1.78, z), (.46, 1.75, .625))
+                                                     (j - 2.5) * 1.78, z), (.46, 1.75, .650))
         for j in range(20):
             for side in (-1, 1):
                 self.box('Dalles de circulation', '#8b8276', (j * 1.48, side * 4.88, FLOOR_Z + .043),

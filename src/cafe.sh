@@ -5,7 +5,7 @@ python3 - <<'PY'
 from decks import *
 from geometry import Model
 g=Model('Decks');s=Side(g,0,'Trocadero / ')
-pavilion(s,'MADAME BRASSERIE',57.63,42,-32.25,-24.2,5.08)
+pavilion(s,'MADAME BRASSERIE',57.63,38,-32.25,-24.2,5.08)
 frieze(s,35.345,54.20,57.63,NAMES[0].split());g.save()
 PY
 node ../writer.mjs Eiffel.ifc <Decks.jsonl

@@ -43,49 +43,28 @@ def round_ring(x, y, z, rx, ry, sides=10, phase=0):
             for i in range(sides)]
 
 
-def block_ring(x, y, z, half):
-    c = min(half * .23, .42)
-    return [(x + u, y + v, z) for u, v in (
-        (-half + c, -half), (half - c, -half), (half, -half + c),
-        (half, half - c), (half - c, half), (-half + c, half),
-        (-half, half - c), (-half, -half + c))]
-
-
 def footing(g, rng, label, x, y):
-    for index, (bottom, top, lower, upper) in enumerate((
-        (-.45, .23, 4.05, 4.05), (.23, .47, 4.05, 3.89),
-        (.47, .76, 3.89, 3.72), (.76, 1.04, 3.69, 3.61),
-        (5.70, 5.98, 2.83, 2.82), (5.98, 6.13, 2.92, 2.88),
-        (6.13, 6.40, 2.88, 2.65), (6.40, 6.50, 2.38, 2.38),
-    )):
-        color = BRONZE if index == 7 else STONE[index % len(STONE)]
-        skin(g, f"{label} moulding {index}", color,
-             [block_ring(x, y, bottom, lower), block_ring(x, y, top, upper)])
-    skin(g, label + " battered masonry core", "#9f907e",
-         [block_ring(x, y, 1.03, 3.61), block_ring(x, y, 5.71, 2.83)])
-    for row in range(7):
-        course = 4.66 / 7
-        z = 1.04 + course * row
-        lower = 3.61 - (.78 / 7) * row
-        upper = lower - .78 / 7
-        for side, count in enumerate((4, 1, 4, 1, 4, 1, 4, 1)):
-            # Each stone follows the batter and has a recessed vertical joint.
-            cuts = [0] + [j / count + (.055 if row % 2 else -.025)
-                           for j in range(1, count)] + [1]
-            for left, right in zip(cuts, cuts[1:]):
-                rings = []
-                for dz, half in ((.014, lower), (course - .017, upper)):
-                    outline = block_ring(x, y, z + dz, half)
-                    ax, ay, zz = outline[side]
-                    bx, by, _ = outline[(side + 1) % 8]
-                    length = hypot(bx - ax, by - ay)
-                    nx, ny = (by - ay) / length, (ax - bx) / length
-                    l, r = left + .019 / length, right - .019 / length
-                    rings.append([(ax + t * (bx - ax) + nx * offset,
-                                   ay + t * (by - ay) + ny * offset, zz)
-                                  for t, offset in ((l, .032), (r, .032),
-                                                    (r, -.045), (l, -.045))])
-                skin(g, label + " cut ashlar", rng.choice(STONE), rings)
+    from shoes import axes
+    k={(True,True):0,(False,True):1,(False,False):2,(True,False):3}[x>0,y>0]
+    p=axes(x,y,k)
+    # Plate VI section. The top beds are normal to the lower chord.
+    # The lower courses spread towards the rear of the foundation.
+    def crown(h,r):
+        return [p(u,v,h) for u,v in ((-r,-r),(r,-r),(r,r),(-r,r))]
+    def course(z):
+        a=pi/4+k*pi/2
+        r=3.72-(z+.45)*.205
+        d=2.62-.33*z
+        return [(x+cos(a)*(u+d)-sin(a)*v,y+sin(a)*(u+d)+cos(a)*v,z)
+                for u,v in ((-r,-r),(r,-r),(r,r),(-r,r))]
+    for j in range(6):
+        lo=-.45+j*.67
+        hi=lo+.67
+        skin(g,label+" masonry course",STONE[j%5],[course(lo),course(hi)])
+    skin(g,label+" battered transition",STONE[1],[course(3.57),crown(-.72,2.28)])
+    for j,(a,b,r,t) in enumerate([(-.72,-.43,2.28,2.28),(-.43,-.36,2.28,2.11),
+                                  (-.36,-.05,1.92,1.92),(-.05,0,1.47,1.47)]):
+        skin(g,label+" inclined ashlar bed",STONE[(j+1)%5],[crown(a,r),crown(b,t)])
 
 
 def portal(g, label, x, y, sy, stairs):
@@ -130,10 +109,10 @@ def portal(g, label, x, y, sy, stairs):
 
     part("entablature fascia", STONE[0], 0, 7.39, 4.02, 5.38, .86, .42)
     part("projecting cornice", STONE[2], 0, 7.39, 4.30, 5.60, 1.06, .16)
-    part("visitor wayfinding panel", "#3e4745", 0, 7.94, 4.03, 3.65, .022, .28)
-    part("canopy", ROOF, 0, 5.15 if stairs else 4.03, 3.51, 4.52, 3.5 if stairs else 5.75, .16)
+    part("visitor wayfinding panel", "#3e4745", 0, 7.83, 4.03, 3.65, .022, .28)
+    part("canopy", ROOF, 0, 5.15 if stairs else 4.2, 3.51, 4.52, 3.5 if stairs else 5.4, .16)
     for side in (-1, 1):
-        part("door jamb", IRON, side * 1.84, 1.7, 1.53, .11, .13, 2.74)
+        part("door jamb", IRON, side * 1.84, 1.7, 1.45, .11, .13, 2.90)
     for z in (() if stairs else (.18, 2.83)):
         part("door track", IRON, 0, 1.7, z, 3.8, .15, .10)
     if stairs:
@@ -141,6 +120,9 @@ def portal(g, label, x, y, sy, stairs):
             part("granite lower stair", STONE[1], 0, 4.6 - i * .31,
                  .16 + .085 * (i + 1), 3.4, .31, .17 * (i + 1))
         for side in (-1, 1):
+            for j in (0,5,10):
+                g.rod(label+" stair rail post",IRON,point(side*1.6,4.6-.31*j,.3+.17*j),
+                      point(side*1.6,4.6-.31*j,1.2+.17*j),.034)
             g.rod(label + " stair handrail", IRON, point(side * 1.6, 4.6, 1.2),
                   point(side * 1.6, 1.19, 3.07), .034)
     else:
@@ -165,7 +147,7 @@ def queue(g, label, x, y, sy, rows=5):
         return x + u * tx + v * fx, y + u * ty + v * fy
 
     for row in range(rows + 1):
-        v = 12 + row * 1.55
+        v = 14 + row * 1.55
         points = [point(-5 + 2.5 * i, v) for i in range(5)]
         for a in points:
             stanchion(g, *a)
@@ -175,15 +157,17 @@ def queue(g, label, x, y, sy, rows=5):
             end = -5 if row % 2 else 5
             strip(g, label + " alternating return", "#4d4940",
                   point(end, v - 1.55), point(end, v), .975, .024, .052)
-    mx, my = point(5.7, 13)
+    mx, my = point(5.7, 15)
     box(g, label + " queue marker foot", IRON, mx, my, .05, .56, .40, .10)
     box(g, label + " wayfinding totem", "#364345", mx, my, 1.20, .55, .13, 2.3)
     box(g, label + " wayfinding header", "#c1a375", mx, my, 2.12, .57, .15, .27)
 
 
 def paving(g, rng):
-    box(g, "site earth", "#9c967b", 0, 0, -.54, 211, 181, .94)
-    box(g, "parvis paving bedding", "#a79c8c", 0, 0, -.06, 128, 154, .096)
+    from pavement import paving_piece
+    for sx in (-1,1):
+        for sy in (-1,1):
+            paving_piece(g,skin,"parvis paving bedding","#a79c8c",sx*32,sy*38.5,64,77,-.45,-.024)
     # Running-bond slabs grouped by finish in the exporter through color.
     for row in range(55):
         y = -75.6 + 2.8 * row
@@ -196,7 +180,7 @@ def paving(g, rng):
             color = rng.choice(PAVERS)
             if abs(x) < 8 or abs(y) < 1.1:
                 color = ("#c1b6a3", "#c4baa7")[row % 2]
-            box(g, "parvis stone slab", color, x, y, -.012, width - .020, 2.78, .024)
+            paving_piece(g,skin,"parvis stone slab",color,x,y,width-.020,2.78,-.024,0)
     for sign in (-1, 1):
         for x in (8.0, 63.85):
             box(g, "longitudinal stone inlay", KERB, sign * x, 0, .003, .12, 154, .024)
@@ -206,10 +190,10 @@ def paving(g, rng):
             for j in range(6):
                 box(g, "drain slot", "#353832", sign * 62, y + .11 * (j - 2.5),
                     .022, .17, .035, .008)
-    g.rod("axis centre plaque", "#75654f", (0, 0, .003), (0, 0, .025), .44, 24)
+    g.rod("axis centre plaque", "#75654f", (0, 0, 0), (0, 0, .025), .44, 24)
     g.rod("axis centre plaque bronze insert", "#ad9470", (0, 0, .025), (0, 0, .032), .35, 24)
     for y, name in ((-83.5, "Avenue Gustave Eiffel"), (83.5, "Quai Branly forecourt")):
-        box(g, name, "#797a72", 0, y, -.095, 211, 12, .11)
+        box(g, name, "#797a72", 0, y, -.095, 211, 13, .11)
         box(g, name + " limestone kerb", "#b8af99", 0, y * .926, -.005, 211, .27, .16)
         for x in range(-99, 100, 6):
             box(g, name + " road dash", "#cbc3aa", x, y, -.037, 2.8, .092, .006)
@@ -221,7 +205,7 @@ def bench(g, x, y, angle):
             y + dx * sin(angle) + dy * cos(angle), z, w, d, h, angle)
 
     for u in (-.78, .78):
-        part("bench cast end", IRON, u, 0, .255, .09, .39, .49)
+        part("bench cast end", IRON, u, 0, .25, .09, .39, .50)
         part("bench back bracket", IRON, u, .20, .68, .09, .07, .52)
         part("bench armrest", IRON, u, 0, .71, .075, .43, .062)
     for i in range(5):
@@ -257,10 +241,10 @@ def kiosk(g, label, x, y, angle, wide=6.5):
     part("canopy fascia", "#474941", 0, -.08, 2.86, wide + .62, 4.28, .27)
     for side in (-1, 1):
         part("side glazing", "#768581", side * (wide / 2 - .08), 0, 1.91, .1, 3.18, 1.43)
-        part("corner upright", IRON, side * (wide / 2 - .08), -1.57, 1.91, .14, .16, 1.53)
+        part("corner upright", IRON, side * (wide / 2 - .08), -1.57, 1.91, .14, .16, 1.64)
     for i in range(4):
         u = wide * ((i + .5) / 4 - .5)
-        part("service glazing", "#697e7b", u, -1.59, 1.9, wide / 4 - .12, .08, 1.4)
+        part("service glazing", "#697e7b", u, -1.59, 1.9, wide / 4 - .12, .08, 1.46)
         part("brass transaction sill", "#ac936b", u, -1.72, 1.15, wide / 4 - .15, .35, .07)
     part("header sign", "#a68d62", 0, -2.23, 2.86, wide * .66, .032, .16)
 
@@ -287,10 +271,10 @@ def pond(g, rng, x, y, rx, ry):
                 for i, r in enumerate(radii)]
 
     # Triangulate the irregular water outline around a common centre.
-    bottom = ring(.029, 1)
+    bottom = ring(0, 1)
     top = ring(.065, 1)
     n = len(top)
-    vertices = bottom + top + [(x, y, .029), (x, y, .065)]
+    vertices = bottom + top + [(x, y, 0), (x, y, .065)]
     faces = []
     for a in range(n):
         b = (a + 1) % n
@@ -300,22 +284,23 @@ def pond(g, rng, x, y, rx, ry):
     edge = ring(.12, 1.015)
     for a, b in zip(edge, edge[1:] + edge[:1]):
         strip(g, "pond rough stone coping", rng.choice(("#807d64", "#918970", "#a4987c")),
-              a, b, .103, .46, .17)
+              a, b, .095, .46, .19)
     for i in range(18):
         angle = rng.random() * 2 * pi
         r = rng.uniform(.14, .82)
         px, py = x + r * rx * cos(angle), y + r * ry * sin(angle)
         strip(g, "pond reflected ripple", rng.choice(("#58766a", "#648074")),
-              (px, py), (px + rng.uniform(.4, 1.5), py + .07), .067, .028, .003)
+              (px, py), (px + rng.uniform(.4, 1.5), py + .07), .066, .028, .003)
     for i in range(39):
         angle = rng.uniform(.15, pi * .88) + (pi if i % 2 else 0)
         distance = rng.uniform(.94, 1.07)
         px, py = x + distance * rx * cos(angle), y + distance * ry * sin(angle)
-        g.rod("waterside iris", "#687a42", (px, py, .05),
+        g.rod("waterside iris", "#687a42", (px, py, 0),
               (px + rng.uniform(-.16, .16), py + .11, rng.uniform(.31, .74)), .022, 5)
 
 
 def crown(g, rng, label, x, y, z, radius, height, colors, compact=False):
+    if compact:z=min(z,height*.5)
     rings = []
     phase = rng.random() * pi
     sides = 6 if compact else 9
@@ -349,7 +334,7 @@ def tree(g, rng, x, y, h, species):
         "willow": ("#6e7940", "#7e884e", "#899359"),
         "cedar": ("#465a48", "#516951", "#526653"),
     }[species]
-    base = (x, y, .02)
+    base = (x, y, -.01)
     fork = (x + .07 * h / 10, y - .10 * h / 10, .48 * h)
     twig = (x - .02 * h / 10, y + .12 * h / 10, .81 * h)
     g.rod(species + " trunk", "#63513e", base, fork, h * .023, 10)
@@ -445,7 +430,7 @@ def perimeter(g):
             count = ceil((end - start) / .62)
             for j in range(count + 1):
                 y = start + (end - start) * j / count
-                g.beam("splayed Corten garden fin", "#795740", (x, y, .22),
+                g.beam("splayed Corten garden fin", "#795740", (x, y, 0),
                        (x, y + (.12 if j % 2 else -.12), 3.18), .040, .09)
 
 
@@ -520,11 +505,11 @@ def build(g):
         for y in (-20, -12, 12, 20):
             bench(g, x, y, pi / 2 if x < 0 else -pi / 2)
     for x, y in ((-57, -19), (-57, 19), (57, -19), (57, 19), (18, 70), (-18, -70)):
-        g.rod("parvis cast waste bin", "#555a50", (x, y, .02), (x, y, .88), .24, 12)
+        g.rod("parvis cast waste bin", "#555a50", (x, y, 0), (x, y, .88), .24, 12)
         g.rod("parvis waste bin rim", IRON, (x, y, .86), (x, y, .91), .256, 12)
         g.rod("parvis waste bin opening", "#353832", (x, y, .907), (x, y, .913), .18, 12)
     kiosk(g, "West pillar visitor information", -31, 49, 0)
-    kiosk(g, "South tickets", -35, -57, pi)
+    kiosk(g, "South tickets", -32, -57, pi)
     kiosk(g, "Entrance 1 screening shelter", -14, -71.6, pi, 7.1)
     kiosk(g, "Entrance 2 screening shelter", 100.6, -46.2, pi, 6.2)
     paved_path(g, [(105, -51.5), (97, -51.5), (87, -54), (75, -52)])
@@ -557,7 +542,7 @@ def substructure(g, label, x, y, sx, sy, dx, dy):
     mass('bed concrete','#79766b',0,0,-5.8,10,5,2)
     for j in range(7):
         for k in range(4):
-            mass('foundation masonry',STONE[(j+k)%3],(k-1.5)*2.5,0,-4.80+(j+.5)*4.35/7,2.491,4.99,4.35/7-.004)
+            mass('foundation masonry',STONE[(j+k)%3],(k-1.5)*2.5,0,-4.80+(j+.5)*4.35/7,2.491,4.99,4.35/7)
     if sy>0:
         for sign in (-1,1):
             mass('caisson skirt','#514739',0,sign*2.52,-5.73,10.08,.04,2.14)

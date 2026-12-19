@@ -1,7 +1,7 @@
 from geometry import *
 def cabin(g,p,z,angle,red):
  def box(n,c,u,v,h,a,b,d):
-  g.box(n,c,add(p(z,u,v),(0,0,h)),(a,b,d),angle)
+  g.box(n,c,add(p(z,u,v),(0,0,h)),(.70*a,b,d),angle)
  glass='#91b2b6';rubber='#333735';brass='#bc9768'
  for f in range(2):
   h=f*2.22
@@ -23,8 +23,8 @@ def cabin(g,p,z,angle,red):
     for j,v in enumerate((.325,.955,1.59)):
      box('Panneau coulissant' if j==0 else 'Baie',glass,u,v*sign,h+1.23,.026,.59,1.56)
      box('Plinthe',red,u,v*sign,h+.28,.076,.62,.42)
-    box('Poignee',brass,u+.061,.09*sign,h+.97,.047,.035,.48)
+    box('Poignee',brass,u+.035,.09*sign,h+.97,.047,.035,.48)
   for v in (-1,1):
-   box('Eclairage', '#f6dfa7',-2.04,v,h+1.99,2.62,.115,.055)
-  box('Boite a boutons',rubber,-3.59,-.83,h+1.19,.16,.20,.63)
-  for j in range(4):box('Bouton',brass,-3.5,-.83,h+1.03+j*.105,.032,.046,.046)
+   box('Eclairage', '#f6dfa7',-2.04,v,h+2.015,2.62,.115,.055)
+  box('Boite a boutons',rubber,-3.63,-.83,h+1.19,.16,.20,.63)
+  for j in range(4):box('Bouton',brass,-3.545,-.83,h+1.03+j*.105,.032,.046,.046)

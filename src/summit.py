@@ -48,23 +48,6 @@ def _band(g, name, color, a, b, low, high, depth):
           (dist(a, b), depth, high - low), angle)
 
 
-def _shaft_member(g, name, color, a, b, width, depth=None):
-    """Trim the incoming member ends flush with the z=269 shaft seam."""
-    if a[2] != 269 or b[2] == 269:
-        g.beam(name, color, a, b, width, depth)
-        return
-    angle = atan2(b[1] - a[1], b[0] - a[0])
-    c, s = cos(angle), sin(angle)
-    run = (depth or width) * dist(a, b) / (b[2] - a[2])
-    offsets = [(c * u - s * v, s * u + c * v) for u, v in (
-        (-run / 2, -width / 2), (run / 2, -width / 2),
-        (run / 2, width / 2), (-run / 2, width / 2),
-    )]
-    bottom = [(a[0] + x, a[1] + y) for x, y in offsets]
-    top = [(b[0] + x, b[1] + y) for x, y in offsets]
-    _loft(g, name, color, bottom, top, a[2], b[2])
-
-
 def _frame(g, name, levels, width):
     """Four-face braced frame with square sections given as (z, half-width)."""
     signs = [(-1, -1), (1, -1), (1, 1), (-1, 1)]
@@ -72,14 +55,11 @@ def _frame(g, name, levels, width):
     for low, high in zip(rings, rings[1:]):
         for i, (a, b) in enumerate(_pairs(low)):
             j = (i + 1) % 4
-            _shaft_member(g, name + " chord", IRON, a, high[i], width)
+            g.beam(name + " chord", IRON, a, high[i], width)
             ledger_width = width * .65
-            if a[2] == 269:
-                _band(g, name + " ledger", EDGE, a[:2], b[:2], 269, 269 + ledger_width, ledger_width)
-            else:
-                g.beam(name + " ledger", EDGE, a, b, ledger_width)
-            _shaft_member(g, name + " diagonal", IRON, a, high[j], width * .47)
-            _shaft_member(g, name + " counter-diagonal", DARK, b, high[i], width * .40)
+            g.beam(name + " ledger", EDGE, a, b, ledger_width)
+            g.beam(name + " diagonal", IRON, a, high[j], width * .47)
+            g.beam(name + " counter-diagonal", DARK, b, high[i], width * .40)
     for a, b in _pairs(rings[-1]):
         g.beam(name + " crown ledger", EDGE, a, b, width * .65)
 
@@ -105,27 +85,67 @@ def _guards(g, name, outline, z, height, pitch, screened=False):
 
 
 def _support(g, outline):
-    # The first ring shares the incoming shaft's four chord centrelines.
-    _frame(g, "Summit shaft", [(269, 5.05), (271.1, 5.08), (273.3, 5.13),
-                              (275.88, 5.21)], .28)
-    for x in (-1, 1):
-        for y in (-1, 1):
-            for end_x, end_y in ((7.90, 6.43), (6.43, 7.90)):
-                path = [(x * 5.05, y * 5.05, 269)]
-                for t in (.27, .52, .76, 1):
-                    flare = t ** 1.55
-                    path.append((x * (5.05 + (end_x - 5.05) * flare),
-                                 y * (5.05 + (end_y - 5.05) * flare), 269 + 6.88 * t))
-                for a, b in zip(path, path[1:]):
-                    _shaft_member(g, "Flared deck bracket", EDGE, a, b, .23, .35)
-                g.beam("Deck bracket inner web", IRON, path[1],
-                       (x * 5.21, y * 5.21, 275.88), .13)
-    for a, b in _pairs(outline):
-        for i in range(5):
-            p = _at(a, b, (i + .5) / 5, 275.89)
-            inner = (p[0] * .59, p[1] * .59, 274.48)
-            g.beam("Underside radial truss", DARK, inner, p, .14)
-            g.beam("Deck radial joist", IRON, (inner[0], inner[1], p[2]), p, .14)
+    # Plates VII fig.4 and XIV figs.1, 2, 13. Each face has four bays,
+    # three storeys and two cantilever brackets fixed to corner chords.
+    from math import asin, atan2, hypot
+    top = 275.58
+    base = top - 7.207
+    root = 5.05
+    def point(side,x,y,z):
+        return ((x,y,z),(-y,x,z),(-x,-y,z),(y,-x,z))[side]
+    def bracket(t):
+        radius = 9.280
+        run = 8 - root - .15
+        turn = 2 * asin(hypot(run,top-base)/(2*radius))
+        start = atan2(run,top-base)-turn/2
+        angle = start + turn*t
+        return (root+.15+radius*(cos(start)-cos(angle)),base+radius*(sin(angle)-sin(start)))
+    for side in range(4):
+        def p(x,y,z):return point(side,x,y,z)
+        def node(j,h):return p((j-2)*root/2,root,base+(top-base)*h/3)
+        for j in range(4):
+            g.beam("Summit shaft chord",IRON,node(j,0),node(j,3),.26 if j else .30)
+            for h in range(3):
+                g.beam("Summit shaft ledger",EDGE,node(j,h),node(j+1,h),.13)
+                for sign in (-1,1):
+                    off=.045*sign
+                    def face(i,z):
+                        x=(i-2)*root/2
+                        return p(x,root+off,base+(top-base)*z/3)
+                    k=int(sign>0)
+                    g.beam("Summit cross brace",IRON,face(j+k,h),face(j+1-k,h+1),.075,.083)
+        g.beam("Gallery box girder",IRON,node(0,3),node(4,3),.30,.6)
+        for sign in (-1,1):
+            def at(t,d=0):
+                x,z=bracket(t)
+                return p(sign*x,root+d,z)
+            def seat(t,d=0):
+                return p(sign*(root+.13),root+d,bracket(t)[1])
+            for i in range(24):
+                g.beam("Curved flange R9280",EDGE,at(i/24),at((i+1)/24),.50,.052)
+            for d in (-.19,.19):
+                for i in range(6):
+                    a,b=i/6,(i+1)/6
+                    g.beam("Bracket web edge",IRON,at(a,d),at(b,d),.035,.095)
+                    g.beam("Bracket web heel",IRON,seat(a,d),seat(b,d),.12,.105)
+                    g.beam("Bracket web stay",IRON,seat(b,d),at(b,d),.05,.095)
+                    g.beam("Bracket web diagonal",EDGE,at(a,d),seat(b,d),.045,.073)
+                for j in range(6):
+                    x=sign*(root+(8-root)*j/6)
+                    y=sign*(root+(8-root)*(j+1)/6)
+                    for e in (-1,1):
+                        g.beam("Cantilever double lattice",IRON,p(x,root+d,top+e*.26),p(y,root+d,top-e*.26),.045)
+            for h in (-.27,.27):
+                g.beam("Gallery flange",EDGE,p(sign*root,root,top+h),p(sign*8,root,top+h),.48,.06)
+            for i in range(1,7):
+                g.beam("Bracket spacer",DARK,at(i/6,-.19),at(i/6,.19),.07)
+        # Floor joists bear on the box girder and the perimeter web.
+        for j in range(-4,5):
+            x=j*root/5
+            g.beam("Deck joist",IRON,p(x,root,top+.18),p(x,8,top+.18),.125,.24)
+    for a,b in _pairs(outline):
+        _band(g,"Gallery rim girder",IRON,a,b,275.03,275.88,.14)
+        _band(g,"Rim flange",EDGE,a,b,275.01,275.05,.24)
 
 
 def _observation_room(g, outline):
@@ -136,9 +156,9 @@ def _observation_room(g, outline):
         j = (max(-2.5, min(2.5, b[0])), max(-2.5, min(2.5, b[1])))
         polygon = [a, b, j, i] if i != j else [a, b, i]
         from decks import subtract
-        for part in subtract(polygon,(2.55,3.70,-1.95,2.04)):
+        for part in subtract(polygon,(2.61,3.70,-1.95,2.04)):
             _plate(g, "Enclosed observation floor", DECK, part, z - .25, z)
-        _band(g, "Deep summit fascia", IRON, a, b, z - .38, z + 1.03, .20)
+        _band(g, "Deep summit fascia", IRON, a, b, z - .25, z + 1.03, .20)
         _band(g, "Window sill", EDGE, a, b, z + 1.03, z + 1.16, .26)
         _band(g, "Window head and cornice", EDGE, a, b, z + 2.34, 278.91, .24)
         divisions = max(2, round(dist(a, b) / 1.05))
@@ -152,7 +172,7 @@ def _observation_room(g, outline):
                   (dist(a, b) / divisions - .11, .29, .66), angle)
     for x in (-2.5, 0, 2.5):
         for y in (-2.5, 2.5):
-            g.beam("Summit lift jamb", DARK, (x, y, 269.24), (x, y, 278.45), .12)
+            g.beam("Summit lift jamb", DARK, (x, y, z), (x, y, 278.45), .12)
     for x in (-1.24, 1.24):
         for side in (-1,1):
             g.box("Lift landing sill", ZINC, (x, side*2.29, z - .07), (2.37, .42, .14))
@@ -246,7 +266,7 @@ def _office(g):
         ("Claire Eiffel", .22, -.36, 1.63, "#574357"),
         ("Thomas Edison", 1.15, -1.83, 1.26, "#514b43"),
     ):
-        bottom = z + (.44 if height < 1.4 else .10)
+        bottom = z + (.44 if height < 1.4 else .064)
         g.box(name + " garment", clothes, (x, y, (bottom + z + height - .13) / 2),
               (.38, .26, z + height - .13 - bottom))
         g.rod(name + " head", "#c29a7d", (x, y, z + height - .14),
@@ -264,7 +284,7 @@ def _equipment(g):
         outline = _outline(half, cut)
         _plate(g, "Broadcast maintenance platform", DARK, outline, z - .17, z)
         _guards(g, "Maintenance platform", outline, z, .98, .88)
-    for z, size, height in ((282.0, 8.7, 1.72), (283.72, 7.15, 2.81), (286.64, 4.72, 2.22)):
+    for z, size, height in ((281.98, 8.7, 1.74), (283.72, 7.15, 2.81), (286.64, 4.72, 2.22)):
         _plate(g, "Summit equipment housing", "#786b59", _outline(size / 2, .72), z, z + height)
     _frame(g, "Upper iron crown", [(286.48, 4.56), (288.8, 3.14), (291.5, 2.06),
                                    (294.1, 1.57), (297.0, 1.30), (300.62, 1.04)], .145)

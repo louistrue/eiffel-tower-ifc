@@ -6,9 +6,10 @@ root=Path('build/Delivery')
 web=Path('docs')
 dist=Path('dist')
 dist.mkdir(exist_ok=True)
-release='https://github.com/louistrue/eiffel-tower-ifc/releases/download/v1.0.0/'
-repo='https://github.com/louistrue/eiffel-tower-ifc/blob/v1.0.0/'
-copy2('checks/browser.txt',root/'Checks')
+release='https://github.com/louistrue/eiffel-tower-ifc/releases/download/v1.1.0/'
+repo='https://github.com/louistrue/eiffel-tower-ifc/blob/v1.1.0/'
+for fname in ['browser.txt','verification.txt','contacts.tsv','interfaces.tsv','deep.tsv','disconnected.tsv','duplicates.tsv']:
+    copy2(root/'Checks'/fname,Path('checks')/fname)
 copy2('checks/geometry.json',root/'Checks')
 copytree(root/'Views',web/'Views',dirs_exist_ok=True)
 copy2(root/'Elevation.svg',web)
@@ -17,7 +18,7 @@ copy2(root/'Elevation.svg',web)
 for rel in ('index.html','Explore.html','Details/Press.html'):
     page=(root/rel).read_text()
     if rel.endswith("Explore.html") or rel.endswith("Press.html"):
-        page=page.split("<!-- Distribution credits")[0]+"\n<!-- Distribution credits\nhttps://github.com/louistrue/eiffel-tower-ifc/tree/v1.0.0 · MPL-2.0 source · CC BY 4.0 geometry by louistrue\n"+(root/"Sources/Three-LICENSE.txt").read_text()+"\n-->"
+        page=page.split("<!-- Distribution credits")[0]+"\n<!-- Distribution credits\nhttps://github.com/louistrue/eiffel-tower-ifc/tree/v1.1.0 · MPL-2.0 source · CC BY 4.0 geometry by louistrue\n"+(root/"Sources/Three-LICENSE.txt").read_text()+"\n-->"
         (root/rel).write_text(page)
     for link in re.findall(r'(?:href|src)="([^"]+)"',page.split('<script>')[0]):
         assert (root/rel).parent.joinpath(link).is_file(),link

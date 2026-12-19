@@ -1,6 +1,6 @@
 # Attribution and reuse
 
-**Code** · The project source and build tools are available under the [Mozilla Public License 2.0](LICENSE). The corresponding source for the v1.0.0 release is [here](https://github.com/louistrue/eiffel-tower-ifc/tree/v1.0.0).
+**Code** · The project source and build tools are available under the [Mozilla Public License 2.0](LICENSE). The corresponding source for the v1.1.0 release is [here](https://github.com/louistrue/eiffel-tower-ifc/tree/v1.1.0).
 
 **Model and illustrations** · The original IFC outputs, rendered views, elevation drawing and original written documentation are offered under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). The [license text](docs/Sources/CC-BY-4.0.txt) is included. An attribution suitable for a model credit is
 

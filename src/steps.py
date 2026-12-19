@@ -19,6 +19,7 @@ def build(g):
   z=115.73+(276.13-115.73)*j/60;h=(276.13-115.73)/60
   t=(-1)**j;x=3.68+t*.56
   flight((x,-t*1.94,z),(x,t*1.94,z+h),17 if j<31 else 16,1.08)
+  if j==59:continue  # The observation floor is the last landing.
   g.box('Palier technique',base,(3.68,t*2.39,z+h-.085),(2.26,1.05,.17))
   g.beam('Console de palier',dark,(2.32,t*2.26,z+h-.15),(4.81,t*2.26,z+h-.15),.16)
   for edge in (2.6,4.77):g.beam('Garde-corps',base,(edge,t*2.85,z+h),(edge,t*2.85,z+h+1),.05)

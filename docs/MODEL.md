@@ -1,6 +1,6 @@
 # La Tour Eiffel · Paris
 
-Open **Explore.html** in a current desktop browser with WebGL 2. The model and controls are embedded for offline use. The 15 viewpoints include an inspection of the historical hydraulic plant beneath the East pillar. Use the cut-height slider to inspect the floor stack. Click any rendered product to see the STEP number from Eiffel.ifc. Darker metal denotes machinery and secondary structural details. Glass opacity depends on the IFC reader.
+Open **Explore.html** in a current desktop browser with WebGL 2. The model and controls are embedded for offline use. The 18 viewpoints include an inspection of the historical hydraulic plant beneath the East pillar. Use the cut-height slider to inspect the floor stack. Click any rendered product to see the STEP number from Eiffel.ifc. Darker metal denotes machinery and secondary structural details. Glass opacity depends on the IFC reader.
 
 Open **Eiffel.ifc** as a single model or federate the 11 files in **Layers**. Loading both will duplicate the model. Local metres, Z up, centred on the esplanade at elevation zero. Positive Y points towards Trocadéro. These are local axes without a survey transformation. The isolated press uses local machine axes. The bearing detail in **Details** is a separate study at local X and Y zero, with a shortened chord to expose the joint. The gallery images use IFC-Lite decoded meshes. The vector elevation simplifies the decks and upper equipment to show the structural profile.
 
