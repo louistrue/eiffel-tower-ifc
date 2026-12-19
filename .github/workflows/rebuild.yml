@@ -82,3 +82,8 @@ jobs:
           name: decoded
           retention-days: 1
           path: review
+      - name: Require connected geometry and clear reviewed interfaces
+        run: |
+          test -f checks/disconnected.tsv
+          test ! -s checks/disconnected.tsv
+          for f in duplicates interfaces travel; do test "$(wc -l < checks/$f.tsv)" -eq 1; done

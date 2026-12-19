@@ -12,10 +12,10 @@ Louis directed the reconstruction with Codex. Four parallel modeling agents work
 
 | Interface | Agreement between parts |
 |---|---|
-| Foundations → iron | Four bearings per pillar, 13 m square pitch, bearing tops at 6.50 m. |
+| Foundations → iron | Four bearings per pillar, 13 m square pitch, centres of inclined bearing planes at 6.50 m. |
 | Iron → visitor decks | Corner recesses follow the leg envelopes at 57.63 and 115.73 m. |
 | Press → inclined lift | Rotate the gallery frame a quarter-turn during export and join the six rope ends under each of two pillars. |
-| Shaft → summit | Chords meet at ±5.05 m in plan and 269 m elevation. The lifts continue to the observation floor. |
+| Shaft → summit | Chords meet at ±5.05 m in plan and 268.373 m elevation. The lifts continue to the observation floor. |
 
 Each generator calls the same [geometry routines](src/geometry.py). Beams, rods, box sections and custom polyhedra become closed triangle meshes. The writer groups them by location, part and finish. A browser selection therefore identifies an assembly, which can contain a row of rivets. Stable keys depend on generation order.
 
@@ -24,6 +24,14 @@ Each generator calls the same [geometry routines](src/geometry.py). Beams, rods,
 We reopened the IFC with IFC-Lite and rendered the decoded triangles. The outside view exposed mirrored lettering. An isolated cabin showed a transverse beam piercing the glazing. A section through the summit showed the traction drive beneath the intended stop. We corrected the sign orientation, moved the supports, extended the guides and provided openings at the landing. The signed-volume audit caught four inward-facing valve wheels.
 
 The [review register](docs/REVIEW.md) separates those fixes from assumptions that would require original installation drawings or a measured survey. The [checks](checks/) preserve actual export and browser results.
+
+## Recheck the connections in section
+
+In the first edition the bearing rods ran vertically under a horizontal base, the arch springing missed the relationship to the pillar and short struts under the third floor ended in space. Comparing the sectional views with the plates exposed all three errors. The revised bearing uses a local frame normal to the inclined chord. The arch returns have their own stone seats and transverse ties. The crown braces now share their end nodes with the panel frame. [Junction tests](src/junctions.py) exercise those relationships each time the model is built.
+
+The [contact scan](src/contacts.cpp) checks solid pairs after spatial filtering. Concave pieces use a conservative envelope, so openings in them can register as contact. A graph of touching parts caught a small break below the antenna and loose objects inside the public rooms. We also inspected the lift runs, relocated the south guide paths, separated the return ropes from the cars and trimmed the stair and deck openings. These offsets are inferred from available room. The whole-tower scan uses the cars in their displayed positions. The [west carriage check](src/travel.py) adds a separate continuous translation test over the straight lower track between floor elevations of 19.85 and 30.85 m. For each moving part, it projects the convex hull of both endpoint positions against stationary geometry using the original faces, extrusion faces and edge cross products. It uses a 0.1 mm reporting tolerance. The changing length of the six carrier ropes is excluded. This test covers the ascent in the film. It cannot establish clearances at other positions, at the station stops or during a change in inclination.
+
+Read [layer counts](checks/contacts.tsv) alongside [overlaps over 50 mm](checks/deep.tsv) and the [selected interface list](checks/interfaces.tsv). A rail bracket meeting a girder and a cable piercing a slab can both register as overlaps. The groups include embedded anchors, intersecting structural connections and simplified fit-outs. Unresolved joint penetrations remain. We have no fabrication details to establish the exact coping of every section or the placement of every fastener.
 
 ## Explore the source
 

@@ -1,70 +1,74 @@
 {
   "Details/Anchor-nuts.ifc": {
     "products": 16,
-    "sha256": "333e3a6df4cbde5a3bbaad4865a5330a5962deeab4ba20d7236cea0b744cd940"
+    "sha256": "88f9ceeb3a4997d5d965ff8e59c52496f032fc31468003d3df3c96d50a75f4b7"
   },
   "Details/Bearing.ifc": {
-    "products": 19,
-    "sha256": "b299d31e0b66e0b1c28659442e6e00e7a21815a0e06ca51a66e90f0845237e45"
+    "products": 23,
+    "sha256": "59cfb4fc6f1028817695c68fb9eb2e3f085f92807e62410975283f98b9ea27d0"
   },
   "Details/Brasserie.ifc": {
     "products": 63,
-    "sha256": "49aac4588f4b3bc3af8d68a72d4d1d072e7aaa36479a9f40a2a4a479d2b2f079"
+    "sha256": "c052698f610b4bcdc7bc5efc427ff6059d9d12573578c69e4e9407c550200f8a"
+  },
+  "Details/Carriage.ifc": {
+    "products": 78,
+    "sha256": "46bfb4f5fc8f50cd50b7a9458504e09d7a141abf8876b15ede0c91ccdbbe29ac"
   },
   "Details/Press.ifc": {
     "products": 44,
     "sha256": "e8d5c902695990e9a0959b64a8e03cc2e98b87c71cf249124f474c2a4f30c16d"
   },
   "Details/Summit-study.ifc": {
-    "products": 103,
-    "sha256": "eaeb364bba887908ec864dc60be2db4147eb56b132508a49b93e57398d601130"
+    "products": 109,
+    "sha256": "c9f9891719f0d2eafd962a418b3fa32cf2c0e74a5dc15abef074aaa31b0b2aea"
   },
   "Eiffel.ifc": {
-    "products": 3314,
-    "sha256": "0d1e39e691c1c83e565b3933733aab6f05052ef0bb47fd17173aa8a47ed7e852"
+    "products": 3714,
+    "sha256": "8c4487bab283881fea25a5a7fa80846b6f02dd8b1be2a1038c3353df565faeaa"
   },
   "Layers/Arches.ifc": {
-    "products": 80,
-    "sha256": "8e213cd28a21eb3e8f0525392e70dbe09a600bbcc9b4654f689992e6c0978b30"
+    "products": 128,
+    "sha256": "2a9d0cda5a5d159c8da7dc7dd9b184ff27170eceb03a40457a264abbf5ac9af5"
   },
   "Layers/Cornice.ifc": {
     "products": 84,
-    "sha256": "a40c7f674af951a213266c944c57a2892307d69ee13be9c71a70f31e097a6482"
+    "sha256": "d74e37f7c6f30a781c4fa46771d4a8c156753c3432888704def5dcd489b13537"
   },
   "Layers/Decks.ifc": {
-    "products": 798,
-    "sha256": "e9b346ca6c55cc1a082599791e5bbb6f180f17a6e30956fc73e9edf0937c1b6d"
+    "products": 816,
+    "sha256": "5fd51e222b50bb7d5f7502eced050fa6a09799db6833940bbf5cd6e8accbbc57"
   },
   "Layers/Drives.ifc": {
-    "products": 123,
-    "sha256": "355c00fbacc2c6003ec8ebaeedd60944523391580e78e0440617499809be28ca"
+    "products": 158,
+    "sha256": "ebfb18ca2ca853cba770132da49f1790110974673b3fca51c861821c4827eb57"
   },
   "Layers/Fasteners.ifc": {
-    "products": 336,
-    "sha256": "16ff94b5cee4a8779eabe7f323ac7c1a87c4b8961c75ec688e9f8e43e2eed8e1"
+    "products": 416,
+    "sha256": "9f929392a9d818dba96a6b62d40561372e23093eb4a78e526bed6af7fd49b214"
   },
   "Layers/Hydraulics.ifc": {
     "products": 198,
-    "sha256": "028dd1bc670e7b1afad8e62fa268c7e71e6938b53252d3b4f3faa3ce016c2f57"
+    "sha256": "65bba95443701987e11842885d308ee243eafb2678c59c5d378dcc4778b69fac"
   },
   "Layers/Iron.ifc": {
-    "products": 1160,
-    "sha256": "6e2c08c6a08d0e393c911ad4b11fdcf8f7f65233fd1de81722283a50e4847c67"
+    "products": 1264,
+    "sha256": "e1c68b9c806e8320b434476ded33712ce3af4b9a8de6758744fff74558bef049"
   },
   "Layers/Site.ifc": {
-    "products": 341,
-    "sha256": "81e9cc0b978d19746d17557e401c973d4e4598171d84d64fbb19aeee1ff9d03a"
+    "products": 325,
+    "sha256": "952b79d1c4218af0ef4b6ce5ecbda1548553f08dbbef3375ee47af333526ce78"
   },
   "Layers/Steps.ifc": {
     "products": 11,
-    "sha256": "5d779fef47647d7adc26e5369650a2bb825bdfef43d9f97e4ccb770af3ee7a36"
+    "sha256": "5176e8a47a43b66e2410cc119c92fdc7f1552e7d9e7d572b3ec899220a1afb67"
   },
   "Layers/Summit.ifc": {
-    "products": 103,
-    "sha256": "eaeb364bba887908ec864dc60be2db4147eb56b132508a49b93e57398d601130"
+    "products": 109,
+    "sha256": "c9f9891719f0d2eafd962a418b3fa32cf2c0e74a5dc15abef074aaa31b0b2aea"
   },
   "Layers/Transport.ifc": {
-    "products": 80,
-    "sha256": "d0af992a863009bf3e59d7bd10030ce933b3e6a2979674f592a1896207c6a67e"
+    "products": 205,
+    "sha256": "d16ba95cf1c65155a408dd40350df8c5a685829db3807b8c1708a9c7077dc443"
   }
 }

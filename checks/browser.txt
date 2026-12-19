@@ -24,4 +24,4 @@ Saved selection · 16 products
 height -0.47 M
 [IFC-LITE] #24 (IfcSite) has no representation — skipping geometry
 [IFC-LITE] Geometry: 16/17 meshes extracted (16 candidates had representation, 1 skipped without)
-{"file":"BrowserNuts.ifc","expected":16,"products":16,"meshes":16,"triangles":640,"colors":1,"lo":[-58.698848724365234,7.789999961853027,-58.02799987792969],"hi":[58.698848724365234,7.940000057220459,58.02799987792969]}
+{"file":"BrowserNuts.ifc","expected":16,"products":16,"meshes":16,"triangles":2304,"colors":1,"lo":[-57.8969612121582,7.039750099182129,-57.8969612121582],"hi":[57.8969612121582,8.13638973236084,57.8969612121582]}
