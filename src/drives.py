@@ -81,23 +81,27 @@ def build(g):
     g.rod('Moteur electrique', '#556668',wheelpt(0,0,v-.42),wheelpt(0,0,v+.42),.52,20)
     for q in range(7):g.rod('Ailettes',dark,wheelpt(0,0,v-.33+q*.11),wheelpt(0,0,v-.3+q*.11),.56,20)
   for z in (6.5,57.63,115.73):
-   # approach from inside towards shaft
-   if z==6.5:
-    d=5.45
-    for v in (-1.05,1.05):
-     g.beam('Console de quai',dark,p(6.5,.26,v),p(6.33,-d,v),.17)
-     g.beam('Jambe de force de quai',dark,p(6.29,-d+.22,v),p(4.86,-7.32,v),.17)
-   else:
-    d=(running(z)-(19.48 if z==57.63 else 11.94))*sqrt(2)
-   # Follow the inside corner of the aperture with two mitred half decks.
-   for side in (-1,1):
-    outline=[(-3.62,0),(-3.62,1.2),(-d+(1.2 if z>7 else 0),1.2),(-d,0)]
-    if side<0:outline.reverse()
-    g.mesh('Passerelle de station',base,[add(p(z,u,side*v),(0,0,h)) for h in (-.18,0) for u,v in outline],prism(4))
-   if z>7:d-=1.1
-   for v in (-1.1,1.1):
-    for x in (-d,-3.62):g.beam('Montant de quai',dark,p(z,x,v),add(p(z,x,v),(0,0,1.15)),.07)
-    g.beam('Protection de quai',base,add(p(z,-d,v),(0,0,1.15)),add(p(z,-3.62,v),(0,0,1.15)),.09)
+   # Side boarding. The inside ends follow the two reveals of the deck cut.
+   d=(running(z)-(19.48 if z==57.63 else 11.94))*sqrt(2)
+   for sign in (-1,1):
+    def quay(u,v,h=0):return add(p(z,u,sign*v),(0,0,h))
+    def back(v):return -4.6 if z==6.5 else -d+v
+    a,b=2.31,3.68
+    poly=[(back(a),a),(3.09,a),(3.09,b),(back(b),b)]
+    if sign<0:poly.reverse()
+    g.mesh('Passerelle de station',base,[quay(u,v,h) for h in (-.16,0) for u,v in poly],prism(4))
+    g.box('Seuil de quai','#aea99f',quay(2.17,2.185,-.005),(1.60,.25,.038),angle)
+    for v in (a+.045,b-.045):
+     for x in (back(v)+.10,1.29,3.015):
+      g.beam('Montant de quai',dark,quay(x,v),quay(x,v,1.14),.059)
+     for h in (.54,1.14):
+      g.beam('Protection de quai',base,quay(back(v)+.10,v,h),quay(1.29,v,h),.052)
+      if v>3:g.beam('Protection de quai',base,quay(1.29,v,h),quay(3.015,v,h),.052)
+    for h in (.54,1.14):
+     g.beam('Protection de quai',base,quay(3.015,a+.045,h),quay(3.015,b-.045,h),.052)
+    if z==6.5:
+     for u in (-3.94,2.76):
+      g.beam('Console de quai',dark,quay(.26,2.88,-.315),quay(u,2.88,-.24),.16)
  g.zone='Duplex / traction'
  for z in (115.93,278.52):
   for x in (-2.08,-.22,.22,2.08):

@@ -220,8 +220,9 @@ def transport(g):
     g.beam('Support rails',dark,p(a,-2.90,-2.57),p(a,-2.90,2.57),.29)
     g.beam('Support rails',dark,p(a,-2.90,0),p(a,0,0),.26)
     for sign in (-1,1):
-     g.beam('Support rails',dark,p(a,-2.90,sign*2.57),p(a,.26,sign*2.57),.29)
-     g.beam('Support rails',dark,p(a,.26,sign*2.57),p(a,.26,sign*half),.37)
+     h=-.345 if j in (0,5) else 0
+     g.beam('Support rails',dark,p(a,-2.90,sign*2.57),add(p(a,.26,sign*2.57),(0,0,h)),.29)
+     g.beam('Support rails',dark,add(p(a,.26,sign*2.57),(0,0,h)),add(p(a,.26,sign*half),(0,0,h)),.37)
    z=[82,27,0,47][k];angle=pi/4+k*pi/2
    from cars import cabin
    cabin(g,p,z,angle,'#ae2425' if k==0 else '#e79b20')

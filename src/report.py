@@ -70,3 +70,6 @@ with open('travel.tsv','w') as f:
   travel[(x[2],y[2])]+=1
   print(' | '.join(x),' | '.join(y),d,sep='\t',file=f)
 print('West carriage swept overlaps above 0.1 mm',travel)
+# Retain the diagnostics before returning an unsuccessful build.
+if loose or records or travel or len(open('duplicates.tsv').readlines())>1:
+ print('Review required: disconnected pieces, repeated geometry or interface conflicts')
