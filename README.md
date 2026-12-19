@@ -1,85 +1,78 @@
 # La Tour Eiffel · Paris
 
-[![From the esplanade, looking through the riveted arches and the opening in the first floor. Rendered from the exported IFC.](docs/Views/Parvis.png)](https://louistrue.github.io/eiffel-tower-ifc/Explore.html)
+[![From the esplanade, looking up through the riveted arches and the opening in the first floor](docs/Views/Parvis.png)](https://louistrue.github.io/eiffel-tower-ifc/Explore.html)
 
 **[Explore in 3D ↗](https://louistrue.github.io/eiffel-tower-ifc/Explore.html)**　·　**[Download the IFC ↓](https://github.com/louistrue/eiffel-tower-ifc/releases/download/v1.0.0/Eiffel.ifc)**　·　**[Offline edition ↓](https://github.com/louistrue/eiffel-tower-ifc/releases/download/v1.0.0/Eiffel-offline.zip)**　·　[Gallery](https://louistrue.github.io/eiffel-tower-ifc/)　·　[All 11 layers](https://github.com/louistrue/eiffel-tower-ifc/releases/tag/v1.0.0)
 
-Follow a lift rope from a hydraulic press beneath the esplanade, around a bank of sheaves and up an inclined pillar to the roof of a double-deck car. Or start at the antenna and cut down through the tower one floor at a time.
+I directed this 330 m reconstruction through a T3 Code thread. I set the brief, asked to see the work in progress and sent the agents back through the assembled model for a correction pass. **I wrote no code.** The Codex agents wrote the generators, IFC tools and explorer. Every image here is rendered from geometry read back from the IFC.
 
-This **330 m parametric reconstruction** combines the modern visitor floors and broadcast mast with a study of the historic Fives-Lille lifts. The geometry spans 29 structural bays, 16 bearings and two underground machine galleries. Every image here comes from geometry read back from the IFC.
+The tower was the second of two studies I directed this way. [Manhattan in IFC](https://github.com/louistrue/manhattan-ifc) took IFC-Lite to city scale. In Paris I wanted the view from across the gardens to hold up all the way down to the exposed thread on an anchor rod.
 
-| IFC4X3_ADD2 | Products | Modeled solids | Triangles | Vertical extent |
-| --- | ---: | ---: | ---: | ---: |
-| 50.03 MB | 3,314 | 93,748 | 1,537,860 | −7.53 to 330 m |
+**44 min 09 s elapsed** · 4 delegated runs · 118,500 output tokens
 
-> **First visit**　Open the [explorer](https://louistrue.github.io/eiffel-tower-ifc/Explore.html), choose **07 Fives-Lille**, then **08 Mouflage**. Drag to orbit, scroll to zoom and click a part for its IFC number. The 15 viewpoints change visible layers and cut height. For offline use, extract the entire ZIP and open `index.html`.
+<details>
+<summary>Time and token breakdown · 18 December 2026</summary>
 
-## A tour in six stops
+The main T3 thread took one run to model and check the release. Elapsed time includes waits and review between the first request and the completed model. Delegated runs overlapped. The Manhattan and Eiffel threads finished modeling within 21 seconds of each other.
 
-<table>
-<tr><td width="50%"><a href="docs/Views/Paris.png"><img src="docs/Views/Paris.png" alt="Full tower above the landscaped site"></a></td><td width="50%"><a href="docs/Views/Elevation.png"><img src="docs/Views/Elevation.png" alt="Front elevation showing the taper and underground galleries"></a></td></tr>
-<tr><td><strong>01 · The four pillars</strong><br>Look between the first and second floors. Each leg has its own braced frame before the four merge into the upper shaft.</td><td><strong>The profile</strong><br>Compare the tapered ironwork with the <a href="docs/Elevation.svg">dimensioned elevation</a>. The drawing simplifies the occupied floors so the structural outline stays visible.</td></tr>
-</table>
+| Work | Input tokens | Of which cached | Output tokens |
+| --- | ---: | ---: | ---: |
+| Main thread · GPT-6.3 Astra | 22,448,117 | 22,169,729 | 61,631 |
+| 4 delegated runs · GPT-6.2 Sol | 3,501,934 | 3,280,419 | 56,869 |
+| **Modeling and checks** | 25,950,051 | 25,450,148 | 118,500 |
+| Publication, separate · 6 min 55 s | 5,502,748 | 5,464,317 | 15,289 |
 
-### 02 · The shoe and the thread
+We summed the usage recorded for each Codex turn in T3. Repeated context accounts for much of the input. Cached tokens are already included in input, and reasoning tokens in output. The records contain no billed amount. Later QA, documentation and video work are excluded.
 
-| [![Cast bearing, ribs and exposed anchors](docs/Views/Joint.png)](docs/Views/Joint.png) | [![Close-up of helical anchor thread and nut](docs/Views/Filetage.png)](docs/Views/Filetage.png) |
-|---|---|
-| **The load path** · Sloping plate girders meet ribs and shims above the stone pedestals. [Isolate one bearing](https://github.com/louistrue/eiffel-tower-ifc/releases/download/v1.0.0/Bearing.ifc) | **The connection** · Each shoe has two main anchor rods. The exposed threads are modeled helices. [Download the nut groups](https://github.com/louistrue/eiffel-tower-ifc/releases/download/v1.0.0/Anchor-nuts.ifc) |
+</details>
 
-### 03 · Beneath the esplanade
+## Set the silhouette, then look up from the plaza
 
-[![Longitudinal view of the hydraulic cylinder, ram, rails and travelling sheave carriage](docs/Views/Press.png)](https://louistrue.github.io/eiffel-tower-ifc/Details/Press.html)
+| [![Complete tower from the landscaped site to the antenna](docs/Views/Paris.png)](docs/Views/Paris.png) | [![Open scrollwork and superimposed lattices seen from below](docs/Views/Arc.png)](docs/Views/Arc.png) |
+| --- | --- |
+| The 29-bay profile, from stone piers to broadcast mast. | Scrollwork inside the arches and the double lattice below the first floor. |
 
-[**Inspect the press in 3D ↗**](https://louistrue.github.io/eiffel-tower-ifc/Details/Press.html)　·　[Hydraulics IFC](https://github.com/louistrue/eiffel-tower-ifc/releases/download/v1.0.0/Hydraulics.ifc)　·　[Drawings and assumptions](docs/Sources/hydraulics.md)
+The coordinating agent split the site, visitor decks and summit among three T3 agents and built the iron frame around a published table of 29 structural bays. A comparison between Eiffel’s elevation and a frontal photograph showed where the drawing simplified the arch. The agent modeled the scrollwork and the two layers of lattice separately, so you can see their depth from the esplanade. The modules came together on common floor heights and connection points. [Dimensioned elevation](docs/Elevation.svg) · [How the parts meet](PROCESS.md) · [Sources and dimensions](docs/MODEL.md)
 
-The piston moves the carriage along its rails. Each rope passes eight times between the moving and fixed banks. In the idealized arrangement, a metre of carriage travel takes up or releases eight metres of rope. The model freezes the mechanism partway through its stroke.
+## Follow the load, then follow a rope
 
-| ![Bolted cylinder gland](docs/Views/Cylinder.png) | ![Wheeled carriage and moving sheaves](docs/Views/Wheel.png) |
-|---|---|
-| **402 mm plunger** · Follow the piston through the bolted gland. | **3 m sheaves** · Trace the three ropes assigned to each press. |
+| [![Sloping iron girder meeting the ribbed cast shoe](docs/Views/Joint.png)](docs/Views/Joint.png) | [![Helical threads on an exposed anchor rod above its hex nut](docs/Views/Filetage.png)](docs/Views/Filetage.png) |
+| --- | --- |
+| A cast shoe transfers the load from the sloping girder down to the foundation. | The exposed threads are modeled helices. |
 
-### 04 · Up the inclined track
+I asked for nuts, bolts and lift machinery, so the lead agent brought in a fourth specialist to reconstruct the east and west Fives-Lille galleries from Eiffel’s 1900 machinery plates. Closer reading also changed all 16 bearings. Each acquired a hollow cast shoe, shims, a steel counter-shoe and two main anchor rods. The isolated bearing audit caught reversed faces on the threads and gave the agent a small model in which to verify the fix. [Bearing IFC](https://github.com/louistrue/eiffel-tower-ifc/releases/download/v1.0.0/Bearing.ifc) · [Anchor-nut IFC](https://github.com/louistrue/eiffel-tower-ifc/releases/download/v1.0.0/Anchor-nuts.ifc)
 
-| ![Red double-deck car and inclined guides](docs/Views/Cabine.png) | ![Upper return wheels and shaft](docs/Views/Renvoi.png) |
-|---|---|
-| **05 Cabine** · The passenger floors stay horizontal. The wheelsets follow the slope of the pillar. | **06 Poulies** · Six ropes turn over the head sheaves and return to the suspension points above the car. |
+[![Lengthwise view of one hydraulic press, its carriage and the two banks of sheaves](docs/Views/Press.png)](https://louistrue.github.io/eiffel-tower-ifc/Details/Press.html)
 
-### 05 · A floor with a view through it
+The machinery plates specified three ropes per press. The agents revised the routing to six ropes per hydraulic pillar and checked every connection from the galleries into the inclined runs. The moving carriage takes up or releases eight metres of rope for each metre of travel in the idealized layout. During the visual updates I requested, a close-up revealed that the return sheaves needed a support. The agent added a footing and a frame for the tensioners and reopened all 44 products from the isolated press in IFC-Lite. [Inspect the press in 3D](https://louistrue.github.io/eiffel-tower-ifc/Details/Press.html) · [Hydraulics IFC](https://github.com/louistrue/eiffel-tower-ifc/releases/download/v1.0.0/Hydraulics.ifc) · [Machinery drawings and assumptions](docs/Sources/hydraulics.md)
 
-| ![First floor with central opening and red pavilions](docs/Views/Premier.png) | ![Cutaway through the furnished brasserie](docs/Views/Dining.png) |
-|---|---|
-| **57.63 m** · A band of walk-on glass surrounds the central opening. The outer frieze carries [72 names](docs/Views/Names.png). | **Madame Brasserie** · A cutaway reveals the tables, stair and upper gallery. [Open the restaurant study](https://github.com/louistrue/eiffel-tower-ifc/releases/download/v1.0.0/Brasserie.ifc) |
+## Ask what still looks wrong
 
-### 06 · Above Paris
+| [![Glazed red double-deck cabin on its inclined guides](docs/Views/Cabine.png)](docs/Views/Cabine.png) | [![Red first-floor pavilions surrounding the square central opening](docs/Views/Premier.png)](docs/Views/Premier.png) | [![Enclosed summit observatory and outdoor terrace above the flared supports](docs/Views/Couronne.png)](docs/Views/Couronne.png) |
+| --- | --- | --- |
+| The passenger floors stay level as the wheelsets follow the pillar. | Walk-on glazing surrounds the opening at 57.63 m. | The enclosed observation floor sits at 276.13 m. |
 
-| ![Summit with observation glazing and equipment platforms](docs/Views/Couronne.png) | ![Broadcast mast brackets and antennas](docs/Views/Mast.png) |
-|---|---|
-| **276.13 m** · The enclosed observatory sits on flared supports below the outdoor terrace and Eiffel’s office exhibit. | **330 m** · Above the equipment galleries, the six-metre DAB+ antenna completes the modern silhouette. [Summit IFC](https://github.com/louistrue/eiffel-tower-ifc/releases/download/v1.0.0/Summit.ifc) |
+The first exterior views exposed mirrored lettering on the restaurant sign and the frieze of 72 names. Once I had seen enough progress views, I asked for a pass focused on errors and missing detail. In the assembled export, a rail support crossed the cabin glazing. Higher up, the summit drive sat below its landing and the guides ended 7 m short. The agent shifted the cabin supports, raised the summit drive, extended the guides and cut openings for the ropes and service stairs. The pass also separated overlapping stair flights and added headroom at the south entrance. [Corrected frieze](docs/Views/Names.png) · [Brasserie IFC](https://github.com/louistrue/eiffel-tower-ifc/releases/download/v1.0.0/Brasserie.ifc) · [Summit IFC](https://github.com/louistrue/eiffel-tower-ifc/releases/download/v1.0.0/Summit.ifc) · [Correction register](docs/REVIEW.md)
 
-## How we used IFC-Lite
+## From generated solids to an inspectable IFC
 
-1. **Authoring** · Python creates the solids in metres, Z up. The [streaming writer](src/writer.mjs) uses [IFC-Lite Create](https://github.com/LTplus-AG/ifc-lite/tree/77673481c8441219a386a1fdfea6e6c8ccc861e3/packages/create) for the spatial structure, relationships, styles and STEP output. [Encoding](https://github.com/LTplus-AG/ifc-lite/tree/77673481c8441219a386a1fdfea6e6c8ccc861e3/packages/encoding) supplies stable product GlobalIds. Related solids share an IfcMember or IfcBuildingElementProxy and a tessellated body.
-2. **Viewing** · Open the [complete file](https://github.com/louistrue/eiffel-tower-ifc/releases/download/v1.0.0/Eiffel.ifc) in the [IFC-Lite viewer](https://www.ifclite.com/) or federate the eleven layers. Loading both duplicates the geometry. For the standalone [explorer](src/inspect.js), IFC-Lite decodes the IFC at build time. Three.js displays those embedded buffers and maps selections to STEP IDs. The browser can also [export a subset](src/split.js) from the supplied file.
-3. **Validation** · The [readback script](src/decode.mjs) passes every exported model to [IFC-Lite WASM](https://www.npmjs.com/package/@ifc-lite/wasm/v/1.16.4). The [renderer](src/render.py) uses those decoded buffers. This made mistakes visible in the actual exported artifact, including a rail support crossing the cabin.
+Python generates the closed solids in metres, Z up. A streaming writer built on **IFC-Lite Create** groups them into products and writes the spatial structure, styles and tessellated bodies. **IFC-Lite Encoding** supplies stable product GlobalIds. The agents reopened the exports with **IFC-Lite WASM** and rendered those decoded triangles, so the images let us inspect the same geometry a reader receives. The standalone explorer uses Three.js to display the embedded buffers and lets you export selections from the supplied IFC. [IFC writer](src/writer.mjs) · [Readback](src/decode.mjs) · [Selection export](src/split.js) · [Create](https://github.com/LTplus-AG/ifc-lite/tree/77673481c8441219a386a1fdfea6e6c8ccc861e3/packages/create) · [Encoding](https://github.com/LTplus-AG/ifc-lite/tree/77673481c8441219a386a1fdfea6e6c8ccc861e3/packages/encoding) · [WASM](https://www.npmjs.com/package/@ifc-lite/wasm/v/1.16.4)
 
-## What passed
+Open the explorer and choose **07 Fives-Lille** and **08 Mouflage** to trace the underground machinery. Its 15 viewpoints set layers and cut heights, and clicking a part reveals its STEP entity number. In the IFC-Lite viewer, load either the complete file or the eleven layers together. For offline use, extract the entire ZIP and open `index.html`. [Explorer](https://louistrue.github.io/eiffel-tower-ifc/Explore.html) · [IFC-Lite viewer](https://www.ifclite.com/)
 
-| Check | Result |
-|---|---|
-| [IFC-Lite readback](checks/verification.txt) | 3,314 of 3,314 represented products decoded. The spatial IfcSite has no geometry. |
-| [Layer partition](src/validate.py) | All 11 sets are disjoint. Their union equals the full model’s product IDs. |
-| [Source solids](src/audit.py) | 93,748 checked for paired edges, nondegenerate triangles and positive signed volume. |
-| [Rope routing](src/sample.py) | 18 inclined, 12 summit and 6 service runs checked by endpoint degree. All 12 hydraulic interfaces matched. |
+| Published checks | Result |
+| --- | --- |
+| [IFC-Lite readback](checks/verification.txt) | All 3,314 represented products decoded from the 50.03 MB IFC4X3_ADD2 file. |
+| [Layer partition](src/validate.py) | The 11 layers contain all product IDs exactly once. |
+| [Source solid audit](src/audit.py) | 93,748 solids passed paired-edge, triangle area and signed-volume checks. The full model contains 1,537,860 triangles. |
+| [Rope routing](src/sample.py) | 36 runs checked by endpoint degree. All 12 hydraulic interfaces matched. |
 | [Browser export](checks/browser.txt) | Chromium exported 16 anchor-nut products. IFC-Lite reopened all 16. |
 | [Rebuild](checks/geometry.json) | Product, vertex and triangle records matched across all 17 original and rebuilt IFC files. |
 
-**What remains uncertain** · This is an interpretive study across several eras. Rivet patterns are sampled. Room layouts, two foundation crossings, machinery placement and concealed rope routes are estimates. The checks cover geometry and data integrity. They do not certify global clearance, structural capacity or lift operation. See the [correction register](docs/REVIEW.md).
+The reconstruction combines historic machinery and modern visitor floors. The rivet patterns are samples. The room layouts, two gallery crossings, machinery placement and concealed rope routes are estimates. The checks establish geometry and data integrity. Structural capacity, operational clearances and lift operation remain unverified. [Model review](docs/REVIEW.md)
 
-## Build, adapt and credit
+## Build and credits
 
-[**Rebuild from source**](BUILD.md)　·　[**How we modeled it**](PROCESS.md)　·　[**Sources and dimensions**](docs/MODEL.md)　·　[**Release checksums**](https://github.com/louistrue/eiffel-tower-ifc/releases/download/v1.0.0/SHA256SUMS)
+Run `bash build.sh model` for the IFC. The full build regenerates the offline explorer and rendered views with pinned dependencies. [Rebuild instructions](BUILD.md) · [Process and source map](PROCESS.md) · [Release checksums](https://github.com/louistrue/eiffel-tower-ifc/releases/download/v1.0.0/SHA256SUMS)
 
-Created by [louistrue](https://github.com/louistrue) with [IFC-Lite](https://github.com/LTplus-AG/ifc-lite). Code is [MPL-2.0](LICENSE). Original model, renders and documentation are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Credits and third-party notices](NOTICE.md).
-
-**Companion study**　[Manhattan in IFC](https://github.com/louistrue/manhattan-ifc) uses the same toolkit at city scale.
+Directed by [Louis](https://github.com/louistrue) with Codex agents in T3 Code and built with [IFC-Lite](https://github.com/LTplus-AG/ifc-lite). Code is [MPL-2.0](LICENSE). Original model, renders and documentation are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Software credits and third-party notices](NOTICE.md)
