@@ -9,8 +9,8 @@ def interp(z,L):
  for j,b in enumerate(Z[1:]):
   if z<=b:return L[j]+(L[j+1]-L[j])*(z-Z[j])/(b-Z[j])
  return L[-1]
-# Track centreline in plan. Keep both hydraulic interfaces and the head station fixed.
-TRACK=[w+d/sqrt(2) for w,d in zip(W,[0]+[1.18]*7+[1,.6]+[0]*20)]
+# Track centreline in plan. Keep both hydraulic interfaces fixed and inset the head station to clear the outer belt.
+TRACK=[w+d/sqrt(2) for w,d in zip(W,[0]+[1.18]*7+[1,.51,-.46,-1.16]+[0]*18)]
 def running(z):return interp(max(6.5,z),TRACK)
 def outer(z):return interp(z,W)+interp(z,D)*.5
 def inner(z):return interp(z,W)-interp(z,D)*.5

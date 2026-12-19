@@ -87,18 +87,19 @@ def build(g):
     def quay(u,v,h=0):return add(p(z,u,sign*v),(0,0,h))
     def back(v):return -4.6 if z==6.5 else -d+v
     a,b=2.31,3.68
-    poly=[(back(a),a),(3.09,a),(3.09,b),(back(b),b)]
+    def front(v):return min(3.09,5.80-v) if z>100 else 3.09
+    poly=[(back(a),a),(3.09,a)]+([(3.09,2.71)] if z>100 else [])+[(front(b),b),(back(b),b)]
     if sign<0:poly.reverse()
     g.mesh('Passerelle de station',base,[quay(u,v,h) for h in (-.16,0) for u,v in poly],prism(4))
     g.box('Seuil de quai','#aea99f',quay(2.17,2.185,-.005),(1.60,.25,.038),angle)
     for v in (a+.045,b-.045):
-     for x in (back(v)+.10,1.29,3.015):
+     for x in (back(v)+.10,1.29,front(v)-.075):
       g.beam('Montant de quai',dark,quay(x,v),quay(x,v,1.14),.059)
      for h in (.54,1.14):
       g.beam('Protection de quai',base,quay(back(v)+.10,v,h),quay(1.29,v,h),.052)
-      if v>3:g.beam('Protection de quai',base,quay(1.29,v,h),quay(3.015,v,h),.052)
+      if v>3:g.beam('Protection de quai',base,quay(1.29,v,h),quay(front(v)-.075,v,h),.052)
     for h in (.54,1.14):
-     g.beam('Protection de quai',base,quay(3.015,a+.045,h),quay(3.015,b-.045,h),.052)
+     g.beam('Protection de quai',base,quay(3.015,a+.045,h),quay(front(b-.045)-.075,b-.045,h),.052)
     if z==6.5:
      for u in (-3.94,2.76):
       g.beam('Console de quai',dark,quay(.26,2.88,-.315),quay(u,2.88,-.24),.16)
