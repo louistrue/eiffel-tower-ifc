@@ -120,6 +120,8 @@ def build(g):
   col='#575e5d' if side<0 else '#896037'
   # Each car runs between its guides. The separate return lane is
   # transverse to the slope so its ropes cannot descend through the car.
+  for v in (-1.10,1.10):
+   g.box('Plaque de pied de guide',base,shaft(.10,0,v),(.42,.36,.20),angle)
   for a,b in zip([.2]+Z[:11],Z[:12]):
    for v in (-1.10,1.10):
     g.beam('Rail en T',dark,shaft(a,0,v),shaft(b,0,v),.13,.17)
@@ -127,6 +129,15 @@ def build(g):
    for j in range(5):
     z=a+j*(b-a)/5
     setback=side*(.38 if z>100 and side>0 else .95 if z<6.5 else 1.98 if z<60 else 1.47)
+    if side>0 and abs(z-8.7)<.01:setback=1.39
+    # Triangulate the back of the guides to the outward chord at panel nodes.
+    # The exact console pattern is inferred. Terminate just within the chord face.
+    if j==0 and z>=17.5:
+     corner=side*interp(z,D)/sqrt(2)
+     q=-interp(z,W)-.7071*(corner-side*(.5 if z<50 else .36))
+     target=(q,q,z)
+     for v in (-1.10,1.10):
+      g.beam('Attache sur arbaletrier',base,shaft(z,setback,v),target,.145)
     for v in (-1.10,1.10):
      g.beam('Console de guide',base,shaft(z,0,v),shaft(z,setback,v),.11)
     g.beam('Entretoise',base,shaft(z,setback,-1.16),shaft(z,setback,1.16),.13)
