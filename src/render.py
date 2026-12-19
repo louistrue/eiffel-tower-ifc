@@ -97,7 +97,7 @@ render('Second',(0,0,118),(.64,-1,.65),64,1.32,2550,include=['Decks','Cornice'])
 render('Machines',(61.3,-61.3,-4.35),(.29,1,.99),39,1.8,2700,include=['Hydraulics'])
 render('Mouflage',(53.4,-53.4,-4.15),(.45,.85,1.6),14,1.49,2450,include=['Hydraulics'])
 render('Sabot',(57.9,-57.9,7),(.9,-.37,.52),6.1,1.33,2550,include=['Iron','Site','Fasteners'])
-render('Cabine',(-43.0,43.0,29.48),(-.29,.95,.27),9.6,1.3,2450,include=['Transport','Drives'])
+render('Cabine',(-43.0,43.0,28.81),(-.29,.95,.21),11.5,1.3,2450,include=['Transport','Drives'])
 render('Renvoi',(15.85,-15.85,112),(-.78,-.4,.52),9,1.45,2450,include=['Drives','Transport'])
 
 render('Portes',(-43.46,43.46,28.05),(-.88,-.52,.09),4.75,1.46,2100,include=['Transport','Drives'])

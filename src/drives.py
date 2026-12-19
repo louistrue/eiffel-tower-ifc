@@ -34,12 +34,21 @@ def build(g):
   for s in (-1,1):
    def runner(z):
     slope=sqrt(2)*(running(z+.01)-running(z-.01))/.02
-    return .22+(.31*cos(pi/24)+.31*.036+.06)*hypot(1,slope)
+    return .22+(.315+.06)*hypot(1,slope)
    for h in (0,PITCH):
     floor=zcar+h
     z=floor-.59
     def bogie(x,y,v):return add(p(z,runner(z)+x,v),(0,0,y))
-    wheel('Galet de chassis',bogie,s*1.78,.31,24)
+    # Set the tangent face on the guide. The tread width is axial.
+    centre=s*1.78
+    normal=atan2(sqrt(2)*(running(z-.01)-running(z+.01))/.02,1)
+    g.rod('Galet de chassis moyeu',dark,bogie(0,0,centre-.097),bogie(0,0,centre+.097),.111,20)
+    for j in range(32):
+     t=normal+j*tau/32
+     def point(angle,r,v):return bogie(r*cos(angle),r*sin(angle),centre+v)
+     if j%4==0:g.beam('Galet de chassis rayon',edge,point(t,.1,0),point(t,.286,0),.052,.036)
+     polygon=[(t+dt*pi/32,r/cos(pi/32)) for dt,r in ((-1,.278),(-1,.315),(1,.315),(1,.278))]
+     g.mesh('Galet de chassis bandage','#695e50',[point(d,r,v) for v in (.065,-.065) for d,r in polygon],prism(4))
     g.rod('Essieu',dark,bogie(0,0,s*1.59),bogie(0,0,s*2.16),.09,16)
     g.rod('Chapeau de moyeu',edge,bogie(0,0,s*2.16),bogie(0,0,s*2.20),.125,16)
     for j in range(6):
@@ -65,7 +74,7 @@ def build(g):
     for u in (-2.38,-2.12):
      q=p(head,u,s*1.35+dv)
      g.rod('Ecrou de suspension',dark,q,add(q,(0,0,.085)),.034,6)
-  g.beam('Suspension cabine',dark,p(head,-2.25,-2.17),p(head,-2.25,2.17),.24,.22)
+   g.beam('Suspension cabine',dark,p(head,-2.25,1.08*s),p(head,-2.25,2.17*s),.24,.22)
   g.beam('Traverse des paliers',base,offset(111.39,-1.35,-4.85),offset(111.39,-1.35,4.85),.42)
   if k==0:
    for v in (-.77,.77):
@@ -160,7 +169,7 @@ def build(g):
       start=shaft(z,setback,v)
       inward=side<0
       face=inner(z) if inward else outer(z)
-      inset=.17 if z>=50 else .4*hypot(1,RUN)
+      inset=.17 if z>=50 else .42791*hypot(1,RUN)
       if not inward and z in (50.5,110.83):face,inset=(35 if z==50.5 else 20.10),.37
       axis=0 if v*side<0 else 1
       end=list(start)

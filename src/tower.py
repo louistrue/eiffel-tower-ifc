@@ -215,7 +215,13 @@ def transport(g):
     for i in range(8):
      z=a+(b-a)*i/8
      g.beam('Traverse',base,p(z,0,-1.93),p(z,0,1.93),.14)
-    g.beam('Support rails',dark,p(a,.26,-D[j]*.707+(.65 if j else 2.45)),p(a,.26,D[j]*.707-(.65 if j else 2.45)),.37)
+    # Dropped crosshead leaves two independent paths for the moving forks.
+    half=D[j]*.707-(.65 if j else 2.45)
+    g.beam('Support rails',dark,p(a,-2.90,-2.57),p(a,-2.90,2.57),.29)
+    g.beam('Support rails',dark,p(a,-2.90,0),p(a,0,0),.26)
+    for sign in (-1,1):
+     g.beam('Support rails',dark,p(a,-2.90,sign*2.57),p(a,.26,sign*2.57),.29)
+     g.beam('Support rails',dark,p(a,.26,sign*2.57),p(a,.26,sign*half),.37)
    z=[82,27,0,47][k];angle=pi/4+k*pi/2
    from cars import cabin
    cabin(g,p,z,angle,'#ae2425' if k==0 else '#e79b20')
