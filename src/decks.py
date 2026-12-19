@@ -1,3 +1,4 @@
+from scopes import group
 """Architectural geometry for the first and both second-floor levels."""
 from math import ceil, cos, hypot, pi, sin
 
@@ -155,37 +156,38 @@ def label(s, text, x, y, z, height, color=GOLD, outward=True, max_width=99):
 
 
 def rail(s, name, path, z, height=1.16, style='iron'):
-    for a, b in zip(path, path[1:]):
-        width = hypot(b[0]-a[0], b[1]-a[1])
-        count = max(1, ceil(width / (1.47 if style == 'glass' else 1.65)))
-        for i in range(count):
-            p, q = lerp(a, b, i/count), lerp(a, b, (i+1)/count)
-            s.beam(name+' coping', EDGE, (*p, z+height), (*q, z+height), .09, .065)
-            s.beam(name+' shoe', DARK, (*p, z+.12), (*q, z+.12), .075, .065)
-            if not hasattr(s,'standards'):s.standards=set()
-            if (p,z,height) not in s.standards:
-                s.standards.add((p,z,height))
-                s.box(name+' base plate', DARK, (*p, z+.035), (.17, .17, .07))
-                s.beam(name+' standard', IRON, (*p, z+.05), (*p, z+height), .075)
-            if style == 'glass':
-                t, u = lerp(p, q, .025), lerp(p, q, .975)
-                s.panel(name+' laminated screen', GLASS_LIGHT,
-                        [(*t, z+.13), (*u, z+.13), (*u, z+height-.06), (*t, z+height-.06)], .025)
-            else:
-                spacing = .245 if style == 'screen' else .20
-                pickets = max(2, ceil(width / count / spacing))
-                for j in range(1, pickets):
-                    r = lerp(p, q, j/pickets)
-                    s.beam(name+' picket', IRON, (*r, z+.13), (*r, z+height-.04), .026)
-                if style == 'screen':
-                    for j in range(1, 7):
-                        level = z + .17 + j*(height-.25)/7
-                        s.beam(name+' screen wire', EDGE, (*p, level), (*q, level), .012)
-                else:
-                    for low, high in ((.74,.98),(.98,.74)):
-                        s.beam(name+' diagonal ornament', EDGE,
-                               (*p, z+low), (*q, z+high), .028)
-    s.beam(name+' end standard', IRON, (*path[-1], z), (*path[-1], z+height), .075)
+    with group(s.g,"Rail",s.prefix+name):
+     for a, b in zip(path, path[1:]):
+         width = hypot(b[0]-a[0], b[1]-a[1])
+         count = max(1, ceil(width / (1.47 if style == 'glass' else 1.65)))
+         for i in range(count):
+             p, q = lerp(a, b, i/count), lerp(a, b, (i+1)/count)
+             s.beam(name+' coping', EDGE, (*p, z+height), (*q, z+height), .09, .065)
+             s.beam(name+' shoe', DARK, (*p, z+.12), (*q, z+.12), .075, .065)
+             if not hasattr(s,'standards'):s.standards=set()
+             if (p,z,height) not in s.standards:
+                 s.standards.add((p,z,height))
+                 s.box(name+' base plate', DARK, (*p, z+.035), (.17, .17, .07))
+                 s.beam(name+' standard', IRON, (*p, z+.05), (*p, z+height), .075)
+             if style == 'glass':
+                 t, u = lerp(p, q, .025), lerp(p, q, .975)
+                 s.panel(name+' laminated screen', GLASS_LIGHT,
+                         [(*t, z+.13), (*u, z+.13), (*u, z+height-.06), (*t, z+height-.06)], .025)
+             else:
+                 spacing = .245 if style == 'screen' else .20
+                 pickets = max(2, ceil(width / count / spacing))
+                 for j in range(1, pickets):
+                     r = lerp(p, q, j/pickets)
+                     s.beam(name+' picket', IRON, (*r, z+.13), (*r, z+height-.04), .026)
+                 if style == 'screen':
+                     for j in range(1, 7):
+                         level = z + .17 + j*(height-.25)/7
+                         s.beam(name+' screen wire', EDGE, (*p, level), (*q, level), .012)
+                 else:
+                     for low, high in ((.74,.98),(.98,.74)):
+                         s.beam(name+' diagonal ornament', EDGE,
+                                (*p, z+low), (*q, z+high), .028)
+     s.beam(name+' end standard', IRON, (*path[-1], z), (*path[-1], z+height), .075)
 
 
 def frieze(s, half, span, z, names=None):
@@ -243,17 +245,19 @@ def chair(s, x, y, z, angle, color):
     def place(dx, dy, h):
         return x+dx*cos(angle)-dy*sin(angle), y+dx*sin(angle)+dy*cos(angle), z+h
 
-    s.box('chair pedestal', DARK, place(0,0,.22),(.085,.085,.44),angle)
-    s.box('chair pedestal foot', DARK, place(0,0,.025),(.31,.31,.05),angle)
-    s.box('chair cushion', color, place(0,0,.46), (.43,.43,.08), angle)
-    s.box('chair back', color, place(0,.20,.69), (.42,.068,.39), angle)
+    with group(s.g,"Chair","Dining chair"):
+     s.box('chair pedestal', DARK, place(0,0,.22),(.085,.085,.44),angle)
+     s.box('chair pedestal foot', DARK, place(0,0,.025),(.31,.31,.05),angle)
+     s.box('chair cushion', color, place(0,0,.46), (.43,.43,.08), angle)
+     s.box('chair back', color, place(0,.20,.69), (.42,.068,.39), angle)
 
 
 def table(s, x, y, z, formal):
-    s.rod('table pedestal', DARK, (x,y,z+.08), (x,y,z+.74), .065)
-    s.rod('table foot', DARK, (x,y,z), (x,y,z+.08), .25)
-    s.rod('table top', CREAM if formal else OAK,
-          (x,y,z+.73), (x,y,z+.79), .46, 12)
+    with group(s.g,"Table","Dining table"):
+     s.rod('table pedestal', DARK, (x,y,z+.08), (x,y,z+.74), .065)
+     s.rod('table foot', DARK, (x,y,z), (x,y,z+.08), .25)
+     s.rod('table top', CREAM if formal else OAK,
+           (x,y,z+.73), (x,y,z+.79), .46, 12)
     for sign, angle in ((1,0),(-1,pi)):
         chair(s,x,y+sign*.72,z,angle,'#78554a' if formal else RED_DARK)
         if formal:

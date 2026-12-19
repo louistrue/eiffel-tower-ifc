@@ -20,8 +20,8 @@ IFC ↗
 IFC ↗
  Transport
 IFC ↗ Click a component to identify it
-Saved selection · 16 products
+#1307442 / Tirant ancre · IfcMechanicalFastener · ANCHORBOLT / Type #1260917 / Fasteners
+Saved selection · 32 products
 height -0.47 M
-[IFC-LITE] #24 (IfcSite) has no representation — skipping geometry
-[IFC-LITE] Geometry: 16/17 meshes extracted (16 candidates had representation, 1 skipped without)
-{"file":"BrowserNuts.ifc","expected":16,"products":16,"meshes":16,"triangles":2304,"colors":1,"lo":[-57.8969612121582,7.039750099182129,-57.8969612121582],"hi":[57.8969612121582,8.13638973236084,57.8969612121582]}
+{"file":"BrowserNuts.ifc","expected":32,"products":32,"meshes":32,"triangles":2304,"colors":1,"lo":[-57.8969612121582,7.039745330810547,-57.8969612121582],"hi":[57.8969612121582,8.136390686035156,57.8969612121582]}
+BrowserNuts.ifc 0 []

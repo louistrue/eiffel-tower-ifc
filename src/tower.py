@@ -1,3 +1,4 @@
+from scopes import group
 from geometry import *
 from lattice import box_lattice,base_girder
 from shoes import caisson,connection,RUN,SEAT,axes
@@ -245,14 +246,15 @@ def transport(g):
       end=interp(zb,D)*.707
       g.box('Debarque',base,add(p(zb,-end*.5,2*s),(0,0,-.09)),(end+.35,1.36,.18),pi/4+k*pi/2)
      nt=(19 if i<10 else 20) if count==15 else (20 if i<5 else 19)
-     for j in range(nt):
-      c=lerp(A,B,(j+.5)/nt)
-      g.box('Marche',edge,c,(1.56,.31,.085),pi/4+k*pi/2)
-     for d in (-.77,.77):
-      for h in (-.11,1):
-       g.beam('Limon' if h<0 else 'Main courante',dark,add(p(za,d,-2*s),(0,0,h)),add(p(zb,d,2*s),(0,0,h)),.16 if h<0 else .055)
-      for j in range(int(i!=0 or a>7),5):
-       c=lerp(p(za,d,-2*s),p(zb,d,2*s),j/4);g.beam('Balustre',dark,add(c,(0,0,-.12)),add(c,(0,0,1)),.05)
+     with group(g,"Flight","South flight",(nt,(zb-za)/nt,4/nt)):
+      for j in range(nt):
+       c=lerp(A,B,(j+.5)/nt)
+       g.box('Marche',edge,c,(1.56,.31,.085),pi/4+k*pi/2)
+      for d in (-.77,.77):
+       for h in (-.11,1):
+        g.beam('Limon' if h<0 else 'Main courante',dark,add(p(za,d,-2*s),(0,0,h)),add(p(zb,d,2*s),(0,0,h)),.16 if h<0 else .055)
+       for j in range(int(i!=0 or a>7),5):
+        c=lerp(p(za,d,-2*s),p(zb,d,2*s),j/4);g.beam('Balustre',dark,add(c,(0,0,-.12)),add(c,(0,0,1)),.05)
  g.zone='Duplex'
  for x in (-2.32,0,2.32):
   for y in (-2.26,2.26):

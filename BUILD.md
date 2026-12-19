@@ -1,47 +1,57 @@
-# Rebuild the tower
+# Rebuild the semantic edition
 
-The tested environment is Linux with Bash, Python 3.13, Node.js 24 and GNU sed. Use a writable checkout. Build outputs go under the ignored build directory. Start with a fresh directory when changing versions.
+The Python author checks the class and type catalogue against IFC4X3_ADD2. Use Python 3.12 and Node 24. The repository includes the geometry generators, inspection code and reviewed gallery plates. A complete run also needs a C++17 compiler for the contact scan and a Chromium installation for Playwright.
 
-## IFC only
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+npm ci
+npx playwright install chromium --only-shell
+```
 
-No package install or network access is needed for this path. The readable IFC-Lite writer is included in the repository.
+## Generate the IFC files
 
 ```bash
 bash build.sh model
 ```
 
-Open `build/Eiffel.ifc` or load `build/Layers/*.ifc` together in [IFC-Lite](https://www.ifclite.com/). The elevation is in `build/Elevation.svg`.
+This produces `build/Eiffel.ifc`, eleven layers, six details, a class schedule and the elevation. The standalone model path only needs the Python dependencies. Use a fresh checkout to avoid mixing files from different versions.
 
-## Full offline edition
-
-Install g++ with C++17 support for the contact audit. Install EGL and a working OpenGL 3.3 driver, such as Mesa with software rendering. No web server is required. The Python environment supplies the renderer. Node provides IFC-Lite WASM, Three.js, esbuild and the browser test.
+## Recreate the offline edition
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python3 -m pip install -r requirements.txt
-npm ci
+set -eo pipefail
 bash build.sh
-python3 verify.py
-```
-
-The full build performs the export again, decodes the complete model and layers, checks the split, audits the source solids, renders the views and builds the two self-contained explorers. Open `build/Delivery/index.html`. For the model test alone, see [audit.py](src/audit.py) and [sample.py](src/sample.py).
-
-## Browser and distribution
-
-```bash
-npx playwright install chromium
-(cd build && (node smoke.cjs && node decode.mjs BrowserNuts.ifc) > Delivery/Checks/browser.txt 2>&1)
-python3 publish.py
+(
+  cd build
+  node smoke.cjs | tee Delivery/Checks/browser.txt
+  node decode.mjs BrowserNuts.ifc | tee -a Delivery/Checks/browser.txt
+  python check_ifc.py BrowserNuts.ifc | tee -a Delivery/Checks/browser.txt
+)
+python verify.py
+python publish.py
 (cd dist && sha256sum -c SHA256SUMS)
 ```
 
-Chromium may require additional system libraries. The browser test runs against a local file and saves its own screenshots. The publication script prepares the v1.1.0 GitHub Pages directory, release assets and offline ZIP locally. It does not upload anything. The tracked browser report in checks belongs to the published edition. Refresh it after reviewing new results. A fork should update the release and repository URLs in publish.py.
+The full path validates the STEP files and EXPRESS constraints using IfcOpenShell, evaluates the full-tower IDS with IfcTester, decodes every model with IFC-Lite and compares a sample of world bounds with Open CASCADE. The contact scan and carriage sweep work on generator solids. The browser test uses the offline file. Run it with adequate memory for Chromium and WebGL. The release script builds the Pages and ZIP editions locally. It does not upload them.
 
-## Reproducibility
+The fingerprints in [checks/geometry.json](checks/geometry.json) cover complete STEP files. Only regenerate them with `python verify.py build/Delivery --record` after reviewing an intentional change. Timestamps in the STEP header are fixed to the edition date. ZIP timestamps and compression can vary.
 
-The generator writes one JSON line per product with layer, key, name, finish, vertices, triangle indices and storey information. The writer converts zero-based indices to STEP’s one-based indices, using local metres and Z up. The browser receives IFC-Lite’s Y-up positions. The static renderer converts them back to Z up.
+## Independent comparisons
 
-The original export and a rebuild can differ in header timestamps and spatial GUIDs. The [geometry manifest](checks/geometry.json) hashes the product, point list and face set records in file order. The separate SHA256SUMS file covers the exact bytes of each release asset. Screenshots and renders can vary by graphics driver.
+For an upgrade check, put all 18 IFC assets from [v1.1.0](https://github.com/louistrue/eiffel-tower-ifc/releases/tag/v1.1.0) together in one directory. Run `cd build` and then `python compare.py /absolute/directory`. The script streams each edition through IFC-Lite, matches oriented triangles one to one in world space and checks a 0.05 mm maximum coordinate deviation. Only a cyclic rotation of a triangle is permitted. A reversed face, changed count or unmatched triangle fails the test.
 
-The twelve model files comprise the full tower and eleven layers. The six extra IFC files are isolated studies or selections. Some use local origins. Keep them separate from the federated layers. The browser splitter relies on the supplied writer’s entity order and is specific to this study.
+## Gallery
+
+The published PNGs are the reviewed v1.1 camera plates. The 3D explorer reads the new geometry and product index. To render additional stills on a machine with OpenGL 3.3 and EGL, run these commands after the full build.
+
+```bash
+cd build
+export PYTHONPATH="$PWD" EGL_PLATFORM=surfaceless
+mkdir -p Detail Press Crown Cafe
+python render.py
+for study in detail press study cafe; do bash "$study.sh"; done
+```
+
+The historic [IFC-Lite Create writer](https://github.com/louistrue/eiffel-tower-ifc/blob/v1.1.0/src/writer.mjs) and original rendering workflow remain available in that tag.

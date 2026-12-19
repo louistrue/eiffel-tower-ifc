@@ -1,17 +1,19 @@
+from scopes import group
 from tower import *
 def build(g):
  g.zone='Sud / acces'
  A=(-51.10,-50.35,2.2);B=(-51.10,-54,4.35);B2=(-52.814,-54,4.35);C=(-52.814,-49.986,6.5)
  def flight(a,b,n,width=1.29):
-  v=unit(sub(b[:2],a[:2]));ang=atan2(v[1],v[0]);d=dist(a[:2],b[:2])/n
-  for j in range(n):
-   g.box('Marche',base,lerp(a,b,(j+.5)/n),(d+.03,width,.08),ang)
-  for side in (-1,1):
-   u=(-v[1]*side*(width/2-.045),v[0]*side*(width/2-.045),0)
-   for h in (-.115,1):
-    t=add(u,(0,0,h));g.beam('Limon et main courante',dark,add(a,t),add(b,t),.17 if h<0 else .056)
-   for j in range(5):
-    q=add(u,lerp(a,b,j/4));g.beam('Barreau',base,add(q,(0,0,-.13)),add(q,(0,0,1)),.055)
+  with group(g,"Flight","Stair flight",(n,(b[2]-a[2])/n,dist(a[:2],b[:2])/n)):
+   v=unit(sub(b[:2],a[:2]));ang=atan2(v[1],v[0]);d=dist(a[:2],b[:2])/n
+   for j in range(n):
+    g.box('Marche',base,lerp(a,b,(j+.5)/n),(d+.03,width,.08),ang)
+   for side in (-1,1):
+    u=(-v[1]*side*(width/2-.045),v[0]*side*(width/2-.045),0)
+    for h in (-.115,1):
+     t=add(u,(0,0,h));g.beam('Limon' if h<0 else 'Main courante',dark,add(a,t),add(b,t),.17 if h<0 else .056)
+    for j in range(5):
+     q=add(u,lerp(a,b,j/4));g.beam('Barreau',base,add(q,(0,0,-.13)),add(q,(0,0,1)),.055)
  flight(A,B,12);flight(B2,C,13)
  g.box('Palier bas',dark,(-51.96,-54.42,4.27),(3.15,1.35,.16))
  g.zone='Escalier technique'

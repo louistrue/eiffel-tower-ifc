@@ -1,8 +1,6 @@
 import gzip,base64,json,os,re
-catalog={}
-for l in open('Eiffel.ifc'):
- if '=IFCMEMBER(' in l or '=IFCBUILDINGELEMENTPROXY(' in l:
-  catalog[int(l.split('=')[0][1:])]=[l.split("',$,'")[-1].split("'")[0],l.split("'")[3]]
+from model_index import index
+catalog=index('Eiffel.ifc')
 with open('Explore.html','w') as out:
  out.write("""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>La Tour Eiffel · IFC-Lite</title><style>
 *{box-sizing:border-box}body{margin:0;display:flex;height:100dvh;background:linear-gradient(#bcd1df,#f6f1e5);font:14px/1.5 system-ui;color:#20302d}aside{width:270px;flex-shrink:0;padding:24px;background:#faf8f2;overflow:auto;box-shadow:4px 0 24px #19364b17}h1{font:35px Georgia;letter-spacing:-1.5px;margin:4px 0}small,h2{font:600 11px system-ui;letter-spacing:2px;text-transform:uppercase;color:#995132}h2{margin:24px 0 9px}a{color:#824124;text-underline-offset:3px}button{font:13px system-ui;background:none;cursor:pointer;border:0;color:inherit;padding:6px 8px;display:block;text-align:left;width:100%;white-space:pre;border-radius:4px}button:hover{background:#eadfd2}button.on{background:#213b37;color:white}input{accent-color:#a14b2b}label{display:block;padding:2px 0}label a{float:right;font-size:11px}main{position:relative;min-width:0;flex:1}canvas{width:100%;height:100%;display:block;outline:none}#info{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);background:#fffdf2eb;padding:8px 18px;border-radius:6px;pointer-events:none;text-align:center;width:max-content;max-width:90%}p{font-size:12px;color:#52665d}#height{float:right}#slice{width:100%}@media(max-width:650px){body{flex-direction:column-reverse}aside{width:100%;height:32%;padding:12px}main{min-height:0}#views{display:grid;grid-template-columns:1fr 1fr}}
@@ -10,7 +8,7 @@ with open('Explore.html','w') as out:
 <p>Drag to orbit · Right-drag to pan · Scroll to zoom. Click the ironwork or machinery for its IFC identifier.</p><h2>Viewpoints</h2><div id="views"></div>
 <h2>Cut height <span id="height">331 m</span></h2><input id="slice" type="range" min="-8" max="331" step=".1" value="331"><h2>Layers</h2><div id="layers"></div><h2>Custom IFC</h2><p>Choose Eiffel.ifc, then export the checked layers. Optional name filter. The cut plane only affects the view.</p><input type=file id=source accept=".ifc" style="width:100%"><input id="filter" placeholder="Component name" style="margin:8px 0;width:100%;padding:6px"><button id="split" style="background:#844023;color:white">Save selected IFC ↓</button><p>Historical lift machinery shown alongside contemporary architecture. Dimensions and connections are interpretive. <a href="README.md">Model notes</a></p></aside>
 <main><canvas id="model"></canvas><div id="info">Opening the IFC-Lite geometry…</div></main><script>window.catalog=""")
- out.write(json.dumps(catalog).replace('<','\\u003c'))
+ out.write(json.dumps(base64.b64encode(gzip.compress(json.dumps(catalog,separators=(',',':')).encode(),compresslevel=3)).decode()))
  out.write(";window.data='"+base64.b64encode(gzip.compress(open('decoded.bin','rb').read(),compresslevel=3)).decode()+"';</script><script>")
  out.write(open('inspect.bundle.js').read().replace('</script','<\\/script'))
  out.write('</script></html>')

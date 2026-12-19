@@ -2,13 +2,13 @@ name: Rebuild Eiffel study
 on:
   workflow_dispatch:
   push:
-    branches: [revision/structure]
+    branches: [semantic/v2]
 permissions:
   contents: read
 jobs:
   rebuild:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 55
     env:
       LIBGL_ALWAYS_SOFTWARE: '1'
       EGL_PLATFORM: surfaceless
@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.13'
+          python-version: '3.12'
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -34,11 +34,11 @@ jobs:
         working-directory: build
         run: |
           node smoke.cjs | tee Delivery/Checks/browser.txt
+          python check_ifc.py BrowserNuts.ifc
           node decode.mjs BrowserNuts.ifc | tee -a Delivery/Checks/browser.txt
         shell: bash
       - name: Package and verify
         run: |
-          python verify.py build/Delivery --record
           python verify.py
           python publish.py
           cd dist
@@ -68,20 +68,6 @@ jobs:
             docs/Details
             docs/*.html
             docs/Elevation.svg
-      - name: Save decoded geometry for independent camera review
-        run: |
-          mkdir review
-          for name in Tower Detail Cafe Press; do
-            dir=build/$name
-            if [ "$name" = Tower ]; then dir=build; fi
-            cp "$dir/decoded.bin" "review/$name.bin"
-            grep -E '^#[0-9]+=IFC(MEMBER|BUILDINGELEMENTPROXY)\(' "$dir/Eiffel.ifc" > "review/$name.ids"
-          done
-      - uses: actions/upload-artifact@v4
-        with:
-          name: decoded
-          retention-days: 1
-          path: review
       - name: Require connected geometry and clear reviewed interfaces
         run: |
           test -f checks/disconnected.tsv

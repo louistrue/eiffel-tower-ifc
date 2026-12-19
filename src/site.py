@@ -1,3 +1,4 @@
+from scopes import group
 """Eiffel Tower parvis and gardens, in the tower's local metre coordinates."""
 from math import atan2, ceil, cos, hypot, pi, sin
 from random import Random
@@ -343,18 +344,19 @@ def tree(g, rng, x, y, h, species):
     base = (x, y, -.01)
     fork = (x + .07 * h / 10, y - .10 * h / 10, .48 * h)
     twig = (x - .02 * h / 10, y + .12 * h / 10, .81 * h)
-    g.rod(species + " trunk", "#63513e", base, fork, h * .023, 10)
-    g.rod(species + " leader", "#75614b", fork, twig, h * .013, 8)
-    crown(g, rng, species + " crown", x, y, .84 * h, .196 * h, .32 * h, leafy)
-    phase = rng.random() * 2 * pi
-    for i in range(6):
-        angle = phase + i * pi / 3
-        radius = rng.uniform(.11, .19) * h
-        px, py = x + radius * cos(angle), y + radius * sin(angle)
-        z = rng.uniform(.63, .81) * h
-        g.rod(species + " branch", "#725d46", fork, (px, py, z), .007 * h, 6)
-        crown(g, rng, species + " foliage", px, py, z + .07 * h,
-              rng.uniform(.11, .16) * h, h * (.40 if species == "willow" else .27), leafy)
+    with group(g,"Tree",species):
+     g.rod(species + " trunk", "#63513e", base, fork, h * .023, 10)
+     g.rod(species + " leader", "#75614b", fork, twig, h * .013, 8)
+     crown(g, rng, species + " crown", x, y, .84 * h, .196 * h, .32 * h, leafy)
+     phase = rng.random() * 2 * pi
+     for i in range(6):
+         angle = phase + i * pi / 3
+         radius = rng.uniform(.11, .19) * h
+         px, py = x + radius * cos(angle), y + radius * sin(angle)
+         z = rng.uniform(.63, .81) * h
+         g.rod(species + " branch", "#725d46", fork, (px, py, z), .007 * h, 6)
+         crown(g, rng, species + " foliage", px, py, z + .07 * h,
+               rng.uniform(.11, .16) * h, h * (.40 if species == "willow" else .27), leafy)
 
 
 def garden(g, rng, side):

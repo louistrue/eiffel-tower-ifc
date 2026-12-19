@@ -2,8 +2,7 @@ set -e
 mkdir -p Crown
 cd Crown
 export PYTHONPATH=.. LP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
-python3 -c "from geometry import Model; import summit; g=Model('Summit'); summit.build(g); g.save()"
-node ../writer.mjs Eiffel.ifc <Summit.jsonl
+cp ../Details/Summit-study.ifc Eiffel.ifc
 node ../decode.mjs Eiffel.ifc
 sed '/^render(\x27Elevation/,$d' ../render.py |sed 's/4096/1536/g' >proof.py
 cat >>proof.py <<'PY'

@@ -6,7 +6,7 @@ Open **Eiffel.ifc** as a single model or federate the 11 files in **Layers**. Lo
 
 ## Selecting and exporting
 
-Tick the desired layers in Explore.html, choose the supplied Eiffel.ifc in the Custom IFC control, and optionally enter part of a product name. Try “hexagon” to isolate the nuts and associated hardware. The export preserves whole products, original coordinates and their GlobalIds. The horizontal section plane affects viewing only. The splitter expects the supplied IFC-Lite file and its original ordering. A STEP identifier is local to one file.
+Tick the desired layers in Explore.html, choose the supplied Eiffel.ifc in the Custom IFC control, and optionally enter part of a product name. Try “hexagon” to isolate the nuts and associated hardware. The export preserves whole products, original coordinates and their GlobalIds. The horizontal section plane affects viewing only. The splitter expects the supplied semantic IFC file and its original ordering. A STEP identifier is local to one file.
 
 ## What is represented
 
@@ -19,7 +19,7 @@ Tick the desired layers in Explore.html, choose the supplied Eiffel.ifc in the C
 
 The contemporary exterior and public rooms coexist with a reconstruction of historical machinery. This is a static architectural study. It does not represent a single verified date, survey, present-day maintenance record, structural calculation, functioning lift simulation or fabrication drawing. The member and rope routes meet at common reference points. Connections, clearances, hidden structures, floor penetrations and visitor routes have not been certified clash-free. Intersecting solids occur at joints. Floor furniture and several room arrangements are illustrative. The site stops at the garden edges. There is no surrounding city model.
 
-The IFC uses tessellated IfcMember and IfcBuildingElementProxy products, grouped by assembly, finish and location. The storeys are assembly bands assigned by lowest geometry, so an object spanning several heights can appear under its lower band. Individual rivets within a product are mesh solids. The editable procedural source is supplied for changing geometry or regrouping elements.
+The IFC4X3_ADD2 model has 148,301 typed elements. Click any visible part to see its occurrence, class, effective PredefinedType and relating type number. Browse the aggregations to find the owner of a panel, rail or rivet. Additional level references for lifts describe model extents. See the [semantic guide](../SEMANTICS.md) for material coverage, quantities, systems and limitations. The complete tower has a separate IDS. A selection or single layer intentionally omits some required classes.
 
 ## Reference register
 

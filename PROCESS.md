@@ -17,7 +17,7 @@ Louis directed the reconstruction with Codex. Four parallel modeling agents work
 | Press → inclined lift | Rotate the gallery frame a quarter-turn during export and join the six rope ends under each of two pillars. |
 | Shaft → summit | Chords meet at ±5.05 m in plan and 268.373 m elevation. The lifts continue to the observation floor. |
 
-Each generator calls the same [geometry routines](src/geometry.py). Beams, rods, box sections and custom polyhedra become closed triangle meshes. The writer groups them by location, part and finish. A browser selection therefore identifies an assembly, which can contain a row of rivets. Stable keys depend on generation order.
+Each generator calls the same [geometry routines](src/geometry.py). The original finish groups made an entire row of identical rivets a single selection. In v2 the collector records the physical part, enclosing assembly and source role before display batching. The [role catalogue](src/catalog.tsv) distinguishes a guide from a brace even when they share a finish. The [semantic model guide](SEMANTICS.md) shows how to traverse the exported relationships.
 
 ## Review what leaves the writer
 
@@ -38,6 +38,6 @@ Read [layer counts](checks/contacts.tsv) alongside [overlaps over 50 mm](checks/
 - [Iron and arches](src/tower.py), [built-up shoes](src/shoes.py), [fasteners](src/fasteners.py) and [cornice](src/cornice.py)
 - [Site](src/site.py), [visitor decks](src/decks.py), [stairs](src/steps.py) and [summit](src/summit.py)
 - [Hydraulics](src/hydraulics.py), [cars](src/cars.py) and [drives](src/drives.py)
-- [IFC writer](src/writer.mjs), [WASM decoder](src/decode.mjs), [renderer](src/render.py), [explorer](src/inspect.js) and [selection export](src/split.js)
+- [IFC author](src/author.py), [connections](src/relations.py), [WASM decoder](src/decode.mjs), [renderer](src/render.py), [explorer](src/inspect.js) and [selection export](src/split.js)
 
 For another editable study at a different scale, visit [Manhattan IFC](https://github.com/louistrue/manhattan-ifc).

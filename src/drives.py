@@ -1,3 +1,4 @@
+from scopes import group
 from tower import *
 def build(g):
  for k in (1,3,0):
@@ -42,14 +43,15 @@ def build(g):
     # Set the tangent face on the guide. The tread width is axial.
     centre=s*1.78
     normal=atan2(sqrt(2)*(running(z-.01)-running(z+.01))/.02,1)
-    g.rod('Galet de chassis moyeu',dark,bogie(0,0,centre-.097),bogie(0,0,centre+.097),.111,20)
-    for j in range(32):
-     t=normal+j*tau/32
-     def point(angle,r,v):return bogie(r*cos(angle),r*sin(angle),centre+v)
-     if j%4==0:g.beam('Galet de chassis rayon',edge,point(t,.1,0),point(t,.286,0),.052,.036)
-     polygon=[(t+dt*pi/32,r/cos(pi/32)) for dt,r in ((-1,.278),(-1,.315),(1,.315),(1,.278))]
-     g.mesh('Galet de chassis bandage','#695e50',[point(d,r,v) for v in (.065,-.065) for d,r in polygon],prism(4))
-    g.rod('Essieu',dark,bogie(0,0,s*1.59),bogie(0,0,s*2.16),.09,16)
+    with group(g,"Bogie","Wheel and axle"):
+     g.rod('Galet de chassis moyeu',dark,bogie(0,0,centre-.097),bogie(0,0,centre+.097),.111,20)
+     for j in range(32):
+      t=normal+j*tau/32
+      def point(angle,r,v):return bogie(r*cos(angle),r*sin(angle),centre+v)
+      if j%4==0:g.beam('Galet de chassis rayon',edge,point(t,.1,0),point(t,.286,0),.052,.036)
+      polygon=[(t+dt*pi/32,r/cos(pi/32)) for dt,r in ((-1,.278),(-1,.315),(1,.315),(1,.278))]
+      g.mesh('Galet de chassis bandage','#695e50',[point(d,r,v) for v in (.065,-.065) for d,r in polygon],prism(4))
+     g.rod('Essieu',dark,bogie(0,0,s*1.59),bogie(0,0,s*2.16),.09,16)
     g.rod('Chapeau de moyeu',edge,bogie(0,0,s*2.16),bogie(0,0,s*2.20),.125,16)
     for j in range(6):
      x=.09*cos(j*pi/3);y=.09*sin(j*pi/3)

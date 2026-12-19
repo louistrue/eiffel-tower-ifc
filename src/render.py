@@ -74,10 +74,8 @@ def render(name,center,eye,width,aspect=1.6,res=2400,fov=0,include=[],exclude=[]
  img.thumbnail((2450,3300));img.save(name+'.png');img.thumbnail((960,750));img.save(name+'-review.png')
  for obj in (dv,vao,vb,ib,out,fb,shadow):obj.release()
 parts=[]
-names={}
-for l in open('Eiffel.ifc'):
- if '=IFCMEMBER(' in l or '=IFCBUILDINGELEMENTPROXY(' in l:
-  names[int(l.split('=')[0][1:])]=l.split("',$,'")[-1].split("'")[0]
+from model_index import index
+names={i:record[0] for i,record in index('Eiffel.ifc').items()}
 with open('decoded.bin','rb') as f:
  while buf:=f.read(28):
   n,m,i,r,g,b,a=struct.unpack('IIIffff',buf)

@@ -1,74 +1,254 @@
 {
   "Details/Anchor-nuts.ifc": {
-    "products": 16,
-    "sha256": "88f9ceeb3a4997d5d965ff8e59c52496f032fc31468003d3df3c96d50a75f4b7"
+    "sha256": "a0a641ad96225f83be173f25a324d2b2b8ec5ac78fde4b1d5d2a451e87cb3f47",
+    "products": 80,
+    "represented": 32,
+    "types": 52,
+    "maps": 4,
+    "representedWithMaterial": 32,
+    "quantities": 0,
+    "profiles": 0,
+    "ports": 0,
+    "connections": 0,
+    "realizing": 0,
+    "typeAssignments": 52
   },
   "Details/Bearing.ifc": {
-    "products": 23,
-    "sha256": "59cfb4fc6f1028817695c68fb9eb2e3f085f92807e62410975283f98b9ea27d0"
+    "sha256": "0957182b71b43d35db61fe46ffb1fee575c68c7fe0d6e99103c7b255f915da07",
+    "products": 305,
+    "represented": 297,
+    "types": 69,
+    "maps": 61,
+    "representedWithMaterial": 297,
+    "quantities": 24,
+    "profiles": 0,
+    "ports": 0,
+    "connections": 12,
+    "realizing": 10,
+    "typeAssignments": 69
   },
   "Details/Brasserie.ifc": {
-    "products": 63,
-    "sha256": "c052698f610b4bcdc7bc5efc427ff6059d9d12573578c69e4e9407c550200f8a"
+    "sha256": "4b7240620245d341c0ad807d08c981087fd4c49c67f7a0eac8c951bbaf5a70f5",
+    "products": 984,
+    "represented": 889,
+    "types": 267,
+    "maps": 172,
+    "representedWithMaterial": 245,
+    "quantities": 198,
+    "profiles": 5,
+    "ports": 0,
+    "connections": 0,
+    "realizing": 0,
+    "typeAssignments": 267
   },
   "Details/Carriage.ifc": {
-    "products": 78,
-    "sha256": "46bfb4f5fc8f50cd50b7a9458504e09d7a141abf8876b15ede0c91ccdbbe29ac"
+    "sha256": "7d969168502ae413bbaef718e00276037098493d486220a7efce0e02e9cd2c4a",
+    "products": 841,
+    "represented": 829,
+    "types": 111,
+    "maps": 101,
+    "representedWithMaterial": 829,
+    "quantities": 140,
+    "profiles": 11,
+    "ports": 0,
+    "connections": 0,
+    "realizing": 0,
+    "typeAssignments": 111
   },
   "Details/Press.ifc": {
-    "products": 44,
-    "sha256": "e8d5c902695990e9a0959b64a8e03cc2e98b87c71cf249124f474c2a4f30c16d"
+    "sha256": "69ff28ed3c60ec7a3dd06a527fa6f7178d485eee7d6ad4065a2a0d6b9eb04fbd",
+    "products": 596,
+    "represented": 595,
+    "types": 52,
+    "maps": 45,
+    "representedWithMaterial": 595,
+    "quantities": 74,
+    "profiles": 6,
+    "ports": 0,
+    "connections": 0,
+    "realizing": 0,
+    "typeAssignments": 52
   },
   "Details/Summit-study.ifc": {
-    "products": 109,
-    "sha256": "c9f9891719f0d2eafd962a418b3fa32cf2c0e74a5dc15abef074aaa31b0b2aea"
+    "sha256": "204728ee350517b965e836706d78a4dae179350811e6c134bef9dc080199ff3a",
+    "products": 2768,
+    "represented": 2765,
+    "types": 217,
+    "maps": 212,
+    "representedWithMaterial": 1195,
+    "quantities": 1633,
+    "profiles": 26,
+    "ports": 0,
+    "connections": 0,
+    "realizing": 0,
+    "typeAssignments": 217
   },
   "Eiffel.ifc": {
-    "products": 3714,
-    "sha256": "8c4487bab283881fea25a5a7fa80846b6f02dd8b1be2a1038c3353df565faeaa"
+    "sha256": "840846ee1173b70050f1e64dd3a3ae1076f88c99188afde906399f898eca6f8b",
+    "products": 148301,
+    "represented": 145762,
+    "types": 9982,
+    "maps": 7299,
+    "representedWithMaterial": 136563,
+    "quantities": 69939,
+    "profiles": 130,
+    "ports": 52,
+    "connections": 2272,
+    "realizing": 2224,
+    "typeAssignments": 9982
   },
   "Layers/Arches.ifc": {
-    "products": 128,
-    "sha256": "2a9d0cda5a5d159c8da7dc7dd9b184ff27170eceb03a40457a264abbf5ac9af5"
+    "sha256": "1e32b4973e1bec4a43b51752e7ec15d8ac226ef3c7ee5b76d0141c82ae4767cf",
+    "products": 6308,
+    "represented": 6300,
+    "types": 1769,
+    "maps": 1761,
+    "representedWithMaterial": 6300,
+    "quantities": 4124,
+    "profiles": 8,
+    "ports": 0,
+    "connections": 0,
+    "realizing": 0,
+    "typeAssignments": 1769
   },
   "Layers/Cornice.ifc": {
-    "products": 84,
-    "sha256": "d74e37f7c6f30a781c4fa46771d4a8c156753c3432888704def5dcd489b13537"
+    "sha256": "26f4bab7ee2642439a763524fdf6a4c93948e52b657815476f153b5fc7b7684b",
+    "products": 1092,
+    "represented": 1080,
+    "types": 69,
+    "maps": 57,
+    "representedWithMaterial": 1080,
+    "quantities": 536,
+    "profiles": 6,
+    "ports": 0,
+    "connections": 0,
+    "realizing": 0,
+    "typeAssignments": 69
   },
   "Layers/Decks.ifc": {
-    "products": 816,
-    "sha256": "5fd51e222b50bb7d5f7502eced050fa6a09799db6833940bbf5cd6e8accbbc57"
+    "sha256": "f8adee639671ea20ed378fc49458142c9a40ed28a27db1f2e15d45e8b04ae02c",
+    "products": 11454,
+    "represented": 11114,
+    "types": 1822,
+    "maps": 1438,
+    "representedWithMaterial": 5352,
+    "quantities": 5575,
+    "profiles": 19,
+    "ports": 0,
+    "connections": 0,
+    "realizing": 0,
+    "typeAssignments": 1822
   },
   "Layers/Drives.ifc": {
-    "products": 158,
-    "sha256": "ebfb18ca2ca853cba770132da49f1790110974673b3fca51c861821c4827eb57"
+    "sha256": "b3c0970954d849ffd68744aed5df996c5069ce27fefcb9814fa575ee2ef75bb2",
+    "products": 4531,
+    "represented": 4503,
+    "types": 279,
+    "maps": 249,
+    "representedWithMaterial": 4503,
+    "quantities": 731,
+    "profiles": 17,
+    "ports": 0,
+    "connections": 0,
+    "realizing": 0,
+    "typeAssignments": 279
   },
   "Layers/Fasteners.ifc": {
-    "products": 416,
-    "sha256": "9f929392a9d818dba96a6b62d40561372e23093eb4a78e526bed6af7fd49b214"
+    "sha256": "f557f3107f419015de40d629658a8e6dee8b1b8aeec2ed1ef55090c616f58df9",
+    "products": 8708,
+    "represented": 8560,
+    "types": 254,
+    "maps": 106,
+    "representedWithMaterial": 8560,
+    "quantities": 64,
+    "profiles": 0,
+    "ports": 0,
+    "connections": 64,
+    "realizing": 32,
+    "typeAssignments": 254
   },
   "Layers/Hydraulics.ifc": {
-    "products": 198,
-    "sha256": "65bba95443701987e11842885d308ee243eafb2678c59c5d378dcc4778b69fac"
+    "sha256": "ee1dbd373445e6e2b607f0c71f370181e7695a349b6ac6641a031c7fd59be182",
+    "products": 4530,
+    "represented": 4526,
+    "types": 179,
+    "maps": 159,
+    "representedWithMaterial": 4526,
+    "quantities": 460,
+    "profiles": 7,
+    "ports": 52,
+    "connections": 0,
+    "realizing": 0,
+    "typeAssignments": 179
   },
   "Layers/Iron.ifc": {
-    "products": 1264,
-    "sha256": "e1c68b9c806e8320b434476ded33712ce3af4b9a8de6758744fff74558bef049"
+    "sha256": "7cf2fb8182b7d883f4ce0fb2e8567a6f90fc7c357b61d1a4d1aa3e4b332c779a",
+    "products": 95624,
+    "represented": 93796,
+    "types": 3272,
+    "maps": 1393,
+    "representedWithMaterial": 93796,
+    "quantities": 52180,
+    "profiles": 30,
+    "ports": 0,
+    "connections": 2192,
+    "realizing": 2192,
+    "typeAssignments": 3272
   },
   "Layers/Site.ifc": {
-    "products": 325,
-    "sha256": "952b79d1c4218af0ef4b6ce5ecbda1548553f08dbbef3375ee47af333526ce78"
+    "sha256": "440320dab3fc1a28a369ef85e81f81fd6475ba8e17271eff37745ec8fe2536ab",
+    "products": 6643,
+    "represented": 6599,
+    "types": 1775,
+    "maps": 1700,
+    "representedWithMaterial": 4732,
+    "quantities": 1851,
+    "profiles": 8,
+    "ports": 0,
+    "connections": 0,
+    "realizing": 0,
+    "typeAssignments": 1775
   },
   "Layers/Steps.ifc": {
-    "products": 11,
-    "sha256": "5176e8a47a43b66e2410cc119c92fdc7f1552e7d9e7d572b3ec899220a1afb67"
+    "sha256": "1b98523d9e5eabe2a8255a2d5df5ca9386f5df2d1c6bae0540011d4864cf0614",
+    "products": 2244,
+    "represented": 2180,
+    "types": 80,
+    "maps": 16,
+    "representedWithMaterial": 2180,
+    "quantities": 1105,
+    "profiles": 4,
+    "ports": 0,
+    "connections": 0,
+    "realizing": 0,
+    "typeAssignments": 80
   },
   "Layers/Summit.ifc": {
-    "products": 109,
-    "sha256": "c9f9891719f0d2eafd962a418b3fa32cf2c0e74a5dc15abef074aaa31b0b2aea"
+    "sha256": "204728ee350517b965e836706d78a4dae179350811e6c134bef9dc080199ff3a",
+    "products": 2768,
+    "represented": 2765,
+    "types": 217,
+    "maps": 212,
+    "representedWithMaterial": 1195,
+    "quantities": 1633,
+    "profiles": 26,
+    "ports": 0,
+    "connections": 0,
+    "realizing": 0,
+    "typeAssignments": 217
   },
   "Layers/Transport.ifc": {
-    "products": 205,
-    "sha256": "d16ba95cf1c65155a408dd40350df8c5a685829db3807b8c1708a9c7077dc443"
+    "sha256": "23c7b78147245ec41641a361805d0c4beba7b7f0a207cd227c84020fe27d6a1a",
+    "products": 4399,
+    "represented": 4339,
+    "types": 266,
+    "maps": 215,
+    "representedWithMaterial": 4339,
+    "quantities": 1680,
+    "profiles": 21,
+    "ports": 0,
+    "connections": 0,
+    "realizing": 0,
+    "typeAssignments": 266
   }
 }

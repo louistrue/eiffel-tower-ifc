@@ -9,7 +9,7 @@ s=s[:s.index(" ['01")]+""" ['01   Hydraulic press',[14.2,-4.9,-2.9],[10,15,46]],
 """+s[s.index(']\nfunction level'):]
 open('p.js','w').write(s.replace("331","2").replace('./split.js','../split.js').replace("Layers/'+key+'.ifc","Press.ifc"))
 PY
-../../node_modules/.bin/esbuild p.js --bundle --minify --outfile=inspect.bundle.js
+npx --no-install esbuild p.js --bundle --minify --outfile=inspect.bundle.js
 python3 ../viewer.py
 sed -i 's/331 m/2 m/;s/"331"/"2"/g' Explore.html
 sed -i 's/href="Eiffel.ifc"/href="Press.ifc"/;s/Complete IFC/Press IFC/;s/Eiffel.ifc/Press.ifc/g;s/href="index.html"/href="..\/index.html"/;s/href="README.md"/href="..\/README.md"/;s/La Tour Eiffel/Fives-Lille/g;s/1889–2022/1899/g' Explore.html

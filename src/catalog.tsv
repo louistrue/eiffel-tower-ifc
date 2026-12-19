@@ -1,0 +1,983 @@
+Layer	Role	Class.PredefinedType	Material hypothesis
+Arches	Arcatures	IfcMember.ARCH_SEGMENT	Puddled iron
+Arches	Attache de la membrure sur arbaletrier	IfcDiscreteAccessory.BRACKET	Puddled iron
+Arches	Entretoise de naissance	IfcMember.MEMBER	Puddled iron
+Arches	Liaison diagonale	IfcMember.BRACE	Puddled iron
+Arches	Liaison transversale	IfcMember.MEMBER	Puddled iron
+Arches	Membrure cintree	IfcMember.ARCH_SEGMENT	Puddled iron
+Arches	Palmettes	IfcBuildingElementPart.USERDEFINED	Puddled iron
+Arches	Rayon	IfcMember.MEMBER	Puddled iron
+Arches	Retombee circulaire	IfcMember.ARCH_SEGMENT	Puddled iron
+Arches	Socle de retombee	IfcBuildingElementPart.USERDEFINED	Puddled iron
+Arches	Tige	IfcMember.MEMBER	Puddled iron
+Arches	Treillis de naissance	IfcMember.BRACE	Puddled iron
+Arches	Tympan	IfcBuildingElementPart.USERDEFINED	Puddled iron
+Arches	Volute	IfcBuildingElementPart.USERDEFINED	Puddled iron
+Cornice	Chevetre	IfcBeam.BEAM	Puddled iron
+Cornice	Console verticale	IfcDiscreteAccessory.BRACKET	Puddled iron
+Cornice	Contrefiche	IfcMember.STRUT	Puddled iron
+Cornice	Corbeau	IfcDiscreteAccessory.BRACKET	Puddled iron
+Cornice	Jambe de force	IfcMember.STRUT	Puddled iron
+Cornice	Lien oblique	IfcMember.BRACE	Puddled iron
+Cornice	Moulure	IfcCovering.MOLDING	Puddled iron
+Cornice	Panneau de rive	IfcPlate.SHEET	Puddled iron
+Cornice	Solive radiale	IfcBeam.JOIST	Puddled iron
+Cornice	Solive transfert	IfcBeam.JOIST	Puddled iron
+Cornice	Volute de console	IfcBuildingElementPart.USERDEFINED	Puddled iron
+Decks	36 mm walk-on glass	IfcSlab.FLOOR	Glass
+Decks	AMPERE	IfcSign.USERDEFINED	Unspecified
+Decks	ARAGO	IfcSign.USERDEFINED	Unspecified
+Decks	BAR	IfcSign.USERDEFINED	Unspecified
+Decks	BAR back partition	IfcWall.PARTITIONING	Unspecified
+Decks	BAR corner post	IfcMember.POST	Metal
+Decks	BAR light trough	IfcLightFixture.USERDEFINED	Unspecified
+Decks	BAR plinth	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	BAR roof	IfcSlab.ROOF	Unspecified
+Decks	BAR showroom side window	IfcWindow.WINDOW	Glass
+Decks	BAR showroom sill	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	BAR sign band	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	BARRAL	IfcSign.USERDEFINED	Unspecified
+Decks	BECQUEREL	IfcSign.USERDEFINED	Unspecified
+Decks	BELANGER	IfcSign.USERDEFINED	Unspecified
+Decks	BELGRAND	IfcSign.USERDEFINED	Unspecified
+Decks	BERTHIER	IfcSign.USERDEFINED	Unspecified
+Decks	BICHAT	IfcSign.USERDEFINED	Unspecified
+Decks	BORDA	IfcSign.USERDEFINED	Unspecified
+Decks	BOUTIQUE	IfcSign.USERDEFINED	Unspecified
+Decks	BOUTIQUE back partition	IfcWall.PARTITIONING	Unspecified
+Decks	BOUTIQUE corner post	IfcMember.POST	Metal
+Decks	BOUTIQUE light trough	IfcLightFixture.USERDEFINED	Unspecified
+Decks	BOUTIQUE plinth	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	BOUTIQUE roof	IfcSlab.ROOF	Unspecified
+Decks	BOUTIQUE showroom side window	IfcWindow.WINDOW	Glass
+Decks	BOUTIQUE showroom sill	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	BOUTIQUE sign band	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	BREGUET	IfcSign.USERDEFINED	Unspecified
+Decks	BRESSE	IfcSign.USERDEFINED	Unspecified
+Decks	BROCA	IfcSign.USERDEFINED	Unspecified
+Decks	BUFFET	IfcSign.USERDEFINED	Unspecified
+Decks	BUFFET back partition	IfcWall.PARTITIONING	Unspecified
+Decks	BUFFET corner post	IfcMember.POST	Metal
+Decks	BUFFET light trough	IfcLightFixture.USERDEFINED	Unspecified
+Decks	BUFFET plinth	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	BUFFET roof	IfcSlab.ROOF	Unspecified
+Decks	BUFFET showroom side window	IfcWindow.WINDOW	Glass
+Decks	BUFFET showroom sill	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	BUFFET sign band	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	CAIL	IfcSign.USERDEFINED	Unspecified
+Decks	CARNOT	IfcSign.USERDEFINED	Unspecified
+Decks	CAUCHY	IfcSign.USERDEFINED	Unspecified
+Decks	CHAPTAL	IfcSign.USERDEFINED	Unspecified
+Decks	CHASLES	IfcSign.USERDEFINED	Unspecified
+Decks	CHEVREUL	IfcSign.USERDEFINED	Unspecified
+Decks	CLAPEYRON	IfcSign.USERDEFINED	Unspecified
+Decks	COMBES	IfcSign.USERDEFINED	Unspecified
+Decks	CORIOLIS	IfcSign.USERDEFINED	Unspecified
+Decks	COULOMB	IfcSign.USERDEFINED	Unspecified
+Decks	CUVIER	IfcSign.USERDEFINED	Unspecified
+Decks	DAGUERRE	IfcSign.USERDEFINED	Unspecified
+Decks	DE-DION	IfcSign.USERDEFINED	Unspecified
+Decks	DE-PRONY	IfcSign.USERDEFINED	Unspecified
+Decks	DELAMBRE	IfcSign.USERDEFINED	Unspecified
+Decks	DELAUNAY	IfcSign.USERDEFINED	Unspecified
+Decks	DULONG	IfcSign.USERDEFINED	Unspecified
+Decks	DUMAS	IfcSign.USERDEFINED	Unspecified
+Decks	EBELMEN	IfcSign.USERDEFINED	Unspecified
+Decks	FIZEAU	IfcSign.USERDEFINED	Unspecified
+Decks	FLACHAT	IfcSign.USERDEFINED	Unspecified
+Decks	FOUCAULT	IfcSign.USERDEFINED	Unspecified
+Decks	FOURIER	IfcSign.USERDEFINED	Unspecified
+Decks	FRESNEL	IfcSign.USERDEFINED	Unspecified
+Decks	Ferrie cafe and shop cabinet	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	Ferrie cafe and shop display	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	Ferrie cafe and shop display goods	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	Ferrie cafe and shop shelf	IfcFurniture.SHELF	Unspecified
+Decks	Ferrie cafe and shop worktop	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	Ferrie exhibition mezzanine	IfcSlab.FLOOR	Unspecified
+Decks	Ferrie gallery column	IfcColumn.COLUMN	Unspecified
+Decks	Ferrie mezzanine guard base plate	IfcPlate.BASE_PLATE	Unspecified
+Decks	Ferrie mezzanine guard coping	IfcCovering.COPING	Unspecified
+Decks	Ferrie mezzanine guard end standard	IfcMember.POST	Metal
+Decks	Ferrie mezzanine guard laminated screen	IfcPlate.SHEET	Glass
+Decks	Ferrie mezzanine guard shoe	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	Ferrie mezzanine guard standard	IfcMember.POST	Metal
+Decks	Ferrie mezzanine stair landing	IfcSlab.LANDING	Unspecified
+Decks	Ferrie mezzanine tread	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	Ferrie stringer	IfcMember.STRINGER	Metal
+Decks	GAY-LUSSAC	IfcSign.USERDEFINED	Unspecified
+Decks	GIFFARD	IfcSign.USERDEFINED	Unspecified
+Decks	GOUIN	IfcSign.USERDEFINED	Unspecified
+Decks	HAUY	IfcSign.USERDEFINED	Unspecified
+Decks	JAMIN	IfcSign.USERDEFINED	Unspecified
+Decks	JOUSSELIN	IfcSign.USERDEFINED	Unspecified
+Decks	Jules Verne bronze sill	IfcBuildingElementPart.USERDEFINED	Bronze
+Decks	Jules Verne cornice roof	IfcSlab.ROOF	Unspecified
+Decks	Jules Verne doorway header	IfcBeam.LINTEL	Unspecified
+Decks	Jules Verne floor cassette	IfcSlab.FLOOR	Unspecified
+Decks	Jules Verne inner wall	IfcWall.STANDARD	Unspecified
+Decks	Jules Verne nameplate	IfcSign.USERDEFINED	Unspecified
+Decks	Jules Verne panoramic pane	IfcWindow.WINDOW	Glass
+Decks	Jules Verne spandrel	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	Jules Verne storm grey carpet	IfcCovering.FLOORING	Unspecified
+Decks	Jules Verne window jamb	IfcMember.MULLION	Glass
+Decks	LA VERRIERE	IfcSign.USERDEFINED	Unspecified
+Decks	LA VERRIERE back partition	IfcWall.PARTITIONING	Unspecified
+Decks	LA VERRIERE corner post	IfcMember.POST	Metal
+Decks	LA VERRIERE light trough	IfcLightFixture.USERDEFINED	Unspecified
+Decks	LA VERRIERE plinth	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	LA VERRIERE roof	IfcSlab.ROOF	Unspecified
+Decks	LA VERRIERE showroom side window	IfcWindow.WINDOW	Glass
+Decks	LA VERRIERE showroom sill	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	LA VERRIERE sign band	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	LAGRANGE	IfcSign.USERDEFINED	Unspecified
+Decks	LALANDE	IfcSign.USERDEFINED	Unspecified
+Decks	LAME	IfcSign.USERDEFINED	Unspecified
+Decks	LAPLACE	IfcSign.USERDEFINED	Unspecified
+Decks	LAVOISIER	IfcSign.USERDEFINED	Unspecified
+Decks	LE JULES VERNE	IfcSign.USERDEFINED	Unspecified
+Decks	LE-VERRIER	IfcSign.USERDEFINED	Unspecified
+Decks	LECHATELIER	IfcSign.USERDEFINED	Unspecified
+Decks	LEGENDRE	IfcSign.USERDEFINED	Unspecified
+Decks	La Verriere glazing rib	IfcMember.MULLION	Glass
+Decks	La Verriere model display cabinet	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	La Verriere model display display	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	La Verriere model display display goods	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	La Verriere model display shelf	IfcFurniture.SHELF	Unspecified
+Decks	La Verriere model display worktop	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	MACARONS	IfcSign.USERDEFINED	Unspecified
+Decks	MACARONS back partition	IfcWall.PARTITIONING	Unspecified
+Decks	MACARONS corner post	IfcMember.POST	Metal
+Decks	MACARONS light trough	IfcLightFixture.USERDEFINED	Unspecified
+Decks	MACARONS plinth	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	MACARONS roof	IfcSlab.ROOF	Unspecified
+Decks	MACARONS showroom side window	IfcWindow.WINDOW	Glass
+Decks	MACARONS showroom sill	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	MACARONS sign band	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	MADAME BRASSERIE	IfcSign.USERDEFINED	Unspecified
+Decks	MALUS	IfcSign.USERDEFINED	Unspecified
+Decks	MONGE	IfcSign.USERDEFINED	Unspecified
+Decks	MORIN	IfcSign.USERDEFINED	Unspecified
+Decks	NAVIER	IfcSign.USERDEFINED	Unspecified
+Decks	PAVILLON EIFFEL	IfcSign.USERDEFINED	Unspecified
+Decks	PAVILLON FERRIE	IfcSign.USERDEFINED	Unspecified
+Decks	PELOUZE	IfcSign.USERDEFINED	Unspecified
+Decks	PERDONNET	IfcSign.USERDEFINED	Unspecified
+Decks	PERRIER	IfcSign.USERDEFINED	Unspecified
+Decks	PETIET	IfcSign.USERDEFINED	Unspecified
+Decks	POINSOT	IfcSign.USERDEFINED	Unspecified
+Decks	POISSON	IfcSign.USERDEFINED	Unspecified
+Decks	POLONCEAU	IfcSign.USERDEFINED	Unspecified
+Decks	PONCELET	IfcSign.USERDEFINED	Unspecified
+Decks	REGNAULT	IfcSign.USERDEFINED	Unspecified
+Decks	SAUVAGE	IfcSign.USERDEFINED	Unspecified
+Decks	SCHNEIDER	IfcSign.USERDEFINED	Unspecified
+Decks	SEGUIN	IfcSign.USERDEFINED	Unspecified
+Decks	SOMMET	IfcSign.USERDEFINED	Unspecified
+Decks	SOUVENIRS	IfcSign.USERDEFINED	Unspecified
+Decks	SOUVENIRS back partition	IfcWall.PARTITIONING	Unspecified
+Decks	SOUVENIRS corner post	IfcMember.POST	Metal
+Decks	SOUVENIRS light trough	IfcLightFixture.USERDEFINED	Unspecified
+Decks	SOUVENIRS plinth	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	SOUVENIRS roof	IfcSlab.ROOF	Unspecified
+Decks	SOUVENIRS showroom side window	IfcWindow.WINDOW	Glass
+Decks	SOUVENIRS showroom sill	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	SOUVENIRS sign band	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	STURM	IfcSign.USERDEFINED	Unspecified
+Decks	THENARD	IfcSign.USERDEFINED	Unspecified
+Decks	TRESCA	IfcSign.USERDEFINED	Unspecified
+Decks	TRIGER	IfcSign.USERDEFINED	Unspecified
+Decks	VICAT	IfcSign.USERDEFINED	Unspecified
+Decks	WURTZ	IfcSign.USERDEFINED	Unspecified
+Decks	anti-slip nosing	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	bench back slat	IfcBuildingElementPart.USERDEFINED	Timber
+Decks	bench back upright	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	bench end frame	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	bench seat slat	IfcBuildingElementPart.USERDEFINED	Timber
+Decks	boarding bridge	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	boutique shelf cabinet	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	boutique shelf display	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	boutique shelf display goods	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	boutique shelf shelf	IfcFurniture.SHELF	Unspecified
+Decks	boutique shelf worktop	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	brasserie dining mezzanine	IfcSlab.FLOOR	Unspecified
+Decks	brasserie gallery column	IfcColumn.COLUMN	Unspecified
+Decks	brasserie mezzanine guard base plate	IfcPlate.BASE_PLATE	Unspecified
+Decks	brasserie mezzanine guard coping	IfcCovering.COPING	Unspecified
+Decks	brasserie mezzanine guard end standard	IfcMember.POST	Metal
+Decks	brasserie mezzanine guard laminated screen	IfcPlate.SHEET	Glass
+Decks	brasserie mezzanine guard shoe	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	brasserie mezzanine guard standard	IfcMember.POST	Metal
+Decks	brasserie stair tread	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	brasserie staircase	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	buffet cabinet	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	buffet display	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	buffet display goods	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	buffet shelf	IfcFurniture.SHELF	Unspecified
+Decks	buffet worktop	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	ceiling light strip	IfcLightFixture.USERDEFINED	Unspecified
+Decks	central void base plate	IfcPlate.BASE_PLATE	Unspecified
+Decks	central void coping	IfcCovering.COPING	Unspecified
+Decks	central void end standard	IfcMember.POST	Metal
+Decks	central void laminated screen	IfcPlate.SHEET	Glass
+Decks	central void shoe	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	central void standard	IfcMember.POST	Metal
+Decks	ceramic frit fleck	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	chair back	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	chair cushion	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	chair pedestal	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	chair pedestal foot	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	city-side glazing	IfcWindow.WINDOW	Glass
+Decks	city-side mullion	IfcMember.MULLION	Metal
+Decks	continuous glass bearing apron	IfcBuildingElementPart.USERDEFINED	Glass
+Decks	curtain transom	IfcMember.MEMBER	Metal
+Decks	diagonal curtain mast	IfcMember.BRACE	Metal
+Decks	drinks kiosk cabinet	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	drinks kiosk display	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	drinks kiosk display goods	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	drinks kiosk shelf	IfcFurniture.SHELF	Unspecified
+Decks	drinks kiosk worktop	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	end wall cap	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	entry sign panel	IfcSign.USERDEFINED	Unspecified
+Decks	event backdrop	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	event stage	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	exhibition plinth	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	faceted glazing	IfcPlate.CURTAIN_PANEL	Glass
+Decks	fascia lozenge	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	fascia moulding	IfcCovering.MOLDING	Unspecified
+Decks	fascia plate	IfcPlate.SHEET	Unspecified
+Decks	fascia rivet	IfcMechanicalFastener.RIVET	Metal
+Decks	folded red end wall	IfcWall.STANDARD	Unspecified
+Decks	folded roof	IfcSlab.ROOF	Unspecified
+Decks	gallery paired knee brace	IfcMember.BRACE	Metal
+Decks	gallery roof support	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	glass bearing transom	IfcMember.MEMBER	Glass
+Decks	glazed dining room return	IfcBuildingElementPart.USERDEFINED	Glass
+Decks	historic perimeter base plate	IfcPlate.BASE_PLATE	Unspecified
+Decks	historic perimeter coping	IfcCovering.COPING	Unspecified
+Decks	historic perimeter diagonal ornament	IfcMember.BRACE	Metal
+Decks	historic perimeter end standard	IfcMember.POST	Metal
+Decks	historic perimeter picket	IfcMember.POST	Metal
+Decks	historic perimeter shoe	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	historic perimeter standard	IfcMember.POST	Metal
+Decks	immersive projection screen	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	interior finish	IfcCovering.CLADDING	Unspecified
+Decks	interpretive panel	IfcSign.USERDEFINED	Unspecified
+Decks	lamp base	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	lamp post	IfcMember.POST	Metal
+Decks	landing guard base plate	IfcPlate.BASE_PLATE	Unspecified
+Decks	landing guard coping	IfcCovering.COPING	Unspecified
+Decks	landing guard diagonal ornament	IfcMember.BRACE	Metal
+Decks	landing guard end standard	IfcMember.POST	Metal
+Decks	landing guard picket	IfcMember.POST	Metal
+Decks	landing guard shoe	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	landing guard standard	IfcMember.POST	Metal
+Decks	lantern cap	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	lantern corner	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	lantern glass	IfcBuildingElementPart.USERDEFINED	Glass
+Decks	lower gallery deck	IfcSlab.FLOOR	Unspecified
+Decks	macaron bar cabinet	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	macaron bar display	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	macaron bar display goods	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	macaron bar shelf	IfcFurniture.SHELF	Unspecified
+Decks	macaron bar worktop	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	maintenance guard base plate	IfcPlate.BASE_PLATE	Unspecified
+Decks	maintenance guard coping	IfcCovering.COPING	Unspecified
+Decks	maintenance guard diagonal ornament	IfcMember.BRACE	Metal
+Decks	maintenance guard end standard	IfcMember.POST	Metal
+Decks	maintenance guard picket	IfcMember.POST	Metal
+Decks	maintenance guard shoe	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	maintenance guard standard	IfcMember.POST	Metal
+Decks	maintenance opening return base plate	IfcPlate.BASE_PLATE	Unspecified
+Decks	maintenance opening return coping	IfcCovering.COPING	Unspecified
+Decks	maintenance opening return diagonal ornament	IfcMember.BRACE	Metal
+Decks	maintenance opening return end standard	IfcMember.POST	Metal
+Decks	maintenance opening return picket	IfcMember.POST	Metal
+Decks	maintenance opening return shoe	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	maintenance opening return standard	IfcMember.POST	Metal
+Decks	merchandise case cabinet	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	merchandise case display	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	merchandise case display goods	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	merchandise case shelf	IfcFurniture.SHELF	Unspecified
+Decks	merchandise case worktop	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	opal pendant	IfcLightFixture.USERDEFINED	Unspecified
+Decks	opaque corner threshold	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	pendant stem	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	place setting	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	promenade deck	IfcSlab.FLOOR	Unspecified
+Decks	restaurant gallery header	IfcBeam.LINTEL	Unspecified
+Decks	restaurant gallery post	IfcMember.POST	Metal
+Decks	round kiosk mullion	IfcMember.MULLION	Metal
+Decks	round shop enclosure	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	round souvenir shop roof	IfcSlab.ROOF	Unspecified
+Decks	service station cabinet	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	service station display	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	service station display goods	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	service station shelf	IfcFurniture.SHELF	Unspecified
+Decks	service station worktop	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	shaft guard base plate	IfcPlate.BASE_PLATE	Unspecified
+Decks	shaft guard coping	IfcCovering.COPING	Unspecified
+Decks	shaft guard diagonal ornament	IfcMember.BRACE	Metal
+Decks	shaft guard end standard	IfcMember.POST	Metal
+Decks	shaft guard picket	IfcMember.POST	Metal
+Decks	shaft guard shoe	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	shaft guard standard	IfcMember.POST	Metal
+Decks	sign support	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	silver velvet banquette back	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	silver velvet banquette base	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	sliding door	IfcDoor.DOOR	Unspecified
+Decks	souvenir display cabinet	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	souvenir display display	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	souvenir display display goods	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	souvenir display shelf	IfcFurniture.SHELF	Unspecified
+Decks	souvenir display worktop	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	stair baluster	IfcMember.POST	Metal
+Decks	stair handrail	IfcRailing.HANDRAIL	Metal
+Decks	stair handrail standard	IfcMember.POST	Metal
+Decks	stair riser	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	stair stringer	IfcMember.STRINGER	Metal
+Decks	stair tread	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	stairwell return base plate	IfcPlate.BASE_PLATE	Unspecified
+Decks	stairwell return coping	IfcCovering.COPING	Unspecified
+Decks	stairwell return diagonal ornament	IfcMember.BRACE	Metal
+Decks	stairwell return end standard	IfcMember.POST	Metal
+Decks	stairwell return picket	IfcMember.POST	Metal
+Decks	stairwell return shoe	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	stairwell return standard	IfcMember.POST	Metal
+Decks	standing roof seam	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	stem glass	IfcBuildingElementPart.USERDEFINED	Glass
+Decks	summit lift portal jamb	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	summit lift portal lintel	IfcBeam.LINTEL	Metal
+Decks	table foot	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	table pedestal	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	table top	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	tall promenade screen base plate	IfcPlate.BASE_PLATE	Unspecified
+Decks	tall promenade screen coping	IfcCovering.COPING	Unspecified
+Decks	tall promenade screen end standard	IfcMember.POST	Metal
+Decks	tall promenade screen picket	IfcMember.POST	Metal
+Decks	tall promenade screen screen wire	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	tall promenade screen shoe	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	tall promenade screen standard	IfcMember.POST	Metal
+Decks	telescope housing	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	telescope objective	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	telescope pedestal	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	telescope plinth	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	top fascia	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	transfer shaft guard base plate	IfcPlate.BASE_PLATE	Unspecified
+Decks	transfer shaft guard coping	IfcCovering.COPING	Unspecified
+Decks	transfer shaft guard diagonal ornament	IfcMember.BRACE	Metal
+Decks	transfer shaft guard end standard	IfcMember.POST	Metal
+Decks	transfer shaft guard picket	IfcMember.POST	Metal
+Decks	transfer shaft guard shoe	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	transfer shaft guard standard	IfcMember.POST	Metal
+Decks	upper deck edge bearing	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	upper promenade base plate	IfcPlate.BASE_PLATE	Unspecified
+Decks	upper promenade coping	IfcCovering.COPING	Unspecified
+Decks	upper promenade diagonal ornament	IfcMember.BRACE	Metal
+Decks	upper promenade end standard	IfcMember.POST	Metal
+Decks	upper promenade picket	IfcMember.POST	Metal
+Decks	upper promenade shoe	IfcBuildingElementPart.USERDEFINED	Unspecified
+Decks	upper promenade standard	IfcMember.POST	Metal
+Decks	upper terrace deck	IfcBuildingElementPart.USERDEFINED	Unspecified
+Drives	Ailettes	IfcBuildingElementPart.USERDEFINED	Metal
+Drives	Arbre	IfcBuildingElementPart.USERDEFINED	Metal
+Drives	Arbre de renvoi	IfcBuildingElementPart.USERDEFINED	Metal
+Drives	Arbre moteur	IfcBuildingElementPart.USERDEFINED	Metal
+Drives	Attache de berceau	IfcDiscreteAccessory.BRACKET	Metal
+Drives	Attache sur arbaletrier	IfcDiscreteAccessory.BRACKET	Metal
+Drives	Boulon de moyeu	IfcMechanicalFastener.BOLT	Steel
+Drives	Cabine	IfcBuildingElementPart.USERDEFINED	Metal
+Drives	Cable en gorge	IfcMechanicalFastener.ROPE	Steel
+Drives	Cable moteur	IfcMechanicalFastener.ROPE	Steel
+Drives	Cable porteur	IfcMechanicalFastener.ROPE	Steel
+Drives	Cables de traction	IfcMechanicalFastener.ROPE	Steel
+Drives	Cables en gorge	IfcMechanicalFastener.ROPE	Steel
+Drives	Cadre du lest	IfcBuildingElementPart.USERDEFINED	Metal
+Drives	Chapeau de moyeu	IfcBuildingElementPart.USERDEFINED	Metal
+Drives	Chassis de machine	IfcBuildingElementPart.USERDEFINED	Metal
+Drives	Console de chassis	IfcDiscreteAccessory.BRACKET	Metal
+Drives	Console de guide	IfcDiscreteAccessory.BRACKET	Metal
+Drives	Console de palier	IfcDiscreteAccessory.BRACKET	Metal
+Drives	Console de quai	IfcDiscreteAccessory.BRACKET	Metal
+Drives	Douille de cable	IfcBuildingElementPart.USERDEFINED	Steel
+Drives	Douille de toit	IfcBuildingElementPart.USERDEFINED	Metal
+Drives	Ecrou de suspension	IfcMechanicalFastener.USERDEFINED	Steel
+Drives	Entretoise	IfcMember.MEMBER	Metal
+Drives	Entretoise de jante	IfcMember.MEMBER	Metal
+Drives	Essieu	IfcBuildingElementPart.USERDEFINED	Metal
+Drives	Fond de gorge	IfcBuildingElementPart.USERDEFINED	Metal
+Drives	Fourche de traction	IfcBuildingElementPart.USERDEFINED	Metal
+Drives	Frein	IfcBuildingElementPart.USERDEFINED	Metal
+Drives	Galet	IfcBuildingElementPart.USERDEFINED	Metal
+Drives	Galet de chassis bandage	IfcBuildingElementPart.USERDEFINED	Metal
+Drives	Galet de chassis moyeu	IfcBuildingElementPart.USERDEFINED	Metal
+Drives	Galet de chassis rayon	IfcBuildingElementPart.USERDEFINED	Metal
+Drives	Guide contrepoids	IfcMember.MEMBER	Metal
+Drives	Joue de poulie motrice	IfcBuildingElementPart.USERDEFINED	Metal
+Drives	Lest de retour	IfcBuildingElementPart.USERDEFINED	Metal
+Drives	Longeron de bogie	IfcMember.MEMBER	Metal
+Drives	Longeron technique	IfcMember.MEMBER	Metal
+Drives	Machine de traction	IfcBuildingElementPart.USERDEFINED	Metal
+Drives	Masses empilees	IfcBuildingElementPart.USERDEFINED	Metal
+Drives	Meneaux	IfcMember.MULLION	Metal
+Drives	Montant cabine	IfcMember.POST	Metal
+Drives	Montant de quai	IfcMember.POST	Metal
+Drives	Moteur	IfcElectricMotor.USERDEFINED	Metal
+Drives	Moteur electrique	IfcElectricMotor.USERDEFINED	Metal
+Drives	Mouflage	IfcBuildingElementPart.USERDEFINED	Metal
+Drives	Palier	IfcBuildingElementPart.USERDEFINED	Metal
+Drives	Palier a semelle	IfcBuildingElementPart.USERDEFINED	Metal
+Drives	Passerelle de station	IfcSlab.LANDING	Metal
+Drives	Patin de guidage	IfcMember.MEMBER	Metal
+Drives	Plaque de pied de guide	IfcPlate.BASE_PLATE	Metal
+Drives	Plaque de suspension	IfcPlate.SHEET	Metal
+Drives	Poteau du treuil	IfcMember.POST	Metal
+Drives	Poulie haute joue	IfcBuildingElementPart.USERDEFINED	Metal
+Drives	Poulie haute moyeu	IfcBuildingElementPart.USERDEFINED	Metal
+Drives	Poulie haute rayon	IfcBuildingElementPart.USERDEFINED	Metal
+Drives	Poulie motrice	IfcBuildingElementPart.USERDEFINED	Metal
+Drives	Protection de quai	IfcRailing.GUARDRAIL	Metal
+Drives	Rail en T	IfcMember.MEMBER	Metal
+Drives	Rayon	IfcBuildingElementPart.USERDEFINED	Metal
+Drives	Retour sur poteau	IfcBuildingElementPart.USERDEFINED	Metal
+Drives	Selle de fixation	IfcDiscreteAccessory.BRACKET	Metal
+Drives	Seuil de quai	IfcBuildingElementPart.USERDEFINED	Metal
+Drives	Sommier de poulie	IfcBeam.BEAM	Metal
+Drives	Sommier moteur	IfcBeam.BEAM	Metal
+Drives	Support des guides de lest	IfcBuildingElementPart.USERDEFINED	Metal
+Drives	Suspension cabine	IfcBuildingElementPart.USERDEFINED	Metal
+Drives	Suspente	IfcMember.SUSPENDER	Metal
+Drives	Timon incline	IfcBuildingElementPart.USERDEFINED	Metal
+Drives	Traverse de lest	IfcMember.MEMBER	Metal
+Drives	Traverse de suspension	IfcMember.MEMBER	Metal
+Drives	Traverse des guides de lest	IfcMember.MEMBER	Metal
+Drives	Traverse des paliers	IfcMember.MEMBER	Metal
+Fasteners	Bord du sabot	IfcBuildingElementPart.USERDEFINED	Cast iron
+Fasteners	Cales 50 mm	IfcBuildingElementPart.USERDEFINED	Puddled iron
+Fasteners	Contre-sabot	IfcBuildingElementPart.USERDEFINED	Steel
+Fasteners	Corniere L100	IfcMember.MEMBER	Puddled iron
+Fasteners	Couvre-joint 200 x 12	IfcPlate.COVER_PLATE	Puddled iron
+Fasteners	Ecrou de fond	IfcMechanicalFastener.USERDEFINED	Steel
+Fasteners	Ecrou hexagonal	IfcMechanicalFastener.USERDEFINED	Steel
+Fasteners	Emboitement du contre-sabot	IfcBuildingElementPart.USERDEFINED	Steel
+Fasteners	Etrier forge 20 mm	IfcBuildingElementPart.USERDEFINED	Puddled iron
+Fasteners	Filetage helicoidal	IfcBuildingElementPart.USERDEFINED	Steel
+Fasteners	Gousset de tirant	IfcPlate.GUSSET_PLATE	Steel
+Fasteners	Jambage de lumiere du verin	IfcBuildingElementPart.USERDEFINED	Cast iron
+Fasteners	Linteau de lumiere	IfcBuildingElementPart.USERDEFINED	Cast iron
+Fasteners	Nervure de fonte	IfcBuildingElementPart.USERDEFINED	Cast iron
+Fasteners	Plaque basse de retenue	IfcDiscreteAccessory.ANCHORPLATE	Puddled iron
+Fasteners	Rivet de corniere	IfcMechanicalFastener.RIVET	Puddled iron
+Fasteners	Rivet de couvre-joint	IfcMechanicalFastener.RIVET	Puddled iron
+Fasteners	Rivet de gousset	IfcMechanicalFastener.RIVET	Puddled iron
+Fasteners	Rivet de rive	IfcMechanicalFastener.RIVET	Puddled iron
+Fasteners	Rondelle acier 100 mm	IfcMechanicalFastener.USERDEFINED	Steel
+Fasteners	Sabot / paroi 100	IfcBuildingElementPart.USERDEFINED	Cast iron
+Fasteners	Sabot en fonte / semelle percee	IfcBuildingElementPart.USERDEFINED	Cast iron
+Fasteners	Tirant ancre	IfcMechanicalFastener.ANCHORBOLT	Steel
+Fasteners	Tole droite 18.5	IfcPlate.WEB_PLATE	Puddled iron
+Fasteners	Tole gauche 18.5	IfcPlate.WEB_PLATE	Puddled iron
+Hydraulics	Alimentation des presses	IfcPipeSegment.RIGIDSEGMENT	Metal
+Hydraulics	Arbres de poulies	IfcBuildingElementPart.USERDEFINED	Metal
+Hydraulics	Aspiration de pompe	IfcPipeSegment.RIGIDSEGMENT	Metal
+Hydraulics	Assises de pierre	IfcBuildingElementPart.USERDEFINED	Stone
+Hydraulics	Bagues de palier	IfcBuildingElementPart.USERDEFINED	Metal
+Hydraulics	Basse pression / Bride de presse	IfcBuildingElementPart.USERDEFINED	Metal
+Hydraulics	Basse pression / Caisse annulaire de lest	IfcBuildingElementPart.USERDEFINED	Metal
+Hydraulics	Basse pression / Corps de presse Armstrong	IfcBuildingElementPart.USERDEFINED	Metal
+Hydraulics	Basse pression / Ecrou de tete	IfcMechanicalFastener.USERDEFINED	Steel
+Hydraulics	Basse pression / Guides verticaux	IfcBuildingElementPart.USERDEFINED	Metal
+Hydraulics	Basse pression / Nervures de plateau	IfcBuildingElementPart.USERDEFINED	Metal
+Hydraulics	Basse pression / Plateau superieur	IfcBuildingElementPart.USERDEFINED	Metal
+Hydraulics	Basse pression / Plongeur	IfcBuildingElementPart.USERDEFINED	Metal
+Hydraulics	Basse pression / Presse-etoupe	IfcBuildingElementPart.USERDEFINED	Metal
+Hydraulics	Basse pression / Sabots de guidage	IfcBuildingElementPart.USERDEFINED	Metal
+Hydraulics	Basse pression / Tirants de suspension	IfcMember.TIEBAR	Metal
+Hydraulics	Boulons et ecrous hexagonaux	IfcMechanicalFastener.BOLT	Steel
+Hydraulics	Branches des volants	IfcBuildingElementPart.USERDEFINED	Vegetation
+Hydraulics	Brides de soupape	IfcBuildingElementPart.USERDEFINED	Metal
+Hydraulics	Brides du cylindre	IfcBuildingElementPart.USERDEFINED	Metal
+Hydraulics	Butees de course	IfcBuildingElementPart.USERDEFINED	Metal
+Hydraulics	Cable acier D28 mm 1	IfcMechanicalFastener.ROPE	Steel
+Hydraulics	Cable acier D28 mm 2	IfcMechanicalFastener.ROPE	Steel
+Hydraulics	Cable acier D28 mm 3	IfcMechanicalFastener.ROPE	Steel
+Hydraulics	Cable acier D28 mm 4	IfcMechanicalFastener.ROPE	Steel
+Hydraulics	Cable acier D28 mm 5	IfcMechanicalFastener.ROPE	Steel
+Hydraulics	Cable acier D28 mm 6	IfcMechanicalFastener.ROPE	Steel
+Hydraulics	Chapeau de soupape	IfcBuildingElementPart.USERDEFINED	Metal
+Hydraulics	Chapeaux des paliers	IfcBuildingElementPart.USERDEFINED	Metal
+Hydraulics	Chapes et tiges filetees des tendeurs	IfcBuildingElementPart.USERDEFINED	Metal
+Hydraulics	Chassis du chariot mobile	IfcBuildingElementPart.USERDEFINED	Metal
+Hydraulics	Chemises acier des presses	IfcBuildingElementPart.USERDEFINED	Steel
+Hydraulics	Chevalets de presse	IfcBuildingElementPart.USERDEFINED	Metal
+Hydraulics	Collecteur haute pression	IfcPipeSegment.RIGIDSEGMENT	Metal
+Hydraulics	Conduite vers le distributeur	IfcPipeSegment.RIGIDSEGMENT	Metal
+Hydraulics	Consoles de collecteur	IfcDiscreteAccessory.BRACKET	Metal
+Hydraulics	Contrefiches	IfcMember.STRUT	Metal
+Hydraulics	Corps de soupape	IfcValve.USERDEFINED	Metal
+Hydraulics	Coupleur hydraulique et distributeur	IfcValve.USERDEFINED	Metal
+Hydraulics	Couvercle du distributeur	IfcBuildingElementPart.USERDEFINED	Metal
+Hydraulics	Culasses et tetes des plongeurs	IfcBuildingElementPart.USERDEFINED	Metal
+Hydraulics	Dalles de circulation	IfcSlab.FLOOR	Concrete
+Hydraulics	Ecrous de tirants	IfcMechanicalFastener.USERDEFINED	Steel
+Hydraulics	Essieux des galets	IfcBuildingElementPart.USERDEFINED	Metal
+Hydraulics	Fixation des tendeurs	IfcBuildingElementPart.USERDEFINED	Metal
+Hydraulics	Flasques du chariot	IfcBuildingElementPart.USERDEFINED	Metal
+Hydraulics	Galets a boudin	IfcBuildingElementPart.USERDEFINED	Metal
+Hydraulics	Goujons d'ancrage	IfcMechanicalFastener.ANCHORBOLT	Metal
+Hydraulics	Haute pression / Bride de presse	IfcBuildingElementPart.USERDEFINED	Metal
+Hydraulics	Haute pression / Caisse annulaire de lest	IfcBuildingElementPart.USERDEFINED	Metal
+Hydraulics	Haute pression / Corps de presse Armstrong	IfcBuildingElementPart.USERDEFINED	Metal
+Hydraulics	Haute pression / Ecrou de tete	IfcMechanicalFastener.USERDEFINED	Steel
+Hydraulics	Haute pression / Guides verticaux	IfcBuildingElementPart.USERDEFINED	Metal
+Hydraulics	Haute pression / Nervures de plateau	IfcBuildingElementPart.USERDEFINED	Metal
+Hydraulics	Haute pression / Plateau superieur	IfcBuildingElementPart.USERDEFINED	Metal
+Hydraulics	Haute pression / Plongeur	IfcBuildingElementPart.USERDEFINED	Metal
+Hydraulics	Haute pression / Presse-etoupe	IfcBuildingElementPart.USERDEFINED	Metal
+Hydraulics	Haute pression / Sabots de guidage	IfcBuildingElementPart.USERDEFINED	Metal
+Hydraulics	Haute pression / Tirants de suspension	IfcMember.TIEBAR	Metal
+Hydraulics	Joints de canalisation	IfcPipeFitting.CONNECTOR	Metal
+Hydraulics	Levier de distribution	IfcBuildingElementPart.USERDEFINED	Metal
+Hydraulics	Mains garnies et bagues de guidage	IfcBuildingElementPart.USERDEFINED	Metal
+Hydraulics	Massif entre galeries	IfcBuildingElementPart.USERDEFINED	Metal
+Hydraulics	Montants de renvoi	IfcMember.POST	Metal
+Hydraulics	Montants des poulies fixes	IfcMember.POST	Metal
+Hydraulics	Moyeux de poulies	IfcBuildingElementPart.USERDEFINED	Metal
+Hydraulics	Moyeux des galets	IfcBuildingElementPart.USERDEFINED	Metal
+Hydraulics	Murs de tete	IfcWall.STANDARD	Masonry
+Hydraulics	Paliers de renvoi	IfcBuildingElementPart.USERDEFINED	Metal
+Hydraulics	Paliers fixes	IfcBuildingElementPart.USERDEFINED	Metal
+Hydraulics	Paliers mobiles	IfcBuildingElementPart.USERDEFINED	Metal
+Hydraulics	Plongeurs en acier D402 mm	IfcBuildingElementPart.USERDEFINED	Steel
+Hydraulics	Pompe Worthington / Couvercles	IfcBuildingElementPart.USERDEFINED	Metal
+Hydraulics	Pompe Worthington / Cylindres	IfcBuildingElementPart.USERDEFINED	Metal
+Hydraulics	Pompe Worthington / Glissieres	IfcBuildingElementPart.USERDEFINED	Metal
+Hydraulics	Pompe Worthington / Tige de piston	IfcBuildingElementPart.USERDEFINED	Metal
+Hydraulics	Potelet de tension	IfcMember.POST	Metal
+Hydraulics	Poulies de renvoi D3 m	IfcBuildingElementPart.USERDEFINED	Metal
+Hydraulics	Poulies fixes D3 m	IfcBuildingElementPart.USERDEFINED	Metal
+Hydraulics	Poulies mobiles D3 m	IfcBuildingElementPart.USERDEFINED	Metal
+Hydraulics	Presse-etoupe	IfcBuildingElementPart.USERDEFINED	Metal
+Hydraulics	Radier et galeries	IfcSlab.BASESLAB	Concrete
+Hydraulics	Rails de roulement	IfcBuildingElementPart.USERDEFINED	Metal
+Hydraulics	Rayons des poulies	IfcBuildingElementPart.USERDEFINED	Metal
+Hydraulics	Refoulement de pompe	IfcPipeSegment.RIGIDSEGMENT	Metal
+Hydraulics	Retour vers le reservoir de recuperation	IfcPipeSegment.RIGIDSEGMENT	Metal
+Hydraulics	Rondelles	IfcMechanicalFastener.USERDEFINED	Steel
+Hydraulics	Semelles de fixation	IfcPlate.BASE_PLATE	Metal
+Hydraulics	Servomoteur de distribution	IfcBuildingElementPart.USERDEFINED	Metal
+Hydraulics	Socles maconnes	IfcFooting.PAD_FOOTING	Masonry
+Hydraulics	Sommiers amortisseurs en bois	IfcBuildingElementPart.USERDEFINED	Timber
+Hydraulics	Tendeurs hydrauliques de brins morts	IfcBuildingElementPart.USERDEFINED	Metal
+Hydraulics	Tige des volants	IfcBuildingElementPart.USERDEFINED	Metal
+Hydraulics	Tige du servomoteur	IfcBuildingElementPart.USERDEFINED	Metal
+Hydraulics	Traverse des tendeurs	IfcMember.MEMBER	Metal
+Hydraulics	Traverses et attaches	IfcMember.MEMBER	Metal
+Hydraulics	Vis de chapeau	IfcMechanicalFastener.SCREW	Steel
+Hydraulics	Vis de reglage	IfcMechanicalFastener.SCREW	Steel
+Hydraulics	Volants de manuvre	IfcBuildingElementPart.USERDEFINED	Metal
+Iron	Ame centrale	IfcPlate.WEB_PLATE	Puddled iron
+Iron	Arbaletrier	IfcColumn.COLUMN	Puddled iron
+Iron	Axe de croisement	IfcMechanicalFastener.DOWEL	Puddled iron
+Iron	Caisson de ceinture	IfcMember.MEMBER	Puddled iron
+Iron	Ceinture	IfcMember.MEMBER	Puddled iron
+Iron	Corniere	IfcMember.MEMBER	Puddled iron
+Iron	Corniere L100	IfcMember.MEMBER	Puddled iron
+Iron	Corniere de semelle	IfcMember.MEMBER	Puddled iron
+Iron	Couvre-joint 200 x 12	IfcPlate.COVER_PLATE	Puddled iron
+Iron	Croisillons	IfcMember.BRACE	Puddled iron
+Iron	Croix centrale	IfcMember.BRACE	Puddled iron
+Iron	Dentelle de ceinture	IfcMember.BRACE	Puddled iron
+Iron	Diagonale continue / L80	IfcMember.CHORD	Puddled iron
+Iron	Diagonale continue / treillis double	IfcMember.BRACE	Puddled iron
+Iron	Diagonale continue / treillis simple	IfcMember.BRACE	Puddled iron
+Iron	Diagonale interrompue / L80	IfcMember.CHORD	Puddled iron
+Iron	Diagonale interrompue / treillis double	IfcMember.BRACE	Puddled iron
+Iron	Diagonale interrompue / treillis simple	IfcMember.BRACE	Puddled iron
+Iron	Diagonales hautes	IfcMember.BRACE	Puddled iron
+Iron	Eclisse	IfcPlate.SPLICE_PLATE	Puddled iron
+Iron	Eclisse d about	IfcPlate.SPLICE_PLATE	Puddled iron
+Iron	Entretoise	IfcMember.MEMBER	Puddled iron
+Iron	Entretoise de parois	IfcMember.MEMBER	Puddled iron
+Iron	Entretoise mediane / L80	IfcMember.CHORD	Puddled iron
+Iron	Entretoise mediane / treillis double	IfcMember.BRACE	Puddled iron
+Iron	Entretoise mediane / treillis simple	IfcMember.BRACE	Puddled iron
+Iron	Entretoise principale / L80	IfcMember.CHORD	Puddled iron
+Iron	Entretoise principale / treillis double	IfcMember.BRACE	Puddled iron
+Iron	Entretoise principale / treillis simple	IfcMember.BRACE	Puddled iron
+Iron	Gousset de rive	IfcPlate.GUSSET_PLATE	Puddled iron
+Iron	Gousset octogonal	IfcPlate.GUSSET_PLATE	Puddled iron
+Iron	Lien longitudinal / L80	IfcMember.CHORD	Puddled iron
+Iron	Lien longitudinal / treillis double	IfcMember.BRACE	Puddled iron
+Iron	Lien longitudinal / treillis simple	IfcMember.BRACE	Puddled iron
+Iron	Longeron de plancher	IfcMember.MEMBER	Puddled iron
+Iron	Montant de ceinture	IfcMember.POST	Puddled iron
+Iron	Montants	IfcMember.POST	Puddled iron
+Iron	Poutre de rive	IfcBeam.EDGEBEAM	Puddled iron
+Iron	Rivet d eclisse	IfcMechanicalFastener.RIVET	Puddled iron
+Iron	Rivet de croisement	IfcMechanicalFastener.RIVET	Puddled iron
+Iron	Rivet de rive	IfcMechanicalFastener.RIVET	Puddled iron
+Iron	Semelle 200 x 9	IfcPlate.FLANGE_PLATE	Puddled iron
+Iron	Tole droite 18.5	IfcPlate.WEB_PLATE	Puddled iron
+Iron	Tole gauche 18.5	IfcPlate.WEB_PLATE	Puddled iron
+Iron	Treillis	IfcMember.BRACE	Puddled iron
+Iron	Treillis de couronnement	IfcMember.BRACE	Puddled iron
+Iron	Treillis de pied 70	IfcMember.BRACE	Puddled iron
+Iron	Treillis en N	IfcMember.BRACE	Puddled iron
+Site	Avenue Gustave Eiffel	IfcPavement.RIGID	Unspecified
+Site	Avenue Gustave Eiffel limestone kerb	IfcKerb.USERDEFINED	Stone
+Site	Avenue Gustave Eiffel road dash	IfcBuildingElementPart.USERDEFINED	Unspecified
+Site	Bourdelle bust bronze head	IfcBuildingElementPart.USERDEFINED	Bronze
+Site	Bourdelle bust bronze nose	IfcBuildingElementPart.USERDEFINED	Bronze
+Site	Bourdelle bust bronze shoulders	IfcBuildingElementPart.USERDEFINED	Bronze
+Site	Entrance 1 screening shelter brass transaction sill	IfcBuildingElementPart.USERDEFINED	Unspecified
+Site	Entrance 1 screening shelter canopy fascia	IfcBuildingElementPart.USERDEFINED	Unspecified
+Site	Entrance 1 screening shelter corner upright	IfcMember.POST	Metal
+Site	Entrance 1 screening shelter foundation	IfcBuildingElementPart.USERDEFINED	Unspecified
+Site	Entrance 1 screening shelter header sign	IfcSign.USERDEFINED	Unspecified
+Site	Entrance 1 screening shelter lower painted panels	IfcBuildingElementPart.USERDEFINED	Unspecified
+Site	Entrance 1 screening shelter rear wall	IfcWall.STANDARD	Unspecified
+Site	Entrance 1 screening shelter service glazing	IfcWindow.WINDOW	Glass
+Site	Entrance 1 screening shelter side glazing	IfcWindow.WINDOW	Glass
+Site	Entrance 2 screening shelter brass transaction sill	IfcBuildingElementPart.USERDEFINED	Unspecified
+Site	Entrance 2 screening shelter canopy fascia	IfcBuildingElementPart.USERDEFINED	Unspecified
+Site	Entrance 2 screening shelter corner upright	IfcMember.POST	Metal
+Site	Entrance 2 screening shelter foundation	IfcBuildingElementPart.USERDEFINED	Unspecified
+Site	Entrance 2 screening shelter header sign	IfcSign.USERDEFINED	Unspecified
+Site	Entrance 2 screening shelter lower painted panels	IfcBuildingElementPart.USERDEFINED	Unspecified
+Site	Entrance 2 screening shelter rear wall	IfcWall.STANDARD	Unspecified
+Site	Entrance 2 screening shelter service glazing	IfcWindow.WINDOW	Glass
+Site	Entrance 2 screening shelter side glazing	IfcWindow.WINDOW	Glass
+Site	Gustave Eiffel bust stone pedestal	IfcBuildingElementPart.USERDEFINED	Stone
+Site	Gustave Eiffel pedestal plaque	IfcBuildingElementPart.USERDEFINED	Unspecified
+Site	Paris lamp cast-iron pole	IfcBuildingElementPart.USERDEFINED	Unspecified
+Site	Quai Branly forecourt	IfcPavement.RIGID	Unspecified
+Site	Quai Branly forecourt limestone kerb	IfcKerb.USERDEFINED	Stone
+Site	Quai Branly forecourt road dash	IfcBuildingElementPart.USERDEFINED	Unspecified
+Site	South tickets brass transaction sill	IfcBuildingElementPart.USERDEFINED	Unspecified
+Site	South tickets canopy fascia	IfcBuildingElementPart.USERDEFINED	Unspecified
+Site	South tickets corner upright	IfcMember.POST	Metal
+Site	South tickets foundation	IfcBuildingElementPart.USERDEFINED	Unspecified
+Site	South tickets header sign	IfcSign.USERDEFINED	Unspecified
+Site	South tickets lower painted panels	IfcBuildingElementPart.USERDEFINED	Unspecified
+Site	South tickets rear wall	IfcWall.STANDARD	Unspecified
+Site	South tickets service glazing	IfcWindow.WINDOW	Glass
+Site	South tickets side glazing	IfcWindow.WINDOW	Glass
+Site	alternating return	IfcBuildingElementPart.USERDEFINED	Unspecified
+Site	arch voussoir	IfcBuildingElementPart.USERDEFINED	Stone
+Site	axis centre plaque	IfcSign.USERDEFINED	Unspecified
+Site	axis centre plaque bronze insert	IfcBuildingElementPart.USERDEFINED	Bronze
+Site	bed concrete	IfcFooting.PAD_FOOTING	Concrete
+Site	belvedere baluster	IfcMember.POST	Metal
+Site	belvedere entrance step	IfcBuildingElementPart.USERDEFINED	Unspecified
+Site	belvedere rail	IfcBuildingElementPart.USERDEFINED	Unspecified
+Site	bench armrest	IfcBuildingElementPart.USERDEFINED	Unspecified
+Site	bench back bracket	IfcBuildingElementPart.USERDEFINED	Unspecified
+Site	bench cast end	IfcBuildingElementPart.USERDEFINED	Unspecified
+Site	bench oak back slat	IfcBuildingElementPart.USERDEFINED	Timber
+Site	bench oak seat slat	IfcBuildingElementPart.USERDEFINED	Timber
+Site	caisson angle stiffener	IfcPlate.STIFFENER_PLATE	Unspecified
+Site	caisson end	IfcBuildingElementPart.USERDEFINED	Unspecified
+Site	caisson skirt	IfcBuildingElementPart.USERDEFINED	Unspecified
+Site	canopy	IfcSlab.ROOF	Unspecified
+Site	cast drainage grate	IfcBuildingElementPart.USERDEFINED	Cast iron
+Site	cedar branch	IfcBuildingElementPart.USERDEFINED	Vegetation
+Site	cedar crown	IfcBuildingElementPart.USERDEFINED	Vegetation
+Site	cedar foliage	IfcBuildingElementPart.USERDEFINED	Vegetation
+Site	cedar leader	IfcBuildingElementPart.USERDEFINED	Vegetation
+Site	cedar trunk	IfcBuildingElementPart.USERDEFINED	Vegetation
+Site	chestnut branch	IfcBuildingElementPart.USERDEFINED	Vegetation
+Site	chestnut crown	IfcBuildingElementPart.USERDEFINED	Vegetation
+Site	chestnut foliage	IfcBuildingElementPart.USERDEFINED	Vegetation
+Site	chestnut leader	IfcBuildingElementPart.USERDEFINED	Vegetation
+Site	chestnut trunk	IfcBuildingElementPart.USERDEFINED	Vegetation
+Site	door jamb	IfcBuildingElementPart.USERDEFINED	Unspecified
+Site	door track	IfcBuildingElementPart.USERDEFINED	Unspecified
+Site	drain slot	IfcBuildingElementPart.USERDEFINED	Unspecified
+Site	east belvedere platform	IfcSlab.FLOOR	Unspecified
+Site	east perimeter shrub	IfcGeographicElement.VEGETATION	Vegetation
+Site	east planted garden ground	IfcGeographicElement.TERRAIN	Soil
+Site	entablature fascia	IfcBuildingElementPart.USERDEFINED	Unspecified
+Site	entrance threshold	IfcBuildingElementPart.USERDEFINED	Unspecified
+Site	footing battered transition	IfcBuildingElementPart.USERDEFINED	Unspecified
+Site	footing inclined ashlar bed	IfcBuildingElementPart.USERDEFINED	Stone
+Site	footing masonry course	IfcBuildingElementPart.USERDEFINED	Stone
+Site	foundation masonry	IfcBuildingElementPart.USERDEFINED	Stone
+Site	gallery abutment	IfcBuildingElementPart.USERDEFINED	Unspecified
+Site	gallery side footing	IfcFooting.PAD_FOOTING	Unspecified
+Site	gallery transfer girder	IfcBeam.BEAM	Metal
+Site	garden gravel walk	IfcSlab.PAVING	Gravel
+Site	garden pond water	IfcGeographicElement.USERDEFINED	Water
+Site	garden stone edge	IfcBuildingElementPart.USERDEFINED	Stone
+Site	garden weathering steel base rail	IfcBuildingElementPart.USERDEFINED	Weathering steel
+Site	garden weathering steel top rail	IfcBuildingElementPart.USERDEFINED	Weathering steel
+Site	glazed perimeter glass edge	IfcBuildingElementPart.USERDEFINED	Glass
+Site	glazed perimeter glass top edge	IfcBuildingElementPart.USERDEFINED	Glass
+Site	glazed perimeter limestone sill	IfcBuildingElementPart.USERDEFINED	Stone
+Site	glazing base shoe	IfcBuildingElementPart.USERDEFINED	Glass
+Site	glazing mullion	IfcMember.MULLION	Glass
+Site	granite lower stair	IfcBuildingElementPart.USERDEFINED	Stone
+Site	gravel walk bend	IfcBuildingElementPart.USERDEFINED	Unspecified
+Site	grotto cascade flow	IfcBuildingElementPart.USERDEFINED	Unspecified
+Site	grotto cascade ledge	IfcBuildingElementPart.USERDEFINED	Unspecified
+Site	historic chimney brick	IfcBuildingElementPart.USERDEFINED	Unspecified
+Site	historic chimney dark flue	IfcBuildingElementPart.USERDEFINED	Unspecified
+Site	historic chimney masonry crown	IfcBuildingElementPart.USERDEFINED	Stone
+Site	historic chimney mortar course	IfcBuildingElementPart.USERDEFINED	Unspecified
+Site	historic chimney stone foundation	IfcBuildingElementPart.USERDEFINED	Stone
+Site	lantern cap	IfcBuildingElementPart.USERDEFINED	Unspecified
+Site	lantern finial	IfcBuildingElementPart.USERDEFINED	Unspecified
+Site	lantern frame	IfcBuildingElementPart.USERDEFINED	Unspecified
+Site	lantern opal glazing	IfcBuildingElementPart.USERDEFINED	Glass
+Site	longitudinal stone inlay	IfcBuildingElementPart.USERDEFINED	Stone
+Site	mixed perennial bed	IfcGeographicElement.VEGETATION	Vegetation
+Site	parvis cast waste bin	IfcBuildingElementPart.USERDEFINED	Unspecified
+Site	parvis paving bedding	IfcBuildingElementPart.USERDEFINED	Unspecified
+Site	parvis stone slab	IfcSlab.PAVING	Stone
+Site	parvis waste bin opening	IfcBuildingElementPart.USERDEFINED	Unspecified
+Site	parvis waste bin rim	IfcBuildingElementPart.USERDEFINED	Unspecified
+Site	perimeter limestone bollard	IfcBuildingElementPart.USERDEFINED	Stone
+Site	pier band	IfcBuildingElementPart.USERDEFINED	Stone
+Site	pier bed joint	IfcBuildingElementPart.USERDEFINED	Unspecified
+Site	plane branch	IfcBuildingElementPart.USERDEFINED	Vegetation
+Site	plane crown	IfcBuildingElementPart.USERDEFINED	Vegetation
+Site	plane foliage	IfcBuildingElementPart.USERDEFINED	Vegetation
+Site	plane leader	IfcBuildingElementPart.USERDEFINED	Vegetation
+Site	plane trunk	IfcBuildingElementPart.USERDEFINED	Vegetation
+Site	pond reflected ripple	IfcBuildingElementPart.USERDEFINED	Unspecified
+Site	pond rough stone coping	IfcCovering.COPING	Stone
+Site	portal pier	IfcBuildingElementPart.USERDEFINED	Unspecified
+Site	portal wall light	IfcLightFixture.USERDEFINED	Unspecified
+Site	projecting cornice	IfcBeam.CORNICE	Metal
+Site	queue belt	IfcBuildingElementPart.USERDEFINED	Unspecified
+Site	queue marker foot	IfcBuildingElementPart.USERDEFINED	Unspecified
+Site	queue post foot	IfcBuildingElementPart.USERDEFINED	Unspecified
+Site	queue stanchion	IfcMember.POST	Metal
+Site	recess side wall	IfcWall.STANDARD	Unspecified
+Site	recessed glazing	IfcWindow.WINDOW	Glass
+Site	splayed Corten garden fin	IfcBuildingElementPart.USERDEFINED	Weathering steel
+Site	stair handrail	IfcRailing.HANDRAIL	Metal
+Site	stair rail post	IfcMember.POST	Metal
+Site	stanchion belt housing	IfcMember.POST	Metal
+Site	visitor information brass transaction sill	IfcBuildingElementPart.USERDEFINED	Unspecified
+Site	visitor information canopy fascia	IfcBuildingElementPart.USERDEFINED	Unspecified
+Site	visitor information corner upright	IfcMember.POST	Metal
+Site	visitor information foundation	IfcBuildingElementPart.USERDEFINED	Unspecified
+Site	visitor information header sign	IfcSign.USERDEFINED	Unspecified
+Site	visitor information lower painted panels	IfcBuildingElementPart.USERDEFINED	Unspecified
+Site	visitor information rear wall	IfcWall.STANDARD	Unspecified
+Site	visitor information service glazing	IfcWindow.WINDOW	Glass
+Site	visitor information side glazing	IfcWindow.WINDOW	Glass
+Site	visitor wayfinding panel	IfcSign.USERDEFINED	Unspecified
+Site	waterside iris	IfcGeographicElement.VEGETATION	Vegetation
+Site	wayfinding header	IfcSign.USERDEFINED	Unspecified
+Site	wayfinding totem	IfcSign.USERDEFINED	Unspecified
+Site	west belvedere platform	IfcSlab.FLOOR	Unspecified
+Site	west perimeter shrub	IfcGeographicElement.VEGETATION	Vegetation
+Site	west planted garden ground	IfcGeographicElement.TERRAIN	Soil
+Site	western grotto limestone boulder	IfcBuildingElementPart.USERDEFINED	Stone
+Site	willow branch	IfcBuildingElementPart.USERDEFINED	Vegetation
+Site	willow crown	IfcBuildingElementPart.USERDEFINED	Vegetation
+Site	willow foliage	IfcBuildingElementPart.USERDEFINED	Vegetation
+Site	willow leader	IfcBuildingElementPart.USERDEFINED	Vegetation
+Site	willow trunk	IfcBuildingElementPart.USERDEFINED	Vegetation
+Steps	Barreau	IfcMember.POST	Metal
+Steps	Console de palier	IfcDiscreteAccessory.BRACKET	Metal
+Steps	Garde-corps	IfcMember.MEMBER	Metal
+Steps	Limon	IfcMember.STRINGER	Metal
+Steps	Lisse	IfcMember.MEMBER	Metal
+Steps	Main courante	IfcRailing.HANDRAIL	Metal
+Steps	Marche	IfcBuildingElementPart.USERDEFINED	Metal
+Steps	Palier bas	IfcSlab.LANDING	Metal
+Steps	Palier technique	IfcSlab.LANDING	Metal
+Summit	2022 TDF DAB+ aerial	IfcBuildingElementPart.USERDEFINED	Unspecified
+Summit	Aerial equipment mount	IfcBuildingElementPart.USERDEFINED	Unspecified
+Summit	Aerial equipment outrigger	IfcBuildingElementPart.USERDEFINED	Unspecified
+Summit	Aviation obstruction light	IfcLightFixture.USERDEFINED	Unspecified
+Summit	Bracket spacer	IfcBuildingElementPart.USERDEFINED	Unspecified
+Summit	Bracket web diagonal	IfcMember.BRACE	Metal
+Summit	Bracket web edge	IfcPlate.WEB_PLATE	Unspecified
+Summit	Bracket web heel	IfcPlate.WEB_PLATE	Unspecified
+Summit	Bracket web stay	IfcMember.BRACE	Metal
+Summit	Broadcast maintenance platform	IfcSlab.FLOOR	Unspecified
+Summit	Broadcast mast chord	IfcMember.CHORD	Metal
+Summit	Broadcast mast counter-diagonal	IfcMember.BRACE	Metal
+Summit	Broadcast mast crown ledger	IfcMember.MEMBER	Metal
+Summit	Broadcast mast diagonal	IfcMember.BRACE	Metal
+Summit	Broadcast mast ledger	IfcMember.MEMBER	Metal
+Summit	Cabinet door inset	IfcBuildingElementPart.USERDEFINED	Unspecified
+Summit	Cantilever double lattice	IfcBuildingElementPart.USERDEFINED	Unspecified
+Summit	Chair leg	IfcBuildingElementPart.USERDEFINED	Unspecified
+Summit	Champagne bar counter	IfcBuildingElementPart.USERDEFINED	Unspecified
+Summit	Champagne bar front	IfcBuildingElementPart.USERDEFINED	Unspecified
+Summit	Claire Eiffel garment	IfcBuildingElementPart.USERDEFINED	Unspecified
+Summit	Claire Eiffel head	IfcBuildingElementPart.USERDEFINED	Unspecified
+Summit	Cooling louvre	IfcBuildingElementPart.USERDEFINED	Unspecified
+Summit	Curved flange R9280	IfcPlate.FLANGE_PLATE	Unspecified
+Summit	DAB+ flange	IfcPlate.FLANGE_PLATE	Unspecified
+Summit	DAB+ mast adapter	IfcBuildingElementPart.USERDEFINED	Unspecified
+Summit	Deck joist	IfcBeam.JOIST	Metal
+Summit	Deep summit fascia	IfcBuildingElementPart.USERDEFINED	Unspecified
+Summit	Desk papers	IfcBuildingElementPart.USERDEFINED	Unspecified
+Summit	Directional broadcast panel	IfcBuildingElementPart.USERDEFINED	Unspecified
+Summit	Dish bracket	IfcDiscreteAccessory.BRACKET	Unspecified
+Summit	Dish mounting foot	IfcBuildingElementPart.USERDEFINED	Unspecified
+Summit	Dish stanchion	IfcMember.POST	Metal
+Summit	Edison phonograph case	IfcBuildingElementPart.USERDEFINED	Unspecified
+Summit	Enclosed observation floor	IfcSlab.FLOOR	Unspecified
+Summit	Exhibit wall wood dado	IfcCovering.CLADDING	Timber
+Summit	Fascia inset panel	IfcPlate.SHEET	Unspecified
+Summit	Gallery box girder	IfcBeam.BEAM	Metal
+Summit	Gallery flange	IfcPlate.FLANGE_PLATE	Unspecified
+Summit	Gallery rim girder	IfcBeam.EDGEBEAM	Metal
+Summit	Gustave Eiffel garment	IfcBuildingElementPart.USERDEFINED	Unspecified
+Summit	Gustave Eiffel head	IfcBuildingElementPart.USERDEFINED	Unspecified
+Summit	Lift door leaf	IfcDoor.DOOR	Unspecified
+Summit	Lift enclosure side	IfcBuildingElementPart.USERDEFINED	Unspecified
+Summit	Lift landing sill	IfcBuildingElementPart.USERDEFINED	Unspecified
+Summit	Lift top crosshead	IfcBuildingElementPart.USERDEFINED	Unspecified
+Summit	Machine room access panel	IfcBuildingElementPart.USERDEFINED	Unspecified
+Summit	Machine room wall	IfcWall.STANDARD	Unspecified
+Summit	Maintenance platform rail	IfcRailing.GUARDRAIL	Metal
+Summit	Maintenance platform stanchion	IfcMember.POST	Metal
+Summit	Mast broadcast panel	IfcBuildingElementPart.USERDEFINED	Unspecified
+Summit	Mast panel bearer	IfcBeam.BEAM	Metal
+Summit	Microwave dish face	IfcBuildingElementPart.USERDEFINED	Unspecified
+Summit	Microwave dish mount	IfcBuildingElementPart.USERDEFINED	Unspecified
+Summit	Observation glazing	IfcWindow.WINDOW	Glass
+Summit	Observation window mullion	IfcMember.MULLION	Glass
+Summit	Obstruction light standard	IfcMember.POST	Metal
+Summit	Office cabinet	IfcBuildingElementPart.USERDEFINED	Unspecified
+Summit	Office carpet	IfcCovering.FLOORING	Unspecified
+Summit	Office ceiling	IfcCovering.CEILING	Unspecified
+Summit	Office display lintel	IfcBeam.LINTEL	Metal
+Summit	Office display sill	IfcBuildingElementPart.USERDEFINED	Unspecified
+Summit	Office display window frame	IfcBuildingElementPart.USERDEFINED	Glass
+Summit	Office framed print	IfcBuildingElementPart.USERDEFINED	Unspecified
+Summit	Office rear partition	IfcWall.PARTITIONING	Unspecified
+Summit	Office side partition	IfcWall.PARTITIONING	Unspecified
+Summit	Office wall picture frame	IfcBuildingElementPart.USERDEFINED	Unspecified
+Summit	Office wood floor	IfcSlab.FLOOR	Timber
+Summit	Open summit terrace	IfcSlab.FLOOR	Unspecified
+Summit	Outdoor visitor screen rail	IfcRailing.GUARDRAIL	Metal
+Summit	Outdoor visitor screen screen horizontal	IfcBuildingElementPart.USERDEFINED	Unspecified
+Summit	Outdoor visitor screen screen vertical	IfcBuildingElementPart.USERDEFINED	Unspecified
+Summit	Outdoor visitor screen stanchion	IfcMember.POST	Metal
+Summit	Peripheral whip aerial	IfcBuildingElementPart.USERDEFINED	Unspecified
+Summit	Phonograph cylinder	IfcBuildingElementPart.USERDEFINED	Unspecified
+Summit	Phonograph horn	IfcBuildingElementPart.USERDEFINED	Unspecified
+Summit	Rim flange	IfcPlate.FLANGE_PLATE	Unspecified
+Summit	Stair lower edge landing	IfcSlab.LANDING	Unspecified
+Summit	Stair top landing	IfcSlab.LANDING	Unspecified
+Summit	Stairwell landing guard	IfcRailing.GUARDRAIL	Metal
+Summit	Stairwell stanchion	IfcMember.POST	Metal
+Summit	Summit cross brace	IfcMember.BRACE	Metal
+Summit	Summit equipment housing	IfcBuildingElementPart.USERDEFINED	Unspecified
+Summit	Summit lift jamb	IfcBuildingElementPart.USERDEFINED	Unspecified
+Summit	Summit shaft chord	IfcMember.CHORD	Metal
+Summit	Summit shaft ledger	IfcMember.MEMBER	Metal
+Summit	Summit stair handrail	IfcRailing.HANDRAIL	Metal
+Summit	Summit stair stringer	IfcMember.STRINGER	Metal
+Summit	Summit stair tread	IfcBuildingElementPart.USERDEFINED	Unspecified
+Summit	Terrace perimeter edge	IfcBuildingElementPart.USERDEFINED	Unspecified
+Summit	Thomas Edison garment	IfcBuildingElementPart.USERDEFINED	Unspecified
+Summit	Thomas Edison head	IfcBuildingElementPart.USERDEFINED	Unspecified
+Summit	Upholstered chair back	IfcBuildingElementPart.USERDEFINED	Unspecified
+Summit	Upholstered chair seat	IfcBuildingElementPart.USERDEFINED	Unspecified
+Summit	Upper iron crown chord	IfcMember.CHORD	Metal
+Summit	Upper iron crown counter-diagonal	IfcMember.BRACE	Metal
+Summit	Upper iron crown crown ledger	IfcMember.MEMBER	Metal
+Summit	Upper iron crown diagonal	IfcMember.BRACE	Metal
+Summit	Upper iron crown ledger	IfcMember.MEMBER	Metal
+Summit	Upper television antenna core	IfcBuildingElementPart.USERDEFINED	Unspecified
+Summit	Upper television antenna radome	IfcBuildingElementPart.USERDEFINED	Unspecified
+Summit	Viewing scope	IfcBuildingElementPart.USERDEFINED	Unspecified
+Summit	Viewing scope pedestal	IfcBuildingElementPart.USERDEFINED	Unspecified
+Summit	Window head and cornice	IfcBuildingElementPart.USERDEFINED	Unspecified
+Summit	Window sill	IfcBuildingElementPart.USERDEFINED	Unspecified
+Summit	Writing desk leg	IfcBuildingElementPart.USERDEFINED	Unspecified
+Summit	Writing desk top	IfcBuildingElementPart.USERDEFINED	Unspecified
+Transport	Ancrage	IfcDiscreteAccessory.BRACKET	Metal
+Transport	Angle roule	IfcBuildingElementPart.USERDEFINED	Metal
+Transport	Armoire de manoeuvre	IfcFurniture.TECHNICALCABINET	Metal
+Transport	Ascenseur	IfcBuildingElementPart.USERDEFINED	Metal
+Transport	Assise de conduite	IfcBuildingElementPart.USERDEFINED	Metal
+Transport	Balustre	IfcMember.POST	Metal
+Transport	Bandeau	IfcBuildingElementPart.USERDEFINED	Metal
+Transport	Bandeau de facade	IfcBuildingElementPart.USERDEFINED	Metal
+Transport	Barre de maintien	IfcMember.MEMBER	Metal
+Transport	Bord sensible	IfcBuildingElementPart.USERDEFINED	Metal
+Transport	Boulon de longeron	IfcMechanicalFastener.BOLT	Steel
+Transport	Bouton de commande	IfcBuildingElementPart.USERDEFINED	Metal
+Transport	Cable	IfcMechanicalFastener.ROPE	Steel
+Transport	Cable de lest	IfcMechanicalFastener.ROPE	Steel
+Transport	Cadre	IfcMember.MEMBER	Metal
+Transport	Cadre de trappe	IfcBuildingElementPart.USERDEFINED	Metal
+Transport	Capot de trappe	IfcBuildingElementPart.USERDEFINED	Metal
+Transport	Carter operateur	IfcBuildingElementPart.USERDEFINED	Metal
+Transport	Charniere de trappe	IfcBuildingElementPart.USERDEFINED	Metal
+Transport	Console de main courante	IfcDiscreteAccessory.BRACKET	Metal
+Transport	Console du siege	IfcDiscreteAccessory.BRACKET	Metal
+Transport	Contrepoids nord	IfcBuildingElementPart.USERDEFINED	Metal
+Transport	Contreventement	IfcMember.BRACE	Metal
+Transport	Debarque	IfcSlab.LANDING	Metal
+Transport	Diffuseur opale	IfcBuildingElementPart.USERDEFINED	Metal
+Transport	Dossier du siege	IfcBuildingElementPart.USERDEFINED	Metal
+Transport	Echarpe de plateforme	IfcMember.BRACE	Metal
+Transport	Garde-corps de conduite	IfcMember.MEMBER	Metal
+Transport	Glissiere	IfcMember.MEMBER	Metal
+Transport	Grille circulaire	IfcBuildingElementPart.USERDEFINED	Metal
+Transport	Guide	IfcBuildingElementPart.USERDEFINED	Metal
+Transport	Guide vertical	IfcMember.MEMBER	Metal
+Transport	Habillage de jambage	IfcBuildingElementPart.USERDEFINED	Metal
+Transport	Joint de baie	IfcBuildingElementPart.USERDEFINED	Metal
+Transport	Joint de porte	IfcBuildingElementPart.USERDEFINED	Metal
+Transport	Joint de traverse	IfcBuildingElementPart.USERDEFINED	Metal
+Transport	Joue de porte	IfcBuildingElementPart.USERDEFINED	Metal
+Transport	Lamelle de grille	IfcBuildingElementPart.USERDEFINED	Metal
+Transport	Lames de ventilation	IfcBuildingElementPart.USERDEFINED	Metal
+Transport	Levier de conduite	IfcBuildingElementPart.USERDEFINED	Metal
+Transport	Limon	IfcMember.STRINGER	Metal
+Transport	Lisse de conduite	IfcMember.MEMBER	Metal
+Transport	Longeron de caisse	IfcMember.MEMBER	Metal
+Transport	Main courante	IfcRailing.HANDRAIL	Metal
+Transport	Main courante inox	IfcRailing.HANDRAIL	Stainless steel
+Transport	Marche	IfcBuildingElementPart.USERDEFINED	Metal
+Transport	Montant de plateforme	IfcMember.POST	Metal
+Transport	Montant de porte	IfcMember.POST	Metal
+Transport	Nervure de sol	IfcMember.STIFFENING_RIB	Metal
+Transport	Palier	IfcSlab.LANDING	Metal
+Transport	Palier haut	IfcSlab.LANDING	Metal
+Transport	Parclose verticale	IfcBuildingElementPart.USERDEFINED	Metal
+Transport	Pavillon	IfcBuildingElementPart.USERDEFINED	Metal
+Transport	Pied du siege	IfcBuildingElementPart.USERDEFINED	Metal
+Transport	Plafond ivoire	IfcCovering.CEILING	Metal
+Transport	Plancher porteur	IfcBuildingElementPart.USERDEFINED	Metal
+Transport	Plateforme de conduite	IfcBuildingElementPart.USERDEFINED	Metal
+Transport	Platine de commande	IfcBuildingElementPart.USERDEFINED	Metal
+Transport	Poignee armoire	IfcBuildingElementPart.USERDEFINED	Metal
+Transport	Poignee encastree	IfcBuildingElementPart.USERDEFINED	Metal
+Transport	Pommeau	IfcBuildingElementPart.USERDEFINED	Metal
+Transport	Porte de visite	IfcDoor.DOOR	Metal
+Transport	Pupitre	IfcBuildingElementPart.USERDEFINED	Metal
+Transport	Rail incline	IfcMember.MEMBER	Metal
+Transport	Rainure du seuil	IfcBuildingElementPart.USERDEFINED	Metal
+Transport	Reglette encastree	IfcLightFixture.USERDEFINED	Metal
+Transport	Rehausse de toit	IfcBuildingElementPart.USERDEFINED	Metal
+Transport	Rosace	IfcBuildingElementPart.USERDEFINED	Metal
+Transport	Seuil inox	IfcBuildingElementPart.USERDEFINED	Stainless steel
+Transport	Sol antiderapant	IfcCovering.FLOORING	Metal
+Transport	Support rails	IfcMember.MEMBER	Metal
+Transport	Surface striee	IfcBuildingElementPart.USERDEFINED	Metal
+Transport	Temoin de fermeture	IfcBuildingElementPart.USERDEFINED	Metal
+Transport	Terminaison	IfcBuildingElementPart.USERDEFINED	Metal
+Transport	Traverse	IfcMember.MEMBER	Metal
+Transport	Traverse de plancher	IfcMember.MEMBER	Metal
+Transport	Traverse de protection	IfcMember.MEMBER	Metal
+Transport	Trumeau de baie	IfcBuildingElementPart.USERDEFINED	Metal
+Transport	Vantail coulissant	IfcBuildingElementPart.USERDEFINED	Metal
+Transport	Verrou de trappe	IfcBuildingElementPart.USERDEFINED	Metal
+Transport	Vis de panneau	IfcMechanicalFastener.SCREW	Steel
+Transport	Vis de parclose	IfcMechanicalFastener.SCREW	Steel
+Transport	Vitrage de porte	IfcPlate.SHEET	Glass
+Transport	Vitrage panoramique	IfcPlate.SHEET	Glass
+Transport	Voyant	IfcBuildingElementPart.USERDEFINED	Metal

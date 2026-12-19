@@ -1,56 +1,100 @@
-[IFC-LITE] #24 (IfcSite) has no representation — skipping geometry
-[IFC-LITE] Geometry: 3714/3715 meshes extracted (3714 candidates had representation, 1 skipped without)
-{"file":"Eiffel.ifc","expected":3714,"products":3714,"meshes":3714,"triangles":2952580,"colors":220,"lo":[-105.5,-7.53000020980835,-90],"hi":[105.5,330,90]}
-[IFC-LITE] #24 (IfcSite) has no representation — skipping geometry
-[IFC-LITE] Geometry: 128/129 meshes extracted (128 candidates had representation, 1 skipped without)
-{"file":"Layers/Arches.ifc","expected":128,"products":128,"meshes":128,"triangles":282960,"colors":7,"lo":[-59.88568115234375,0,-59.88568115234375],"hi":[59.88568115234375,43.594940185546875,59.88568115234375]}
-[IFC-LITE] #24 (IfcSite) has no representation — skipping geometry
-[IFC-LITE] Geometry: 84/85 meshes extracted (84 candidates had representation, 1 skipped without)
-{"file":"Layers/Cornice.ifc","expected":84,"products":84,"meshes":84,"triangles":55968,"colors":6,"lo":[-35.870750427246094,50.25,-35.870750427246094],"hi":[35.870750427246094,115.19000244140625,35.870750427246094]}
-[IFC-LITE] #24 (IfcSite) has no representation — skipping geometry
-[IFC-LITE] Geometry: 816/817 meshes extracted (816 candidates had representation, 1 skipped without)
-{"file":"Layers/Decks.ifc","expected":816,"products":816,"meshes":816,"triangles":178276,"colors":34,"lo":[-35.40999984741211,56.95500183105469,-35.40999984741211],"hi":[35.40999984741211,126.22000122070312,35.40999984741211]}
-[IFC-LITE] #24 (IfcSite) has no representation — skipping geometry
-[IFC-LITE] Geometry: 158/159 meshes extracted (158 candidates had representation, 1 skipped without)
-{"file":"Layers/Drives.ifc","expected":158,"products":158,"meshes":158,"triangles":79124,"colors":11,"lo":[-56.187068939208984,0,-56.187068939208984],"hi":[56.187068939208984,281.2699890136719,58.3119010925293]}
-[IFC-LITE] #24 (IfcSite) has no representation — skipping geometry
-[IFC-LITE] Geometry: 416/417 meshes extracted (416 candidates had representation, 1 skipped without)
-{"file":"Layers/Fasteners.ifc","expected":416,"products":416,"meshes":416,"triangles":291008,"colors":6,"lo":[-60.7781982421875,1.5914900302886963,-60.7781982421875],"hi":[60.7781982421875,264.6245422363281,60.7781982421875]}
-[IFC-LITE] #24 (IfcSite) has no representation — skipping geometry
-[IFC-LITE] Geometry: 198/199 meshes extracted (198 candidates had representation, 1 skipped without)
-{"file":"Layers/Hydraulics.ifc","expected":198,"products":198,"meshes":198,"triangles":219976,"colors":12,"lo":[-76.85575103759766,-7.53000020980835,-76.85575103759766],"hi":[76.85575103759766,6.5,76.85575103759766]}
-[IFC-LITE] #24 (IfcSite) has no representation — skipping geometry
-[IFC-LITE] Geometry: 1264/1265 meshes extracted (1264 candidates had representation, 1 skipped without)
-{"file":"Layers/Iron.ifc","expected":1264,"products":1264,"meshes":1264,"triangles":1587888,"colors":13,"lo":[-57.9073486328125,7.06220006942749,-57.9073486328125],"hi":[57.9073486328125,268.6730041503906,57.9073486328125]}
-[IFC-LITE] #24 (IfcSite) has no representation — skipping geometry
-[IFC-LITE] Geometry: 325/326 meshes extracted (325 candidates had representation, 1 skipped without)
-{"file":"Layers/Site.ifc","expected":325,"products":325,"meshes":325,"triangles":120100,"colors":100,"lo":[-105.5,-6.800000190734863,-90],"hi":[105.5,19.990079879760742,90]}
-[IFC-LITE] #24 (IfcSite) has no representation — skipping geometry
-[IFC-LITE] Geometry: 11/12 meshes extracted (11 candidates had representation, 1 skipped without)
-{"file":"Layers/Steps.ifc","expected":11,"products":11,"meshes":11,"triangles":26160,"colors":2,"lo":[-53.53499984741211,2.0117599964141846,-2.9149999618530273],"hi":[4.820000171661377,277.1530456542969,55.095001220703125]}
-[IFC-LITE] #24 (IfcSite) has no representation — skipping geometry
-[IFC-LITE] Geometry: 109/110 meshes extracted (109 candidates had representation, 1 skipped without)
-{"file":"Layers/Summit.ifc","expected":109,"products":109,"meshes":109,"triangles":35820,"colors":28,"lo":[-8.145000457763672,268.3080139160156,-8.145000457763672],"hi":[8.145000457763672,330,8.145000457763672]}
-[IFC-LITE] #24 (IfcSite) has no representation — skipping geometry
-[IFC-LITE] Geometry: 205/206 meshes extracted (205 candidates had representation, 1 skipped without)
-{"file":"Layers/Transport.ifc","expected":205,"products":205,"meshes":205,"triangles":75300,"colors":21,"lo":[-56.48122024536133,0.5,-56.48122024536133],"hi":[56.48122024536133,278.54998779296875,56.48122024536133]}
-[IFC-LITE] #24 (IfcSite) has no representation — skipping geometry
-[IFC-LITE] Geometry: 18/19 meshes extracted (18 candidates had representation, 1 skipped without)
-{"file":"Nuts.ifc","expected":18,"products":18,"meshes":18,"triangles":13744,"colors":2,"lo":[-72.42031860351562,-6.673160076141357,-72.42031860351562],"hi":[72.42031860351562,8.13638973236084,72.42031860351562]}
-Eiffel.ifc 23017 3714 {'Site': 325, 'Iron': 1264, 'Arches': 128, 'Decks': 816, 'Summit': 109, 'Transport': 205, 'Steps': 11, 'Drives': 158, 'Fasteners': 416, 'Hydraulics': 198, 'Cornice': 84}
-Layers/Arches.ifc 827 128 {'Arches': 128}
-Layers/Cornice.ifc 560 84 {'Cornice': 84}
-Layers/Decks.ifc 5046 816 {'Decks': 816}
-Layers/Drives.ifc 1039 158 {'Drives': 158}
-Layers/Fasteners.ifc 2572 416 {'Fasteners': 416}
-Layers/Hydraulics.ifc 1257 198 {'Hydraulics': 198}
-Layers/Iron.ifc 7676 1264 {'Iron': 1264}
-Layers/Site.ifc 2293 325 {'Site': 325}
-Layers/Steps.ifc 110 11 {'Steps': 11}
-Layers/Summit.ifc 776 109 {'Summit': 109}
-Layers/Transport.ifc 1351 205 {'Transport': 205}
-GlobalId partition verified 3714
-Nuts.ifc 834 18 {'Fasteners': 16, 'Hydraulics': 2}
+{"file":"Eiffel.ifc","expected":145762,"products":145762,"meshes":145762,"triangles":2952580,"colors":220,"lo":[-105.5,-7.53000020980835,-90],"hi":[105.5,330,90]}
+{"file":"Layers/Arches.ifc","expected":6300,"products":6300,"meshes":6300,"triangles":282960,"colors":7,"lo":[-59.88567352294922,0,-59.88567352294922],"hi":[59.88567352294922,43.59493637084961,59.88567352294922]}
+{"file":"Layers/Cornice.ifc","expected":1080,"products":1080,"meshes":1080,"triangles":55968,"colors":6,"lo":[-35.87074661254883,50.25,-35.87074661254883],"hi":[35.87074661254883,115.19000244140625,35.87074661254883]}
+{"file":"Layers/Decks.ifc","expected":11114,"products":11114,"meshes":11114,"triangles":178276,"colors":34,"lo":[-35.40999984741211,56.95500183105469,-35.40999984741211],"hi":[35.40999984741211,126.22000122070312,35.40999984741211]}
+{"file":"Layers/Drives.ifc","expected":4503,"products":4503,"meshes":4503,"triangles":79124,"colors":11,"lo":[-56.18706512451172,0,-56.187068939208984],"hi":[56.187068939208984,281.2699890136719,58.3119010925293]}
+{"file":"Layers/Fasteners.ifc","expected":8560,"products":8560,"meshes":8560,"triangles":291008,"colors":6,"lo":[-60.77820587158203,1.5914905071258545,-60.77820587158203],"hi":[60.77820587158203,264.6245422363281,60.77820587158203]}
+{"file":"Layers/Hydraulics.ifc","expected":4526,"products":4526,"meshes":4526,"triangles":219976,"colors":12,"lo":[-76.85575103759766,-7.53000020980835,-76.85575103759766],"hi":[76.85575103759766,6.499999523162842,76.85575103759766]}
+{"file":"Layers/Iron.ifc","expected":93796,"products":93796,"meshes":93796,"triangles":1587888,"colors":13,"lo":[-57.9073486328125,7.062195301055908,-57.9073486328125],"hi":[57.9073486328125,268.6730041503906,57.9073486328125]}
+{"file":"Layers/Site.ifc","expected":6599,"products":6599,"meshes":6599,"triangles":120100,"colors":100,"lo":[-105.5,-6.800000190734863,-90],"hi":[105.5,19.990079879760742,90]}
+{"file":"Layers/Steps.ifc","expected":2180,"products":2180,"meshes":2180,"triangles":26160,"colors":2,"lo":[-53.53499984741211,2.011761426925659,-2.9149999618530273],"hi":[4.820000171661377,277.1530456542969,55.095001220703125]}
+{"file":"Layers/Summit.ifc","expected":2765,"products":2765,"meshes":2765,"triangles":35820,"colors":28,"lo":[-8.145000457763672,268.3080139160156,-8.145000457763672],"hi":[8.145000457763672,330,8.145000457763672]}
+{"file":"Layers/Transport.ifc","expected":4339,"products":4339,"meshes":4339,"triangles":75300,"colors":21,"lo":[-56.48122024536133,0.5,-56.48122024536133],"hi":[56.48122024536133,278.5500183105469,56.48122024536133]}
+{"file":"Details/Anchor-nuts.ifc","expected":32,"products":32,"meshes":32,"triangles":2304,"colors":1,"lo":[-57.8969612121582,7.039745330810547,-57.8969612121582],"hi":[57.8969612121582,8.136390686035156,57.8969612121582]}
+{"file":"Details/Bearing.ifc","expected":297,"products":297,"meshes":297,"triangles":13268,"colors":9,"lo":[-2.001587152481079,1.5914905071258545,-2.8782050609588623],"hi":[2.8782050609588623,9.613423347473145,2.001587152481079]}
+{"file":"Details/Brasserie.ifc","expected":889,"products":889,"meshes":889,"triangles":22088,"colors":17,"lo":[-27.100000381469727,56.95500183105469,-35.40999984741211],"hi":[27.100000381469727,63.22997283935547,-21.75110626220703]}
+{"file":"Details/Carriage.ifc","expected":829,"products":829,"meshes":829,"triangles":19108,"colors":18,"lo":[-45.813514709472656,25.267000198364258,-45.813514709472656],"hi":[-37.572872161865234,32.20206832885742,-37.572872161865234]}
+{"file":"Details/Press.ifc","expected":595,"products":595,"meshes":595,"triangles":42052,"colors":7,"lo":[-0.4899999499320984,-7.150000095367432,-4.014999866485596],"hi":[28.94499969482422,6.499999523162842,-0.8050000071525574]}
+{"file":"Details/Summit-study.ifc","expected":2765,"products":2765,"meshes":2765,"triangles":35820,"colors":28,"lo":[-8.145000457763672,268.3080139160156,-8.145000457763672],"hi":[8.145000457763672,330,8.145000457763672]}
+Eiffel.ifc 0 []
+Layers/Arches.ifc 0 []
+Layers/Cornice.ifc 0 []
+Layers/Decks.ifc 0 []
+Layers/Drives.ifc 0 []
+Layers/Fasteners.ifc 0 []
+Layers/Hydraulics.ifc 0 []
+Layers/Iron.ifc 0 []
+Layers/Site.ifc 0 []
+Layers/Steps.ifc 0 []
+Layers/Summit.ifc 0 []
+Layers/Transport.ifc 0 []
+Details/Anchor-nuts.ifc 0 []
+Details/Bearing.ifc 0 []
+Details/Brasserie.ifc 0 []
+Details/Carriage.ifc 0 []
+Details/Press.ifc 0 []
+Details/Summit-study.ifc 0 []
+Full model equals layer union by occurrence GlobalId, class and tag. {'sha256': '840846ee1173b70050f1e64dd3a3ae1076f88c99188afde906399f898eca6f8b', 'products': 148301, 'represented': 145762, 'types': 9982, 'maps': 7299, 'representedWithMaterial': 136563, 'quantities': 69939, 'profiles': 130, 'ports': 52, 'connections': 2272, 'realizing': 2224, 'typeAssignments': 9982}
+Identify IfcBeam 325 True
+Identify IfcBeamType 37 True
+Identify IfcBearing 16 True
+Identify IfcBearingType 16 True
+Identify IfcBuildingElementPart 20566 True
+Identify IfcBuildingElementPartType 2661 True
+Identify IfcColumn 196 True
+Identify IfcColumnType 41 True
+Identify IfcCovering 662 True
+Identify IfcCoveringType 107 True
+Identify IfcDiscreteAccessory 914 True
+Identify IfcDiscreteAccessoryType 77 True
+Identify IfcDoor 24 True
+Identify IfcDoorType 5 True
+Identify IfcElectricMotor 4 True
+Identify IfcElectricMotorType 3 True
+Identify IfcElementAssembly 1983 True
+Identify IfcElementAssemblyType 1983 True
+Identify IfcFooting 64 True
+Identify IfcFootingType 9 True
+Identify IfcFurniture 324 True
+Identify IfcFurnitureType 294 True
+Identify IfcGeographicElement 422 True
+Identify IfcGeographicElementType 422 True
+Identify IfcKerb 2 True
+Identify IfcKerbType 2 True
+Identify IfcLightFixture 107 True
+Identify IfcLightFixtureType 12 True
+Identify IfcMechanicalFastener 52452 True
+Identify IfcMechanicalFastenerType 145 True
+Identify IfcMember 62851 True
+Identify IfcMemberType 2294 True
+Identify IfcPavement 2 True
+Identify IfcPavementType 2 True
+Identify IfcPipeFitting 8 True
+Identify IfcPipeFittingType 2 True
+Identify IfcPipeSegment 18 True
+Identify IfcPipeSegmentType 16 True
+Identify IfcPlate 3903 True
+Identify IfcPlateType 533 True
+Identify IfcPump 2 True
+Identify IfcPumpType 2 True
+Identify IfcRailing 592 True
+Identify IfcRailingType 91 True
+Identify IfcSign 113 True
+Identify IfcSignType 96 True
+Identify IfcSlab 2180 True
+Identify IfcSlabType 932 True
+Identify IfcStairFlight 95 True
+Identify IfcStairFlightType 95 True
+Identify IfcTransportElement 7 True
+Identify IfcTransportElementType 7 True
+Identify IfcValve 6 True
+Identify IfcValveType 2 True
+Identify IfcWall 275 True
+Identify IfcWallType 23 True
+Identify IfcWindow 188 True
+Identify IfcWindowType 73 True
+Open CASCADE and IFC-Lite 327 sampled world bounds. Largest difference in mm 0.015055371875405399
+Source geometry checks from v1.1.0, preserved after triangle comparison
 Site 6599 120100 {}
 Iron 95716 1587888 {}
 Arches 23580 282960 {}

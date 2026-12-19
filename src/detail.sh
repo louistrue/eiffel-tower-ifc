@@ -1,7 +1,7 @@
 set -e
 cd Detail
-PYTHONPATH=.. python3 ../detail.py
-node ../writer.mjs Eiffel.ifc <Fasteners.jsonl
+export PYTHONPATH=.. LP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+cp ../Details/Bearing.ifc Eiffel.ifc
 node ../decode.mjs Eiffel.ifc
 sed '/^render(\x27Elevation/,$d' ../render.py |sed 's/4096/1536/g' >proof.py
 cat >>proof.py <<'PY'

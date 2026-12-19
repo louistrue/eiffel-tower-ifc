@@ -93,7 +93,9 @@ class Plant:
         if hasattr(self.g, 'segments'):
             self.g.segments(name,color,vertices,sides,False)
         else:
+            self.g.ports=(self.point(points[0]),self.point(points[-1]))
             self.g.mesh(name, color, vertices, triangles)
+            self.g.ports=None
 
     def flange(self, name, color, p, axis, radius, count=10):
         direction = unit(axis)
