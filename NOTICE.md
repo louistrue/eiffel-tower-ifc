@@ -17,3 +17,8 @@ If you change the work, describe your changes. This grant covers the project's o
 ## Architectural sources
 
 The [model notes](docs/MODEL.md) and the [source register](docs/Sources/) identify the documents and photographs used for interpretation. The [illustrated build story](README.md) also reproduces four cropped public-domain drawings. The Eiffel office's [plate I](https://commons.wikimedia.org/wiki/File:Eiffel_Tower_plans_01.jpg) and [plate VI](https://commons.wikimedia.org/wiki/File:Eiffel_Tower_plans_06.jpg) show the elevation and the bearing. The press and cabin are figures 7 and 9 on printed pages 52 and 54 of Gustave Eiffel’s [La Tour Eiffel en 1900](https://commons.wikimedia.org/wiki/File:La_Tour_Eiffel_en_1900_(IA_latoureiffelen1900eiff).pdf). These historical excerpts remain in the public domain.
+
+
+## Film
+
+The [Eiffel Tower film](https://github.com/louistrue/eiffel-tower-ifc/releases/download/v1.0.0/Eiffel-Film.mp4) uses the reconstructed geometry and an original synthesized score. Original cinematography, edit and music by Louis True and the project contributors are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The animation illustrates lift travel in the reconstruction. The architectural and machinery references above apply.

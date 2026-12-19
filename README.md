@@ -2,6 +2,8 @@
 
 [![From the esplanade, looking up through the riveted arches and the opening in the first floor](docs/Views/Parvis.png)](https://louistrue.github.io/eiffel-tower-ifc/Explore.html)
 
+**[▶ Eiffel Tower · 57-second film · 1080p MP4](https://github.com/louistrue/eiffel-tower-ifc/releases/download/v1.0.0/Eiffel-Film.mp4)**　Follow the cables from the hydraulic press into the inclined lift, then ride up through the ironwork. The lift motion illustrates the mechanism.
+
 **[Explore in 3D ↗](https://louistrue.github.io/eiffel-tower-ifc/Explore.html)**　·　**[Download the IFC ↓](https://github.com/louistrue/eiffel-tower-ifc/releases/download/v1.0.0/Eiffel.ifc)**　·　**[Offline edition ↓](https://github.com/louistrue/eiffel-tower-ifc/releases/download/v1.0.0/Eiffel-offline.zip)**　·　[Gallery](https://louistrue.github.io/eiffel-tower-ifc/)　·　[All 11 layers](https://github.com/louistrue/eiffel-tower-ifc/releases/tag/v1.0.0)
 
 I directed this 330 m reconstruction through a T3 Code thread. I set the brief, asked to see the work in progress and sent the agents back through the assembled model for a correction pass. **I wrote no code.** The Codex agents wrote the generators, IFC tools and explorer. The model views come from geometry read back from the IFC. I’ve paired them with period drawings so you can see where the agents followed the record and where they had to interpret it.
